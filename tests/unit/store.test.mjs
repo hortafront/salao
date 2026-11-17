@@ -210,3 +210,42 @@ test('agendamentosComDetalhes marca removidos', () => {
   assert.strictEqual(s.agendamentosComDetalhes({ status: 'pendente' }).length, 2);
   assert.ok(s.agendamentosComDetalhes({ de: '2026-11-18', ate: '2026-11-18' }).every((a) => a.data === '2026-11-18'));
 });
+
+test('hoje depois do último horário → []', () => {
+  for (const agora of ['2026-11-16T19:30:00', '2026-11-16T21:00:00']) {
+    const { TWO, storage } = novo(agora);
+    vazio(storage);
+    assert.deepEqual(TWO.store.horariosLivres('2026-11-16', [idServ(TWO, 'Corte feminino')], null), []);
+  }
+});
+
+test('data passada → [] e agendamento recusado', () => {
+  const { TWO, storage } = novo('2026-11-17T08:00:00');
+  vazio(storage);
+  const corte = idServ(TWO, 'Corte feminino');
+  assert.deepEqual(TWO.store.horariosLivres('2026-11-16', [corte], null), []);
+  const r = TWO.store.criarAgendamento({ ...pedido(TWO, ['Corte feminino']), data: '2026-11-16' });
+  assert.deepEqual(r, { ok: false, erro: 'horario_indisponivel' });
+});
+
+test('JSON válido de tipo errado cai no seed', () => {
+  for (const ruim of ['null', '{}', '"x"', '5']) {
+    const { TWO } = novo(SEG, new Map([['two:v1:servicos', ruim]]));
+    assert.strictEqual(TWO.store.list('servicos').length, 14, ruim);
+  }
+  for (const ruim of ['[]', 'null', '"x"', '{oops']) {
+    for (const col of ['horarios', 'conteudo']) {
+      const { TWO } = novo(SEG, new Map([['two:v1:' + col, ruim]]));
+      const o = TWO.store.getObj(col);
+      assert.ok(o && !Array.isArray(o), col + ruim);
+    }
+  }
+});
+
+test('horarios corrompido não quebra horariosLivres', () => {
+  const storage = new Map([['two:v1:horarios', '{oops'], ['two:v1:agendamentos', '[]']]);
+  const { TWO } = novo(SEG, storage);
+  const r = TWO.store.horariosLivres('2026-11-17', [idServ(TWO, 'Corte feminino')], null);
+  assert.strictEqual(r[0].hora, '09:00');
+  assert.strictEqual(r[r.length - 1].hora, '19:00');
+});

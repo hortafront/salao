@@ -93,7 +93,9 @@
       return a.data === data && a.status !== 'cancelado' && a.id !== ignorarId;
     });
     var agora_ = agora();
-    var minAgora = ymd(agora_) === data ? agora_.getHours() * 60 + agora_.getMinutes() : -1;
+    var hojeStr = ymd(agora_);
+    if (data < hojeStr) return [];
+    var minAgora = hojeStr === data ? agora_.getHours() * 60 + agora_.getMinutes() : -1;
     var resultado = [];
     for (var ini = min(h.abre); ini + dur <= min(h.fecha); ini += h.intervaloMin) {
       if (ini <= minAgora) continue;
