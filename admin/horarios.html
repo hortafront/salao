@@ -11,18 +11,71 @@
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/admin.css">
+<style>
+.hor{max-width:720px}
+.hor__bloco{border:0;padding:0;margin:32px 0 0;min-width:0}
+.hor__bloco legend{padding:0;margin-bottom:12px}
+.hor__bloco .admin-topo__sub{margin:6px 0 0}
+.hor__dias{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip-dia{position:relative;cursor:pointer}
+.chip-dia input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip-dia span{display:grid;place-items:center;min-width:56px;min-height:44px;padding:0 14px;border:1px solid var(--areia);background:rgba(255,255,255,.45);font-size:14px}
+.chip-dia input:checked + span{background:var(--preto);color:var(--offwhite);border-color:var(--preto)}
+.chip-dia input:focus-visible + span{outline:2px solid var(--caramelo);outline-offset:2px}
+.hor__linha{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
+@media (min-width:600px){.hor__linha{grid-template-columns:repeat(3,1fr)}.hor__add{grid-template-columns:minmax(0,260px) auto;align-items:end}}
+.hor__add .btn{justify-self:start}
+.hor__lista{list-style:none;padding:0;margin:20px 0 0;border:1px solid var(--areia);background:rgba(255,255,255,.45)}
+.hor__lista li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid rgba(221,212,199,.7)}
+.hor__lista li:last-child{border-bottom:0}
+.hor__lista .vazio-linha{color:var(--cinza);padding:14px 16px}
+.hor__lista .btn{min-height:44px;padding:0 16px;letter-spacing:.12em;font-size:11.5px}
+.hor__salvar{margin-top:40px}
+@media (max-width:599px){.hor__salvar{width:100%}}
+</style>
 </head>
 <body class="admin">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="admin-layout">
   <aside data-admin-sidebar></aside>
   <main class="admin-main" id="conteudo">
-    <!-- preenchido pela Task 5 -->
+    <header class="admin-topo">
+      <div>
+        <h1>Horários</h1>
+        <p class="admin-topo__sub">Defina quando o salão atende. A página de agendamento usa estes horários.</p>
+      </div>
+    </header>
+    <form id="form-horarios" class="hor" novalidate>
+      <fieldset class="hor__bloco">
+        <legend class="admin-bloco__titulo">Dias de atendimento</legend>
+        <div class="hor__dias" id="h-dias"></div>
+      </fieldset>
+      <div class="hor__bloco">
+        <h2 class="admin-bloco__titulo">Expediente</h2>
+        <div class="hor__linha">
+          <div class="campo"><label for="h-abre">Abertura</label><input type="time" id="h-abre" name="abre" required></div>
+          <div class="campo"><label for="h-fecha">Fechamento</label><input type="time" id="h-fecha" name="fecha" required></div>
+          <div class="campo"><label for="h-int">Intervalo entre horários</label>
+            <select id="h-int" name="intervaloMin"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">60 minutos</option></select></div>
+        </div>
+      </div>
+      <div class="hor__bloco">
+        <h2 class="admin-bloco__titulo">Datas bloqueadas</h2>
+        <p class="admin-topo__sub">Feriados, folgas e dias em que o salão não atende.</p>
+        <div class="hor__linha hor__add">
+          <div class="campo"><label for="h-novo">Nova data</label><input type="date" id="h-novo" name="novoBloqueio"></div>
+          <button type="button" class="btn btn--contorno" id="h-adicionar">Adicionar</button>
+        </div>
+        <ul class="hor__lista" id="h-bloqueios"></ul>
+      </div>
+      <button type="submit" class="btn btn--primario hor__salvar">Salvar horários</button>
+    </form>
   </main>
 </div>
 <script src="../js/format.js"></script>
 <script src="../js/seed.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/admin-common.js"></script>
+<script src="../js/admin-horarios.js"></script>
 </body>
 </html>

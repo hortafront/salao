@@ -11,18 +11,89 @@
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/admin.css">
+<style>
+.nums{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border:1px solid var(--areia);background:rgba(255,255,255,.4)}
+.num{padding:18px 18px 20px;border-right:1px solid var(--areia);border-bottom:1px solid var(--areia)}
+.num:nth-child(2n){border-right:0}
+.num:nth-child(n+3){border-bottom:0}
+.num p{font-size:13px;color:var(--cinza)}
+.num strong{display:block;font-family:var(--fonte-titulo);font-weight:300;font-size:48px;line-height:1;margin-top:10px}
+.num span{display:block;font-size:12.5px;color:var(--cinza);margin-top:8px}
+.num.alerta strong{color:var(--caramelo)}
+@media (min-width:900px){
+  .nums{grid-template-columns:repeat(4,1fr)}
+  .num{border-bottom:0;border-right:1px solid var(--areia);padding:22px 26px 24px}
+  .num:nth-child(2n){border-right:1px solid var(--areia)}
+  .num:last-child{border-right:0}
+  .num strong{font-size:56px}
+}
+.grade{display:grid;gap:28px;margin-top:36px}
+.grade>*{min-width:0}
+@media (min-width:1200px){.grade{grid-template-columns:minmax(0,1fr) 264px;align-items:start}}
+.bloco-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bloco-h h2{font:400 26px/1.1 var(--fonte-titulo)}
+.bloco-h a{font-size:13px;color:var(--cinza);text-decoration:none;border-bottom:1px solid var(--areia);padding-bottom:1px;white-space:nowrap}
+.ocup{border:1px solid var(--areia);background:rgba(255,255,255,.45);padding:20px 22px 22px}
+.ocup h2{font:400 24px/1.15 var(--fonte-titulo)}
+.ocup .nota{font-size:13px;color:var(--cinza);margin-top:4px}
+.ocup ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:18px}
+.ocup li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px 12px}
+.ocup .av{width:28px;height:28px;grid-row:1/3}
+.ocup .nome{font-weight:400}
+.ocup .qt{font-size:12.5px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.barra{grid-column:2/4;height:4px;background:var(--areia);position:relative;overflow:hidden}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--caramelo)}
+.ocup .rodape{margin-top:22px;padding-top:14px;border-top:1px solid var(--areia);font-size:13px;color:var(--cinza);display:flex;justify-content:space-between}
+.ocup .rodape b{font-weight:400;color:var(--preto)}
+.aviso{margin-top:16px;border:1px solid var(--caramelo);padding:16px 18px;font-size:13.5px;line-height:1.55;display:flex;gap:12px}
+.aviso[hidden]{display:none}
+.aviso svg{flex:none;color:var(--caramelo);margin-top:1px}
+.aviso a{color:var(--caramelo-texto);font-weight:400}
+</style>
 </head>
 <body class="admin">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="admin-layout">
   <aside data-admin-sidebar></aside>
   <main class="admin-main" id="conteudo">
-    <!-- preenchido pela Task 5 -->
+    <header class="admin-topo">
+      <div>
+        <h1 id="painel-saudacao">Bom dia, TWO.</h1>
+        <p class="admin-topo__sub" id="painel-data"></p>
+      </div>
+      <div class="admin-topo__acoes">
+        <a class="btn btn--contorno" href="horarios.html">Bloquear horário</a>
+        <a class="btn btn--primario" href="../agendar.html" target="_blank" rel="noopener">+ Novo agendamento</a>
+      </div>
+    </header>
+
+    <section class="nums" id="painel-nums" aria-label="Resumo"></section>
+
+    <div class="grade">
+      <section aria-labelledby="proximos-t">
+        <div class="bloco-h"><h2 id="proximos-t">Próximos atendimentos</h2><a href="agendamentos.html">Ver agenda completa</a></div>
+        <div id="painel-proximos"></div>
+      </section>
+      <aside>
+        <section class="ocup" data-ocupacao>
+          <h2>Agenda de hoje por profissional</h2>
+          <p class="nota" id="painel-nota"></p>
+          <ul id="painel-ocupacao"></ul>
+          <p class="rodape"><span>Salão hoje</span><b id="painel-total"></b></p>
+        </section>
+        <p class="aviso" id="painel-aviso" hidden>
+          <svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span><span id="painel-aviso-txt"></span><a href="agendamentos.html">Ver pendentes</a></span>
+        </p>
+      </aside>
+    </div>
   </main>
 </div>
 <script src="../js/format.js"></script>
 <script src="../js/seed.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/admin-common.js"></script>
+<script src="../js/admin-agendamentos.js"></script>
+<script src="../js/admin-painel.js"></script>
 </body>
 </html>

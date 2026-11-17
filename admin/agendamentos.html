@@ -17,12 +17,39 @@
 <div class="admin-layout">
   <aside data-admin-sidebar></aside>
   <main class="admin-main" id="conteudo">
-    <!-- preenchido pela Task 5 -->
+    <header class="admin-topo">
+      <div>
+        <h1>Agendamentos</h1>
+        <p class="admin-topo__sub">Confirme, conclua, remarque ou cancele os atendimentos.</p>
+      </div>
+      <div class="admin-topo__acoes">
+        <a class="btn btn--primario" href="../agendar.html" target="_blank" rel="noopener">+ Novo agendamento</a>
+      </div>
+    </header>
+    <div class="filtros" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;margin:24px 0">
+      <div role="group" aria-label="Período" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="chip" data-periodo="hoje" aria-pressed="false">Hoje</button>
+        <button type="button" class="chip" data-periodo="semana" aria-pressed="true">Semana</button>
+        <button type="button" class="chip" data-periodo="todos" aria-pressed="false">Todos</button>
+      </div>
+      <div class="campo" style="min-width:200px">
+        <label for="ag-status">Status</label>
+        <select id="ag-status">
+          <option value="">Todos os status</option>
+          <option value="pendente">Pendente</option>
+          <option value="confirmado">Confirmado</option>
+          <option value="concluido">Concluído</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+    </div>
+    <div id="ag-lista"></div>
   </main>
 </div>
 <script src="../js/format.js"></script>
 <script src="../js/seed.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/admin-common.js"></script>
+<script src="../js/admin-agendamentos.js"></script>
 </body>
 </html>

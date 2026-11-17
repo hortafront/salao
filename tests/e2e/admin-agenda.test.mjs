@@ -1,0 +1,142 @@
+// Admin: painel, agendamentos e horários. Relógio fixo: terça 2026-11-17 08:00.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { abrir, loginAdmin, lerStore, gravarStore, semRolagemHorizontal, existe, url } from './helpers.mjs';
+
+async function entrar(caminho, opts = {}) {
+  const s = await abrir('admin/login.html', opts);
+  await loginAdmin(s.page);
+  if (caminho !== 'admin/index.html') await s.page.goto(url(caminho));
+  await s.page.waitForSelector('.admin-main h1');
+  return s;
+}
+const livres = (page, data, servicos, prof) =>
+  page.evaluate(([d, s, p]) => TWO.store.horariosLivres(d, s, p).map((x) => x.hora), [data, servicos, prof]);
+
+test('painel bate com o store', async () => {
+  const s = await entrar('admin/index.html');
+  try {
+    const ags = await lerStore(s.page, 'agendamentos');
+    const hoje = ags.filter((a) => a.data === '2026-11-17' && a.status !== 'cancelado').length;
+    const semana = ags.filter((a) => a.data >= '2026-11-16' && a.data <= '2026-11-21' && a.status !== 'cancelado').length;
+    const pend = ags.filter((a) => a.status === 'pendente').length;
+    assert.equal(await s.page.locator('[data-card="hoje"] strong').innerText(), String(hoje));
+    assert.equal(await s.page.locator('[data-card="semana"] strong').innerText(), String(semana));
+    assert.equal(await s.page.locator('[data-card="pendentes"] strong').innerText(), String(pend));
+    const livresHoje = await s.page.evaluate(() => {
+      const st = TWO.store;
+      return st.list('equipe').reduce((t, p) => {
+        const ids = st.list('servicos').filter((x) => x.ativo && p.categorias.includes(x.categoria)).sort((a, b) => a.duracaoMin - b.duracaoMin);
+        return t + (ids.length ? st.horariosLivres('2026-11-17', [ids[0].id], p.id).length : 0);
+      }, 0);
+    });
+    assert.equal(await s.page.locator('[data-card="livres"] strong').innerText(), String(livresHoje));
+    assert.ok(await s.page.locator('[data-proximos] tbody tr').count() <= 5);
+    assert.ok(await s.page.locator('[data-ocupacao] li').count() === 4);
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});
+
+test('confirmar e concluir', async () => {
+  const s = await entrar('admin/agendamentos.html');
+  try {
+    const linha = s.page.locator('tr[data-id="ag-seed6"]');
+    assert.match(await linha.locator('.badge').innerText(), /pendente/i);
+    await linha.getByRole('button', { name: 'Confirmar' }).click();
+    assert.match(await linha.locator('.badge').innerText(), /confirmado/i);
+    assert.equal((await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed6').status, 'confirmado');
+    await linha.getByRole('button', { name: 'Concluir' }).click();
+    assert.match(await linha.locator('.badge').innerText(), /conclu[ií]do/i);
+    assert.equal((await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed6').status, 'concluido');
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});
+
+test('cancelar libera horário', async () => {
+  const s = await entrar('admin/agendamentos.html');
+  try {
+    assert.ok(!(await livres(s.page, '2026-11-17', ['escova'], 'bruna')).includes('15:00'));
+    await s.page.locator('tr[data-id="ag-seed2"]').getByRole('button', { name: 'Cancelar' }).click();
+    await s.page.getByRole('dialog').getByRole('button', { name: 'Cancelar agendamento' }).click();
+    assert.equal((await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed2').status, 'cancelado');
+    assert.ok((await livres(s.page, '2026-11-17', ['escova'], 'bruna')).includes('15:00'));
+    assert.match(await s.page.locator('tr[data-id="ag-seed2"] .badge').innerText(), /cancelado/i);
+  } finally { await s.fechar(); }
+});
+
+test('remarcar', async () => {
+  const s = await entrar('admin/agendamentos.html');
+  try {
+    assert.ok(!(await livres(s.page, '2026-11-19', ['sobrancelha'], 'bruna')).includes('16:00'));
+    await s.page.locator('tr[data-id="ag-seed6"]').getByRole('button', { name: 'Remarcar' }).click();
+    const dlg = s.page.getByRole('dialog');
+    await dlg.locator('input[type="date"]').fill('2026-11-20');
+    await dlg.locator('select[name="hora"]').selectOption('10:00');
+    await dlg.getByRole('button', { name: 'Remarcar' }).click();
+    const ag = (await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed6');
+    assert.equal(ag.data, '2026-11-20');
+    assert.equal(ag.hora, '10:00');
+    assert.ok((await livres(s.page, '2026-11-19', ['sobrancelha'], 'bruna')).includes('16:00'));
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});
+
+test('serviço removido não quebra', async () => {
+  const s = await entrar('admin/agendamentos.html');
+  try {
+    const servs = (await lerStore(s.page, 'servicos')).filter((x) => x.id !== 'corte');
+    await gravarStore(s.page, 'servicos', servs);
+    await s.page.reload();
+    await s.page.waitForSelector('tr[data-id="ag-seed1"]');
+    assert.match(await s.page.locator('tr[data-id="ag-seed1"]').innerText(), /Serviço removido/);
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});
+
+test('horários refletem no agendar', { skip: !existe('js/agendar.js') }, async () => {
+  const s = await entrar('admin/horarios.html');
+  try {
+    await s.page.locator('input[name="diasSemana"][value="6"]').uncheck();
+    await s.page.getByRole('button', { name: 'Salvar' }).click();
+    await s.page.goto(url('agendar.html?servico=corte'));
+    await s.page.waitForSelector('button');
+    assert.equal(await s.page.locator('button[disabled]', { hasText: /^21$/ }).count(), 1);
+  } finally { await s.fechar(); }
+});
+
+test('bloquear data', async () => {
+  const s = await entrar('admin/horarios.html');
+  try {
+    assert.ok((await livres(s.page, '2026-11-18', ['corte'], null)).length > 0);
+    await s.page.locator('input[name="novoBloqueio"]').fill('2026-11-18');
+    await s.page.getByRole('button', { name: 'Adicionar' }).click();
+    await s.page.getByRole('button', { name: 'Salvar' }).click();
+    assert.ok((await lerStore(s.page, 'horarios')).bloqueios.includes('2026-11-18'));
+    assert.deepEqual(await livres(s.page, '2026-11-18', ['corte'], null), []);
+    await s.page.getByRole('button', { name: /Remover 18\/11/ }).click();
+    await s.page.getByRole('button', { name: 'Salvar' }).click();
+    assert.deepEqual((await lerStore(s.page, 'horarios')).bloqueios, []);
+  } finally { await s.fechar(); }
+});
+
+test('validação de horário', async () => {
+  const s = await entrar('admin/horarios.html');
+  try {
+    const antes = await lerStore(s.page, 'horarios');
+    await s.page.locator('input[name="fecha"]').fill('08:00');
+    await s.page.getByRole('button', { name: 'Salvar' }).click();
+    assert.equal(await s.page.locator('input[name="fecha"]').getAttribute('aria-invalid'), 'true');
+    assert.match(await s.page.locator('.campo__erro').first().innerText(), /depois/i);
+    assert.deepEqual(await lerStore(s.page, 'horarios'), antes);
+  } finally { await s.fechar(); }
+});
+
+test('sem rolagem horizontal a 390px e dados vazios', async () => {
+  for (const p of ['admin/index.html', 'admin/agendamentos.html', 'admin/horarios.html']) {
+    const s = await entrar(p, { largura: 390, altura: 800 });
+    try {
+      assert.equal(await semRolagemHorizontal(s.page), true, p);
+      assert.deepEqual(s.erros, [], p);
+    } finally { await s.fechar(); }
+  }
+});
