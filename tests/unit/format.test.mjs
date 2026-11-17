@@ -19,6 +19,27 @@ test('mascaraWhats', () => {
   assert.equal(f.mascaraWhats('(85) 9'), '(85) 9');
   assert.equal(f.mascaraWhats('8'), '(8');
 });
+test('mascaraCPF', () => {
+  assert.equal(f.mascaraCPF('52998224725'), '529.982.247-25');
+  assert.equal(f.mascaraCPF('529.98'), '529.98');
+  assert.equal(f.mascaraCPF('5299822'), '529.982.2');
+  assert.equal(f.mascaraCPF('529982247251234'), '529.982.247-25', 'corta em 11 dígitos');
+  assert.equal(f.mascaraCPF(''), '');
+});
+test('cpfValido', () => {
+  assert.equal(f.cpfValido('529.982.247-25'), true);
+  assert.equal(f.cpfValido('52998224725'), true);
+  assert.equal(f.cpfValido('12345678900'), false, 'dígito verificador errado');
+  assert.equal(f.cpfValido('111.111.111-11'), false, 'sequência repetida');
+  assert.equal(f.cpfValido('5299822472'), false, '10 dígitos');
+});
+test('emailValido', () => {
+  assert.equal(f.emailValido('mariana@exemplo.com'), true);
+  assert.equal(f.emailValido('  ana.b@two.com.br '), true);
+  assert.equal(f.emailValido('mariana@exemplo'), false);
+  assert.equal(f.emailValido('mariana exemplo.com'), false);
+  assert.equal(f.emailValido(''), false);
+});
 test('waLink com número de destino', () => {
   assert.equal(f.waLink('Oi', '5585999990000'), 'https://wa.me/5585999990000?text=Oi');
 });

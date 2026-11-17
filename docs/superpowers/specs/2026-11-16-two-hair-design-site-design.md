@@ -61,7 +61,7 @@ Coleções e campos:
 - `servicos`: `{id, categoria, nome, descricao, duracaoMin, preco|null ("sob consulta"), ativo, imagem}`
 - `categorias`: Cabelo & Coloração, Tratamentos capilares, Beleza & Design, Unhas, Estética facial, Spa & Wellness (do PDF)
 - `equipe`: `{id, nome, especialidade, foto, instagram, categorias[]}`
-- `agendamentos`: `{id, servicoIds[], profissionalId|null, data "YYYY-MM-DD", hora "HH:MM", duracaoMin, valor, cliente:{nome, whatsapp}, status: pendente|confirmado|concluido|cancelado, criadoEm}`
+- `agendamentos`: `{id, servicoIds[], profissionalId|null, data "YYYY-MM-DD", hora "HH:MM", duracaoMin, valor, cliente:{nome, email, cpf (só dígitos), whatsapp}, status: pendente|confirmado|concluido|cancelado, criadoEm}`
 - `horarios`: `{diasSemana:[1..6], abre:"09:00", fecha:"20:00", intervaloMin:30, bloqueios:["YYYY-MM-DD"]}` (seg–sáb 9h–20h, do PDF)
 - `conteudo`: `{hero:{titulo, subtitulo, imagem, cta}, faixa:["HAIR","COLOR","DESIGN"], sobre:{titulo, texto, imagens[]}, numeros:[{valor, rotulo}], galeria:[{imagem, categoria}], depoimentos:[{texto, autora}], dicas:[{titulo, texto}], contato:{endereco, whatsapp, instagram, mapaUrl}}` — **toda seção da home lê daqui** (nada hard-coded); o horário exibido no contato vem de `horarios` (decisão do Claude).
 
@@ -91,7 +91,7 @@ Seed: ~14 serviços nas 6 categorias, 4 profissionais, ~10 agendamentos espalhad
 **Serviços (`servicos.html`)**: abas/âncoras por categoria, cada serviço com duração, preço ou "sob consulta", botão "Agendar" → `agendar.html?servico=<id>`.
 
 **Agendar (`agendar.html`)** — passos com barra de progresso:
-1. Serviço(s) (pode somar vários; soma duração e valor) · 2. Profissional (ou "sem preferência") · 3. Data (calendário do mês; dias bloqueados/domingo desabilitados) · 4. Horário (só `horariosLivres`) · 5. Nome + WhatsApp (máscara) · 6. Confirmação com resumo + "Confirmar pelo WhatsApp". Salva com status `pendente`. Revalida o horário ao salvar.
+1. Serviço(s) (pode somar vários; soma duração e valor) · 2. Profissional (ou "sem preferência") · 3. Data (calendário do mês; dias bloqueados/domingo desabilitados) · 4. Horário (só `horariosLivres`) · 5. Nome + E-mail + CPF (máscara e dígitos verificadores) + WhatsApp (máscara) · 6. Confirmação com resumo + "Confirmar pelo WhatsApp". Salva com status `pendente`. Revalida o horário ao salvar.
 
 ## Admin (visual simples: sidebar + tabelas/forms, tokens da marca, sem ScrollTrigger)
 - Login fictício; todas as páginas redirecionam para o login sem sessão (`sessionStorage`). Link discreto no rodapé do site.

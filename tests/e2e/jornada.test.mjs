@@ -37,6 +37,8 @@ test('jornada da apresentação', async () => {
     await slot(page, '10:00').click();
     await continuar(page);
     await page.getByLabel('Nome', { exact: true }).fill(CLIENTE);
+    await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo.com');
+    await page.getByLabel('CPF', { exact: true }).fill('52998224725');
     await page.getByLabel('WhatsApp', { exact: true }).fill('85988887777');
     await continuar(page);
     const revisao = await page.locator('.ag-principal').innerText();

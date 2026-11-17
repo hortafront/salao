@@ -137,7 +137,12 @@
     var ag = create('agendamentos', {
       servicoIds: ids.slice(), profissionalId: prof, data: p.data, hora: p.hora,
       duracaoMin: t.duracaoMin, valor: t.valor, status: 'pendente',
-      cliente: { nome: String(c.nome).trim(), whatsapp: c.whatsapp }, criadoEm: agora().getTime()
+      cliente: {
+        nome: String(c.nome).trim(),
+        email: String(c.email || '').trim(),
+        cpf: String(c.cpf || '').replace(/\D/g, ''),
+        whatsapp: c.whatsapp
+      }, criadoEm: agora().getTime()
     });
     return { ok: true, agendamento: ag };
   }

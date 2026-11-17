@@ -24,6 +24,8 @@ async function irAte(page, alvo, { servicos = ['corte'], data = QUARTA } = {}) {
   await continuar(page);
   if (alvo === 5) return;
   await page.getByLabel('Nome', { exact: true }).fill('Mariana Alves');
+  await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo.com');
+  await page.getByLabel('CPF', { exact: true }).fill('52998224725');
   await page.getByLabel('WhatsApp', { exact: true }).fill('85999998888');
   await continuar(page);
 }
@@ -88,6 +90,8 @@ test('fluxo completo', async () => {
   assert.equal(ultimo.hora, '09:00');
   assert.deepEqual(ultimo.servicoIds, ['corte']);
   assert.equal(ultimo.cliente.nome, 'Mariana Alves');
+  assert.equal(ultimo.cliente.email, 'mariana@exemplo.com');
+  assert.equal(ultimo.cliente.cpf, '52998224725');
   assert.deepEqual(erros, []);
   await fechar();
 });
@@ -218,16 +222,32 @@ test('validação dos dados', async () => {
   assert.notEqual((await page.locator('#ag-erro-whatsapp').innerText()).trim(), '');
   assert.equal(await page.getByLabel('Nome', { exact: true }).getAttribute('aria-invalid'), 'true');
   assert.equal(await page.getByLabel('WhatsApp', { exact: true }).getAttribute('aria-invalid'), 'true');
+  for (const campo of ['email', 'cpf']) {
+    assert.notEqual((await page.locator('#ag-erro-' + campo).innerText()).trim(), '', 'erro de ' + campo + ' vazio');
+    assert.equal(await page.locator('#ag-' + campo).getAttribute('aria-invalid'), 'true');
+  }
+
+  await page.getByLabel('CPF', { exact: true }).fill('52998224725');
+  assert.equal(await page.getByLabel('CPF', { exact: true }).inputValue(), '529.982.247-25', 'máscara do CPF');
 
   await page.getByLabel('Nome', { exact: true }).fill('A');
+  await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo');
+  await page.getByLabel('CPF', { exact: true }).fill('12345678900');
   await page.getByLabel('WhatsApp', { exact: true }).fill('8599999888');
   await continuar(page);
-  assert.equal(await passoAtual(page), 'Passo 5 de 6', 'nome de 1 letra e 10 dígitos não passam');
+  assert.equal(await passoAtual(page), 'Passo 5 de 6', 'nome de 1 letra, e-mail sem domínio, CPF inválido e 10 dígitos não passam');
+  assert.match(await page.locator('#ag-erro-email').innerText(), /Confira o e-mail/);
+  assert.match(await page.locator('#ag-erro-cpf').innerText(), /não é válido/);
 
   await page.getByLabel('Nome', { exact: true }).fill('Mariana');
+  await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo.com');
+  await page.getByLabel('CPF', { exact: true }).fill('52998224725');
   await page.getByLabel('WhatsApp', { exact: true }).fill('85999998888');
   await continuar(page);
   assert.equal(await passoAtual(page), 'Passo 6 de 6');
+  const dados = await page.locator('.ag-revisao__linha', { hasText: 'Seus dados' }).innerText();
+  assert.match(dados, /mariana@exemplo\.com/);
+  assert.match(dados, /CPF 529\.982\.247-25/);
   await fechar();
 });
 
@@ -272,6 +292,8 @@ test('sem rolagem horizontal / sem erros', async () => {
     await page.locator('.ag-slot:not([disabled])').first().click();
     await continuar(page);
     await page.getByLabel('Nome', { exact: true }).fill('Mariana Alves');
+    await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo.com');
+    await page.getByLabel('CPF', { exact: true }).fill('52998224725');
     await page.getByLabel('WhatsApp', { exact: true }).fill('85999998888');
     await continuar(page);
     await page.getByRole('button', { name: /Confirmar/ }).first().click();
@@ -329,6 +351,8 @@ test('texto caramelo sobre fundo claro só com 24px ou mais', async () => {
     await continuar(page);
     assert.deepEqual(await caramelosPequenos(page), [], `passo 5 com erros @${largura}`);
     await page.getByLabel('Nome', { exact: true }).fill('Mariana Alves');
+    await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo.com');
+    await page.getByLabel('CPF', { exact: true }).fill('52998224725');
     await page.getByLabel('WhatsApp', { exact: true }).fill('85999998888');
     await continuar(page);
     assert.deepEqual(await caramelosPequenos(page), [], `passo 6 @${largura}`);

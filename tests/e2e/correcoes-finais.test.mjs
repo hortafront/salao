@@ -20,6 +20,8 @@ async function agendarCorteNaSegunda(page) {
   await page.locator('.ag-slot', { hasText: /^14:00$/ }).click();
   await continuar(page);
   await page.getByLabel('Nome', { exact: true }).fill(CLIENTE);
+  await page.getByLabel('E-mail', { exact: true }).fill('mariana@exemplo.com');
+  await page.getByLabel('CPF', { exact: true }).fill('52998224725');
   await page.getByLabel('WhatsApp', { exact: true }).fill('85988887777');
   await continuar(page);
   await page.getByRole('button', { name: 'Confirmar agendamento' }).click();

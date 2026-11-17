@@ -17,7 +17,7 @@
     data: null,             // 'YYYY-MM-DD'
     hora: null,             // 'HH:MM'
     mes: null,              // { a, m } mês exibido no calendário (m = 0..11)
-    cliente: { nome: '', whatsapp: '' },
+    cliente: { nome: '', email: '', cpf: '', whatsapp: '' },
     erros: {},
     aviso: null,
     enviando: false,
@@ -142,6 +142,12 @@
     var letras = (estado.cliente.nome.match(/\p{L}/gu) || []).length;
     if (!estado.cliente.nome.trim()) erros.nome = 'Escreva seu nome para a gente te receber.';
     else if (letras < 2) erros.nome = 'O nome precisa de pelo menos 2 letras.';
+    if (!estado.cliente.email.trim()) erros.email = 'Informe seu e-mail.';
+    else if (!fmt.emailValido(estado.cliente.email)) erros.email = 'Confira o e-mail: algo como nome@exemplo.com.';
+    var cpf = estado.cliente.cpf.replace(/\D/g, '');
+    if (!cpf) erros.cpf = 'Informe seu CPF.';
+    else if (cpf.length !== 11) erros.cpf = 'O CPF tem 11 dígitos.';
+    else if (!fmt.cpfValido(cpf)) erros.cpf = 'Esse CPF não é válido. Confira os números.';
     var dig = estado.cliente.whatsapp.replace(/\D/g, '');
     if (!dig) erros.whatsapp = 'Informe seu WhatsApp com DDD.';
     else if (dig.length !== 11) erros.whatsapp = 'Confira o número: são 11 dígitos com o DDD.';
@@ -149,7 +155,7 @@
   }
   function mostrarErros() {
     var primeiro = null;
-    ['nome', 'whatsapp'].forEach(function (campo) {
+    ['nome', 'email', 'cpf', 'whatsapp'].forEach(function (campo) {
       var input = document.getElementById('ag-' + campo);
       var erro = document.getElementById('ag-erro-' + campo);
       if (!input || !erro) return;
@@ -171,7 +177,12 @@
       profissionalId: estado.profissionalId,
       data: estado.data,
       hora: estado.hora,
-      cliente: { nome: estado.cliente.nome.trim(), whatsapp: estado.cliente.whatsapp.replace(/\D/g, '') }
+      cliente: {
+        nome: estado.cliente.nome.trim(),
+        email: estado.cliente.email.trim(),
+        cpf: estado.cliente.cpf.replace(/\D/g, ''),
+        whatsapp: estado.cliente.whatsapp.replace(/\D/g, '')
+      }
     });
     estado.enviando = false;
     if (r.ok) {
@@ -516,13 +527,26 @@
     }
     var form = h('form', { class: 'ag-form', novalidate: true, onSubmit: function (e) { e.preventDefault(); avancar(); } },
       campo('nome', 'Nome', { type: 'text', autocomplete: 'name', value: estado.cliente.nome, required: true }),
+      campo('email', 'E-mail', { type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'nome@exemplo.com', value: estado.cliente.email, required: true }),
+      campo('cpf', 'CPF', { type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: '000.000.000-00', value: estado.cliente.cpf, required: true }),
       campo('whatsapp', 'WhatsApp', { type: 'tel', inputmode: 'numeric', autocomplete: 'tel-national', placeholder: '(85) 99999-9999', value: estado.cliente.whatsapp, required: true },
         'Com DDD. É por lá que o salão confirma o seu horário.'),
       h('button', { type: 'submit', class: 'sr-only', tabindex: '-1', 'aria-hidden': 'true' }, 'Enviar'));
     var nome = form.querySelector('#ag-nome'), whats = form.querySelector('#ag-whatsapp');
+    var email = form.querySelector('#ag-email'), cpf = form.querySelector('#ag-cpf');
     nome.addEventListener('input', function () {
       estado.cliente.nome = nome.value;
       if (estado.erros.nome && !validar().nome) { delete estado.erros.nome; limparErro('nome'); }
+    });
+    email.addEventListener('input', function () {
+      estado.cliente.email = email.value;
+      if (estado.erros.email && !validar().email) { delete estado.erros.email; limparErro('email'); }
+    });
+    cpf.addEventListener('input', function () {
+      var mascarado = fmt.mascaraCPF(cpf.value);
+      if (cpf.value !== mascarado) cpf.value = mascarado;
+      estado.cliente.cpf = mascarado;
+      if (estado.erros.cpf && !validar().cpf) { delete estado.erros.cpf; limparErro('cpf'); }
     });
     whats.addEventListener('input', function () {
       var mascarado = fmt.mascaraWhats(whats.value);
@@ -531,9 +555,11 @@
       if (estado.erros.whatsapp && !validar().whatsapp) { delete estado.erros.whatsapp; limparErro('whatsapp'); }
     });
     if (estado.erros.nome) nome.setAttribute('aria-invalid', 'true');
+    if (estado.erros.email) email.setAttribute('aria-invalid', 'true');
+    if (estado.erros.cpf) cpf.setAttribute('aria-invalid', 'true');
     if (estado.erros.whatsapp) whats.setAttribute('aria-invalid', 'true');
     return h('div', { class: 'ag-passo' },
-      titulo(['Como podemos te ', h('em', null, 'chamar'), '?'], 'Usamos seu WhatsApp só para falar sobre este agendamento.'),
+      titulo(['Como podemos te ', h('em', null, 'chamar'), '?'], 'Usamos seus dados só para este agendamento.'),
       form);
   }
   function limparErro(campo) {
@@ -562,7 +588,10 @@
         }), 1),
         linha('Profissional', [prof ? prof.nome : 'Sem preferência', h('small', null, prof ? prof.especialidade : 'O salão escolhe quem estiver livre')], 2),
         linha('Data e horário', [maiuscula(fmt.dataLonga(estado.data)), h('small', null, estado.hora + ' às ' + fim + ' · ' + fmt.duracao(t.duracao))], 3),
-        linha('Seus dados', [estado.cliente.nome.trim(), h('small', null, estado.cliente.whatsapp)], 5)),
+        linha('Seus dados', [estado.cliente.nome.trim(),
+          h('small', null, estado.cliente.email.trim()),
+          h('small', null, 'CPF ' + estado.cliente.cpf),
+          h('small', null, estado.cliente.whatsapp)], 5)),
       h('div', { class: 'ag-revisao__total' }, h('span', null, 'Total, pago no salão'), h('b', null, v.principal, v.extra ? h('small', null, v.extra) : null)));
   }
 

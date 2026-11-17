@@ -144,7 +144,8 @@
         o.dataNaHora ? el('small', null, f.dataCurta(ag.data))
           : o.comData ? el('small', { class: 'ag-tab__so-mobile' }, f.dataCurta(ag.data)) : null),
       o.comData ? el('td', { class: 'ag-tab__data' }, f.dataCurta(ag.data)) : null,
-      el('td', { class: 'ag-tab__cli' }, nome, el('small', null, f.mascaraWhats(ag.cliente.whatsapp))),
+      el('td', { class: 'ag-tab__cli', title: [ag.cliente.email, ag.cliente.cpf ? 'CPF ' + f.mascaraCPF(ag.cliente.cpf) : ''].filter(Boolean).join(' · ') || null },
+        nome, el('small', null, f.mascaraWhats(ag.cliente.whatsapp))),
       el('td', { class: 'ag-tab__serv' }, ag.servicos.map(function (s) { return s.nome; }).join(' + ')),
       el('td', { class: 'ag-tab__prof' }, el('span', { class: 'ag-tab__pw' }, el('span', { class: 'ag-av', 'aria-hidden': 'true' }, ag.profissional.nome.charAt(0)), removido ? ag.profissional.nome : ag.profissional.nome.split(' ')[0])),
       el('td', { class: 'ag-tab__valor' }, valorTexto(ag)),

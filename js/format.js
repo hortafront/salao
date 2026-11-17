@@ -36,6 +36,28 @@
     if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
     return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
   }
+  function mascaraCPF(txt) {
+    var d = String(txt || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return d.slice(0, 3) + '.' + d.slice(3);
+    if (d.length <= 9) return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6);
+    return d.slice(0, 3) + '.' + d.slice(3, 6) + '.' + d.slice(6, 9) + '-' + d.slice(9);
+  }
+  // Confere os dois dígitos verificadores; recusa sequências repetidas (111.111.111-11).
+  function cpfValido(txt) {
+    var d = String(txt || '').replace(/\D/g, '');
+    if (d.length !== 11 || /^(\d)\1{10}$/.test(d)) return false;
+    function dv(n) {
+      var soma = 0;
+      for (var i = 0; i < n; i++) soma += Number(d[i]) * (n + 1 - i);
+      var r = (soma * 10) % 11;
+      return r === 10 ? 0 : r;
+    }
+    return dv(9) === Number(d[9]) && dv(10) === Number(d[10]);
+  }
+  function emailValido(txt) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(txt || '').trim());
+  }
   // waLink(texto) fala com o salão; waLink(texto, numero) fala com outro número (ex.: a cliente).
   function waLink(texto, numeroDestino) {
     var numero = numeroDestino || NUMERO_FIXO;
@@ -46,5 +68,5 @@
     return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
   }
 
-  window.TWO.format = { moeda: moeda, dataLonga: dataLonga, dataCurta: dataCurta, duracao: duracao, mascaraWhats: mascaraWhats, waLink: waLink };
+  window.TWO.format = { moeda: moeda, dataLonga: dataLonga, dataCurta: dataCurta, duracao: duracao, mascaraWhats: mascaraWhats, mascaraCPF: mascaraCPF, cpfValido: cpfValido, emailValido: emailValido, waLink: waLink };
 })();
