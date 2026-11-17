@@ -10,18 +10,18 @@
     cabelo4: '1595476108010-b4d1f102b1b1', trat: '1582095133179-bfd08e2fc6b3', beleza: '1487412947147-5cebf100ffc2',
     unhas: '1604654894610-df63bc536371', unhas2: '1610992015732-2449b76344bc', estetica: '1570172619644-dfd03ed5d881',
     spa: '1600334089648-b0d9d3028eb2', salao: '1600948836101-f9ffda59d250', salao2: '1634449571010-02389ed0f9b0',
-    salao3: '1519699047748-de8e457a634e', retrato: '1580489944761-15a19d654956',
-    // um retrato por profissional, todos em luz quente
-    ana: '1508214751196-bcfd4ca60f91', bruna: '1544005313-94ddf0286df2',
-    carla: '1531123897727-8f129e1688ce', daniela: '1494790108377-be9c29b29330'
+    retrato: '1544005313-94ddf0286df2',
+    // um retrato por profissional, os mesmos da maquete aprovada (docs/maquetes/home.html)
+    ana: '1508214751196-bcfd4ca60f91', bruna: '1567532939604-b6b5b0db2604',
+    carla: '1519699047748-de8e457a634e', daniela: '1580489944761-15a19d654956'
   };
 
   function seed() {
     var categorias = [
-      { id: 'cabelo', nome: 'Cabelo & Coloração', descricao: 'Cortes, mechas e colorações com acabamento de salão.', imagem: img(IMG.cabelo, 900) },
-      { id: 'tratamentos', nome: 'Tratamentos capilares', descricao: 'Reconstrução e hidratação para fios com brilho e força.', imagem: img(IMG.trat, 900) },
+      { id: 'cabelo', nome: 'Cabelo & Coloração', descricao: 'Cortes, mechas e colorações com acabamento de salão.', imagem: img(IMG.cabelo3, 900) },
+      { id: 'tratamentos', nome: 'Tratamentos capilares', descricao: 'Reconstrução e hidratação para fios com brilho e força.', imagem: img(IMG.cabelo4, 900) },
       { id: 'beleza', nome: 'Beleza & Design', descricao: 'Sobrancelhas e maquiagem para realçar o seu olhar.', imagem: img(IMG.beleza, 900) },
-      { id: 'unhas', nome: 'Unhas', descricao: 'Manicure, pedicure e alongamento em gel.', imagem: img(IMG.unhas, 900) },
+      { id: 'unhas', nome: 'Unhas', descricao: 'Manicure, pedicure e alongamento em gel.', imagem: img(IMG.unhas2, 900) },
       { id: 'estetica', nome: 'Estética facial', descricao: 'Cuidados para uma pele limpa e luminosa.', imagem: img(IMG.estetica, 900) },
       { id: 'spa', nome: 'Spa & Wellness', descricao: 'Momentos de pausa com spa capilar e massagem.', imagem: img(IMG.spa, 900) }
     ];
@@ -93,13 +93,13 @@
         titulo: 'Conheça a experiência TWO.',
         subtitulo: 'Hair, color & design em Fortaleza.',
         cta: 'Agende seu momento',
-        imagem: img(IMG.salao, 1600)
+        imagem: img(IMG.cabelo, 1600)
       },
       faixa: ['HAIR', 'COLOR', 'DESIGN'],
       sobre: {
         titulo: '7 anos de experiência TWO',
         texto: 'A TWO nasceu para ser a sua segunda casa. Aqui o acolhimento vem primeiro: cada atendimento é feito de pessoas e para pessoas, com tempo para ouvir, cuidar e entregar o resultado que você imaginou.',
-        imagens: [img(IMG.salao2, 900), img(IMG.salao3, 900), img(IMG.cabelo, 900)]
+        imagens: [img(IMG.salao, 1200), img(IMG.salao2, 900), img(IMG.cabelo2, 900)]
       },
       numeros: [{ valor: '7', rotulo: 'anos' }, { valor: '36,5 mil', rotulo: 'seguidores' }, { valor: '2.639', rotulo: 'publicações' }],
       galeria: [
