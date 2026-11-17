@@ -7,10 +7,13 @@
 
   var IMG = {
     cabelo: '1524504388940-b1c1722653e1', cabelo2: '1562322140-8baeececf3df', cabelo3: '1522337360788-8b13dee7a37e',
-    cabelo4: '1595476108010-b4d1f102b1b1', trat: '1610992015732-2449b76344bc', beleza: '1487412947147-5cebf100ffc2',
+    cabelo4: '1595476108010-b4d1f102b1b1', trat: '1582095133179-bfd08e2fc6b3', beleza: '1487412947147-5cebf100ffc2',
     unhas: '1604654894610-df63bc536371', unhas2: '1610992015732-2449b76344bc', estetica: '1570172619644-dfd03ed5d881',
     spa: '1600334089648-b0d9d3028eb2', salao: '1600948836101-f9ffda59d250', salao2: '1634449571010-02389ed0f9b0',
-    salao3: '1519699047748-de8e457a634e', retrato: '1580489944761-15a19d654956', retrato2: '1500917293891-ef795e70e1f6'
+    salao3: '1519699047748-de8e457a634e', retrato: '1580489944761-15a19d654956',
+    // um retrato por profissional, todos em luz quente
+    ana: '1508214751196-bcfd4ca60f91', bruna: '1544005313-94ddf0286df2',
+    carla: '1531123897727-8f129e1688ce', daniela: '1494790108377-be9c29b29330'
   };
 
   function seed() {
@@ -43,10 +46,10 @@
     });
 
     var equipe = [
-      ['ana', 'Ana Ribeiro', 'Hair expert & colorista', ['cabelo', 'tratamentos'], IMG.retrato],
-      ['bruna', 'Bruna Matos', 'Cabelo & beleza', ['cabelo', 'tratamentos', 'beleza'], IMG.retrato2],
-      ['carla', 'Carla Nunes', 'Nail designer', ['unhas'], IMG.retrato],
-      ['daniela', 'Daniela Costa', 'Estética & spa', ['estetica', 'spa', 'beleza'], IMG.retrato2]
+      ['ana', 'Ana Ribeiro', 'Hair expert & colorista', ['cabelo', 'tratamentos'], IMG.ana],
+      ['bruna', 'Bruna Matos', 'Cabelo & beleza', ['cabelo', 'tratamentos', 'beleza'], IMG.bruna],
+      ['carla', 'Carla Nunes', 'Nail designer', ['unhas'], IMG.carla],
+      ['daniela', 'Daniela Costa', 'Estética & spa', ['estetica', 'spa', 'beleza'], IMG.daniela]
     ].map(function (e) {
       return { id: e[0], nome: e[1], especialidade: e[2], categorias: e[3], foto: img(e[4], 600), instagram: '@' + e[1].split(' ')[0].toLowerCase() + '.two' };
     });
