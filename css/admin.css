@@ -190,6 +190,7 @@ body.admin { line-height: 1.45; }
   animation: toast-entra 240ms cubic-bezier(.22, .61, .36, 1) both;
   transition: opacity 300ms ease, transform 300ms ease;
 }
+.toast a { color: var(--caramelo); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
 .toast--erro { background: var(--offwhite); color: var(--preto); border: 1px solid var(--caramelo-texto); border-left-width: 4px; }
 .toast--saindo { opacity: 0; transform: translateY(8px); }
 @keyframes toast-entra { from { opacity: 0; transform: translateY(12px); } }

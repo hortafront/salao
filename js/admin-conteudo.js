@@ -99,6 +99,7 @@
       var erros = coletar.validar ? coletar.validar(form) : 0;
       if (erros) return;
       salvarSecao(sec, coletar.ler(form));
+      base = retrato();
       A.toast(NOMES[sec] + ' atualizado — já está no site.');
     });
   }
@@ -361,7 +362,26 @@
   var abas = h('div', { class: 'abas', role: 'tablist', 'aria-label': 'Seções do site' });
   var area_ = h('div', { class: 'area-painel' });
   var verSite = h('a', { class: 'link-ext', href: '../index.html', target: '_blank', rel: 'noopener' }, 'Ver no site ↗');
-  var atual = null;
+  var atual = null, base = '';
+
+  // Retrato dos campos do painel aberto: diferente do retrato inicial = há edição não salva.
+  function retrato() {
+    return Array.prototype.map.call(area_.querySelectorAll('input, textarea, select'), function (c) {
+      return c.type === 'checkbox' || c.type === 'radio' ? String(c.checked) : c.value;
+    }).join('\u0001');
+  }
+  // Troca de aba pedida pela pessoa: pergunta antes de descartar edições não salvas.
+  function trocar(id, depois) {
+    if (id === atual) { if (depois) depois(); return; }
+    if (atual && retrato() !== base) {
+      A.confirmar('Você tem alterações não salvas em ' + NOMES[atual] + '. Descartar?', { titulo: 'Descartar alterações?', botao: 'Descartar', cancelar: 'Voltar' }).then(function (ok) {
+        if (ok) { mostrar(id); if (depois) depois(); }
+      });
+      return;
+    }
+    mostrar(id);
+    if (depois) depois();
+  }
 
   function mostrar(id, forcar, inicial) {
     if (id === atual && !forcar) return;
@@ -375,6 +395,7 @@
     corpo.setAttribute('role', 'tabpanel');
     corpo.setAttribute('aria-label', 'Editar ' + NOMES[id]);
     area_.replaceChildren(corpo);
+    base = retrato();
     verSite.href = '../' + ABAS.filter(function (a) { return a.id === id; })[0].ancora;
     if (!inicial) { try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// restrito */ } }
   }
@@ -382,14 +403,13 @@
   ABAS.forEach(function (a, i) {
     abas.appendChild(h('button', {
       type: 'button', role: 'tab', 'data-aba': a.id, 'aria-selected': 'false',
-      onClick: function () { mostrar(a.id); },
+      onClick: function () { trocar(a.id); },
       onKeydown: function (e) {
         var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
         if (j === null) return;
         e.preventDefault();
         var alvo = ABAS[(j + ABAS.length) % ABAS.length].id;
-        mostrar(alvo);
-        abas.querySelector('[data-aba="' + alvo + '"]').focus();
+        trocar(alvo, function () { abas.querySelector('[data-aba="' + alvo + '"]').focus(); });
       }
     }, a.nome));
   });

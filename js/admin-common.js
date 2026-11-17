@@ -169,14 +169,17 @@
     }
     return r;
   }
-  function toast(msg, tipo) {
+  // toast(msg, tipo, {link: {texto, href}}): com link, fica mais tempo na tela.
+  function toast(msg, tipo, opts) {
     tipo = tipo === 'erro' ? 'erro' : 'ok';
-    var t = h('div', { class: 'toast toast--' + tipo, role: tipo === 'erro' ? 'alert' : 'status' }, msg);
+    var link = opts && opts.link;
+    var t = h('div', { class: 'toast toast--' + tipo, role: tipo === 'erro' ? 'alert' : 'status' }, h('span', null, msg),
+      link ? h('a', { href: link.href, target: '_blank', rel: 'noopener' }, link.texto) : null);
     regiaoToasts().appendChild(t);
     setTimeout(function () {
       t.classList.add('toast--saindo');
       setTimeout(function () { t.remove(); }, 300);
-    }, tipo === 'erro' ? 5000 : 3200);
+    }, link ? 10000 : tipo === 'erro' ? 5000 : 3200);
     return t;
   }
 

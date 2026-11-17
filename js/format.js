@@ -36,9 +36,10 @@
     if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
     return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
   }
-  function waLink(texto) {
-    var numero = NUMERO_FIXO;
-    try {
+  // waLink(texto) fala com o salão; waLink(texto, numero) fala com outro número (ex.: a cliente).
+  function waLink(texto, numeroDestino) {
+    var numero = numeroDestino || NUMERO_FIXO;
+    if (!numeroDestino) try {
       var c = window.TWO.store && window.TWO.store.getObj('conteudo');
       if (c && c.contato && c.contato.whatsapp) numero = c.contato.whatsapp;
     } catch (e) { /* usa o número fixo */ }

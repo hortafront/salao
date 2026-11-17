@@ -101,7 +101,7 @@
   function excluir(p) {
     var n = futurosDa(p.id);
     var msg = n > 0
-      ? 'Há ' + n + ' agendamentos futuros com esta profissional. Excluir mesmo assim?'
+      ? 'Há ' + n + (n === 1 ? ' agendamento futuro' : ' agendamentos futuros') + ' com esta profissional. Excluir mesmo assim?'
       : 'Excluir ' + p.nome + ' da equipe? Essa ação não pode ser desfeita.';
     A.confirmar(msg, { titulo: 'Excluir profissional', botao: 'Excluir' }).then(function (ok) {
       if (!ok) return;

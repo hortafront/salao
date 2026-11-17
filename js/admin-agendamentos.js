@@ -9,12 +9,10 @@
   function dois(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()); }
   function hoje() { return ymd(ST.agora()); }
-  // Semana de seg a sáb que contém hoje (domingo pertence à semana que acabou).
-  function semana() {
+  // Próximos 7 dias: de hoje até hoje + 6 (vale em qualquer dia da semana).
+  function proximos7() {
     var h = ST.agora();
-    var seg = new Date(h.getFullYear(), h.getMonth(), h.getDate() - ((h.getDay() + 6) % 7));
-    var sab = new Date(seg.getFullYear(), seg.getMonth(), seg.getDate() + 5);
-    return { de: ymd(seg), ate: ymd(sab) };
+    return { de: ymd(h), ate: ymd(new Date(h.getFullYear(), h.getMonth(), h.getDate() + 6)) };
   }
 
   function aoMudar(cb) {
@@ -23,8 +21,23 @@
   }
   function mudarStatus(ag, status, msg, cb) {
     ST.update('agendamentos', ag.id, { status: status });
-    window.TWO.admin.toast(msg);
+    window.TWO.admin.toast(msg, 'ok', status === 'confirmado' ? { link: { texto: 'Avisar pelo WhatsApp', href: linkAviso(ag) } } : null);
     aoMudar(cb);
+  }
+  // Mensagem pronta para a cliente (wa.me com o número dela).
+  function linkAviso(ag) {
+    var f = window.TWO.format;
+    var tel = String(ag.cliente.whatsapp || '').replace(/\D/g, '');
+    var msg = 'Olá, ' + ag.cliente.nome + '! Seu horário no TWO está confirmado: ' + ag.servicos.map(function (s) { return s.nome; }).join(' + ') +
+      ' em ' + f.dataLonga(ag.data) + ' às ' + ag.hora + ' com ' + ag.profissional.nome + '.';
+    return f.waLink(msg, '55' + tel);
+  }
+  // Valor: soma dos preços conhecidos; qualquer serviço sob consulta é avisado.
+  function valorTexto(ag) {
+    var f = window.TWO.format;
+    var sob = ag.servicos.some(function (s) { return s.preco === null; });
+    if (!sob) return f.moeda(ag.valor);
+    return ag.valor ? f.moeda(ag.valor) + ' + sob consulta' : 'Sob consulta';
   }
 
   // ---------- remarcar (modal) ----------
@@ -105,7 +118,7 @@
   function acoes(ag, cb) {
     var n = ag.cliente.nome, lista = [];
     if (ag.status === 'pendente') lista.push(botao('Confirmar', n, true, function () { mudarStatus(ag, 'confirmado', 'Agendamento confirmado.', cb); }));
-    if (ag.status === 'confirmado') lista.push(botao('Concluir', n, true, function () { mudarStatus(ag, 'concluido', 'Atendimento concluído.', cb); }));
+    if (ag.status === 'confirmado' && ag.data <= hoje()) lista.push(botao('Concluir', n, true, function () { mudarStatus(ag, 'concluido', 'Atendimento concluído.', cb); }));
     if (ag.status === 'pendente' || ag.status === 'confirmado') {
       lista.push(botao('Remarcar', n, false, function () { remarcar(ag, cb); }));
       lista.push(botao('Cancelar', n, false, function () { cancelar(ag, cb); }));
@@ -134,7 +147,7 @@
       el('td', { class: 'ag-tab__cli' }, nome, el('small', null, f.mascaraWhats(ag.cliente.whatsapp))),
       el('td', { class: 'ag-tab__serv' }, ag.servicos.map(function (s) { return s.nome; }).join(' + ')),
       el('td', { class: 'ag-tab__prof' }, el('span', { class: 'ag-tab__pw' }, el('span', { class: 'ag-av', 'aria-hidden': 'true' }, ag.profissional.nome.charAt(0)), removido ? ag.profissional.nome : ag.profissional.nome.split(' ')[0])),
-      el('td', { class: 'ag-tab__valor' }, ag.valor ? f.moeda(ag.valor) : 'Sob consulta'),
+      el('td', { class: 'ag-tab__valor' }, valorTexto(ag)),
       el('td', { class: 'ag-tab__status' }, el('span', { class: 'badge badge--' + ag.status }, ROTULO[ag.status] || ag.status)),
       el('td', { class: 'ag-tab__acts' }, acoes(ag, o.aoMudar)));
   }
@@ -145,19 +158,21 @@
       el('th', { scope: 'col' }, 'Valor'), el('th', { scope: 'col' }, 'Status'), el('th', { scope: 'col', style: { textAlign: 'right' } }, 'Ações')));
   }
 
-  window.TWO.agenda = { linha: linha, cabecalho: cabecalho, hoje: hoje, semana: semana, ymd: ymd };
+  window.TWO.agenda = { linha: linha, cabecalho: cabecalho, hoje: hoje, proximos7: proximos7, ymd: ymd };
 
   // ---------- página admin/agendamentos.html ----------
   var raiz = document.getElementById('ag-lista');
   if (!raiz) return;
-  var periodo = 'semana', status = '';
+  var periodo = 'proximos', status = '';
+  var qs = /[?&]status=(pendente|confirmado|concluido|cancelado)(&|$)/.exec(location.search);
+  if (qs) { status = qs[1]; periodo = 'todos'; }
   var chips = document.querySelectorAll('[data-periodo]');
   var seletor = document.getElementById('ag-status');
 
   function desenhar() {
     var filtro = {};
     if (periodo === 'hoje') { filtro.de = hoje(); filtro.ate = hoje(); }
-    if (periodo === 'semana') { var s = semana(); filtro.de = s.de; filtro.ate = s.ate; }
+    if (periodo === 'proximos') { var s = proximos7(); filtro.de = s.de; filtro.ate = s.ate; }
     if (status) filtro.status = status;
     var lista = ST.agendamentosComDetalhes(filtro);
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.periodo === periodo)); });
@@ -171,6 +186,7 @@
       cabecalho(true),
       el('tbody', null, lista.map(function (a) { return linha(a, { comData: true, aoMudar: desenhar }); })))));
   }
+  seletor.value = status;
   chips.forEach(function (c) { c.addEventListener('click', function () { periodo = c.dataset.periodo; desenhar(); }); });
   seletor.addEventListener('change', function () { status = seletor.value; desenhar(); });
   desenhar();

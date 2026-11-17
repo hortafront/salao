@@ -85,7 +85,7 @@ test('excluir serviço com agendamentos avisa', async () => {
   const s = await entrar('admin/servicos.html');
   await s.page.click('tr[data-id="mechas"] button[aria-label^="Excluir"]');
   const modal = s.page.locator('.modal');
-  assert.ok((await modal.innerText()).includes('agendamentos futuros'));
+  assert.ok((await modal.innerText()).includes('1 agendamento futuro'));
   await modal.locator('button:has-text("Excluir")').click();
   await s.page.waitForSelector('tr[data-id="mechas"]', { state: 'detached' });
   assert.ok(!(await lerStore(s.page, 'servicos')).some((x) => x.id === 'mechas'));
@@ -288,7 +288,9 @@ test('conteúdo: ajuda do itálico e prévia do hero', async () => {
   assert.ok((await hero.innerText()).includes('entre asteriscos'));
   await s.page.fill('form[data-secao=hero] [name=titulo]', 'Seu *momento* TWO.');
   assert.equal(await s.page.locator('.previa-hero h3 em').innerText(), 'momento');
-  await aba(s.page, 'Sobre');
+  // há edição não salva no Hero: a troca de aba pede confirmação
+  await s.page.click('[role=tab]:has-text("Sobre")');
+  await s.page.getByRole('dialog').getByRole('button', { name: 'Descartar' }).click();
   assert.ok((await s.page.locator('form[data-secao=sobre]').innerText()).includes('entre asteriscos'));
   await s.fechar();
 });

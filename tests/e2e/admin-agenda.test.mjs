@@ -23,7 +23,7 @@ test('painel bate com o store', async () => {
     await s.page.waitForSelector('[data-card="pendentes"]');
     const ags = await lerStore(s.page, 'agendamentos');
     const hoje = ags.filter((a) => a.data === '2026-11-17' && a.status !== 'cancelado').length;
-    const semana = ags.filter((a) => a.data >= '2026-11-16' && a.data <= '2026-11-21' && a.status !== 'cancelado').length;
+    const semana = ags.filter((a) => a.data >= '2026-11-17' && a.data <= '2026-11-23' && a.status !== 'cancelado').length;
     const pend = ags.filter((a) => a.status === 'pendente' && a.data >= '2026-11-17').length;
     assert.equal(await s.page.locator('[data-card="hoje"] strong').innerText(), String(hoje));
     assert.equal(await s.page.locator('[data-card="semana"] strong').innerText(), String(semana));
@@ -51,9 +51,12 @@ test('confirmar e concluir', async () => {
     await linha.getByRole('button', { name: 'Confirmar' }).click();
     assert.match(await linha.locator('.badge').innerText(), /confirmado/i);
     assert.equal((await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed6').status, 'confirmado');
-    await linha.getByRole('button', { name: 'Concluir' }).click();
-    assert.match(await linha.locator('.badge').innerText(), /conclu[ií]do/i);
-    assert.equal((await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed6').status, 'concluido');
+    // atendimento futuro ainda não pode ser concluído; o de hoje (ag-seed2) pode
+    assert.equal(await linha.getByRole('button', { name: 'Concluir' }).count(), 0);
+    const hoje = s.page.locator('tr[data-id="ag-seed2"]');
+    await hoje.getByRole('button', { name: 'Concluir' }).click();
+    assert.match(await hoje.locator('.badge').innerText(), /conclu[ií]do/i);
+    assert.equal((await lerStore(s.page, 'agendamentos')).find((a) => a.id === 'ag-seed2').status, 'concluido');
     assert.deepEqual(s.erros, []);
   } finally { await s.fechar(); }
 });

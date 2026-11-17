@@ -19,6 +19,10 @@ test('mascaraWhats', () => {
   assert.equal(f.mascaraWhats('(85) 9'), '(85) 9');
   assert.equal(f.mascaraWhats('8'), '(8');
 });
+test('waLink com número de destino', () => {
+  assert.equal(f.waLink('Oi', '5585999990000'), 'https://wa.me/5585999990000?text=Oi');
+});
+
 test('waLink', () => {
   assert.equal(f.waLink('Olá'), 'https://wa.me/5585981822504?text=Ol%C3%A1');
 });

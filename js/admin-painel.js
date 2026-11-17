@@ -15,7 +15,7 @@
 
   function desenhar() {
     var agora = ST.agora();
-    var hoje = A.hoje(), sem = A.semana();
+    var hoje = A.hoje(), sem = A.proximos7();
     var todos = ST.agendamentosComDetalhes();
     var ativos = todos.filter(function (a) { return a.status !== 'cancelado'; });
     var deHoje = ativos.filter(function (a) { return a.data === hoje; });
@@ -41,15 +41,18 @@
     nums.textContent = '';
     nums.append(
       card('hoje', 'Hoje', deHoje.length, concluidosHoje + (concluidosHoje === 1 ? ' já concluído' : ' já concluídos')),
-      card('semana', 'Esta semana', daSemana.length, 'de segunda a sábado'),
+      card('semana', 'Próximos 7 dias', daSemana.length, 'de hoje até ' + F.dataCurta(sem.ate)),
       card('pendentes', 'Pendentes', pendentes.length, 'esperando confirmação', pendentes.length > 0),
       card('livres', 'Horários livres hoje', livres, 'entre ' + equipe.length + ' profissionais'));
 
-    // Próximos atendimentos: 5 a partir de agora, ainda abertos (pendente ou confirmado).
+    // Próximos atendimentos: 5 ainda abertos a partir de agora, pendentes primeiro.
     var agoraHHMM = (agora.getHours() < 10 ? '0' : '') + agora.getHours() + ':' + (agora.getMinutes() < 10 ? '0' : '') + agora.getMinutes();
     var proximos = todos.filter(function (a) {
       return (a.status === 'pendente' || a.status === 'confirmado') && (a.data > hoje || (a.data === hoje && a.hora >= agoraHHMM));
-    }).slice(0, 5);
+    });
+    // pedidos pendentes primeiro (o pedido novo nunca fica escondido); dentro de cada grupo, por data e hora
+    proximos = proximos.filter(function (a) { return a.status === 'pendente'; })
+      .concat(proximos.filter(function (a) { return a.status !== 'pendente'; })).slice(0, 5);
     var lista = document.getElementById('painel-proximos');
     lista.textContent = '';
     if (!proximos.length) {
@@ -84,7 +87,7 @@
 
     var aviso = document.getElementById('painel-aviso');
     aviso.hidden = !pendentes.length;
-    document.getElementById('painel-aviso-txt').textContent = pendentes.length + (pendentes.length === 1 ? ' pedido espera' : ' pedidos esperam') + ' resposta. Clientes confirmados recebem a mensagem no WhatsApp. ';
+    document.getElementById('painel-aviso-txt').textContent = pendentes.length + (pendentes.length === 1 ? ' pedido espera' : ' pedidos esperam') + ' resposta. Ao confirmar, você pode avisar a cliente pelo WhatsApp. ';
   }
   desenhar();
 })();

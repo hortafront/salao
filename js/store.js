@@ -162,7 +162,7 @@
       return Object.assign({}, a, {
         servicos: a.servicoIds.map(function (sid) {
           var s = servs.filter(function (x) { return x.id === sid; })[0];
-          return { id: sid, nome: s ? s.nome : 'Serviço removido' };
+          return { id: sid, nome: s ? s.nome : 'Serviço removido', preco: s ? s.preco : undefined };
         }),
         profissional: { id: a.profissionalId, nome: prof ? prof.nome : 'Profissional removido' }
       });

@@ -110,7 +110,7 @@
   function excluir(s) {
     var n = futurosDoServico(s.id);
     var msg = n > 0
-      ? 'Há ' + n + ' agendamentos futuros com este serviço. Excluir mesmo assim?'
+      ? 'Há ' + n + (n === 1 ? ' agendamento futuro' : ' agendamentos futuros') + ' com este serviço. Excluir mesmo assim?'
       : 'Excluir "' + s.nome + '"? Essa ação não pode ser desfeita.';
     A.confirmar(msg, { titulo: 'Excluir serviço', botao: 'Excluir' }).then(function (ok) {
       if (!ok) return;

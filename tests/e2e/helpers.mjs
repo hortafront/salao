@@ -47,7 +47,7 @@ export async function abrir(caminho, {
   page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
   if (bloquearCdn) await page.route(/cdnjs\.cloudflare\.com|unpkg\.com/, (r) => r.abort());
   await page.clock.install({ time: new Date(agora) });
-  await page.goto(url(caminho));
+  await page.goto(url(caminho), { waitUntil: 'domcontentloaded' });
   return {
     page,
     contexto: ctx,
@@ -56,7 +56,9 @@ export async function abrir(caminho, {
   };
 }
 
-export function semRolagemHorizontal(page) {
+// Mede o layout final: espera o 'load' (abrir() só espera domcontentloaded).
+export async function semRolagemHorizontal(page) {
+  await page.waitForLoadState('load');
   return page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
 }
 
