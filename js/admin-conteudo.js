@@ -15,6 +15,7 @@
   ];
   var NOMES = { hero: 'Hero', faixa: 'Faixa', sobre: 'Sobre', numeros: 'Números', galeria: 'Galeria', depoimentos: 'Depoimentos', dicas: 'Dicas', contato: 'Contato' };
   var URL_OK = /^https?:\/\/\S+$/i;
+  var AJUDA_ITALICO = 'Para destacar uma palavra em itálico, escreva entre asteriscos: *experiência*. Sem asteriscos, o site destaca a palavra mais longa.';
   var ICO = {
     cima: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
     baixo: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
@@ -42,7 +43,11 @@
     var img = h('img', { alt: '', src: valor || null });
     TWO.ui.imgFallback(img);
     var inp = h('input', { name: name, type: 'text', inputmode: 'url', value: valor || '', placeholder: 'https://' });
-    inp.addEventListener('input', function () { img.classList.remove('img--quebrada'); img.src = inp.value.trim(); });
+    inp.addEventListener('input', function () {
+      var v = inp.value.trim();
+      img.classList.remove('img--quebrada');
+      if (URL_OK.test(v)) img.src = v; else img.removeAttribute('src');
+    });
     var c = campo(rotulo, inp);
     c.insertBefore(h('div', { class: 'url' }, img, inp), c.querySelector('.campo__erro'));
     return c;
@@ -102,7 +107,7 @@
   function painelHero() {
     var d = conteudo().hero || {};
     var form = h('form');
-    var t = req(campo('Título', area('titulo', d.titulo, 2)));
+    var t = req(campo('Título', area('titulo', d.titulo, 2), AJUDA_ITALICO));
     var s = req(campo('Subtítulo', area('subtitulo', d.subtitulo, 3)));
     var b = req(campo('Texto do botão', texto('cta', d.cta), 'O botão sempre leva para a página de agendamento.'));
     var u = reqUrl(urlCampo('URL da imagem', 'imagem', d.imagem));
@@ -112,7 +117,10 @@
     var moldura = h('div', { class: 'moldura' });
     function atualizar() {
       var v = function (n) { return form.querySelector('[name="' + n + '"]').value; };
-      pTit.textContent = v('titulo'); pSub.textContent = v('subtitulo'); pCta.textContent = v('cta');
+      // mesma regra do site: "*palavra*" vira itálico
+      var m = v('titulo').match(/^(.*?)\*([^*]+)\*(.*)$/);
+      if (m) pTit.replaceChildren(m[1], h('em', null, m[2]), m[3]); else pTit.textContent = v('titulo');
+      pSub.textContent = v('subtitulo'); pCta.textContent = v('cta');
       var im = v('imagem').trim();
       mini.style.backgroundImage = URL_OK.test(im) ? 'url("' + im.replace(/"/g, '%22') + '")' : 'none';
     }
@@ -161,7 +169,7 @@
   function painelSobre() {
     var d = conteudo().sobre || {};
     var form = h('form');
-    form.append(req(campo('Título', texto('titulo', d.titulo))), req(campo('Texto', area('texto', d.texto, 6))));
+    form.append(req(campo('Título', texto('titulo', d.titulo), AJUDA_ITALICO)), req(campo('Texto', area('texto', d.texto, 6))));
     for (var i = 0; i < 3; i++) form.appendChild(reqUrl(urlCampo('Foto ' + (i + 1) + ' (URL)', 'imagem' + i, (d.imagens || [])[i])));
     aoSalvar(form, 'sobre', { ler: function (fm) {
       var o = Object.assign({}, conteudo().sobre);
@@ -264,7 +272,7 @@
         var img = h('img', { alt: it.legenda || 'Foto ' + (i + 1), src: it.imagem || null });
         TWO.ui.imgFallback(img);
         var url = h('input', { name: 'imagem', type: 'text', inputmode: 'url', value: it.imagem, placeholder: 'https://', 'aria-label': 'URL da foto ' + (i + 1), 'data-url': '' });
-        url.addEventListener('input', function () { img.classList.remove('img--quebrada'); img.src = url.value.trim(); });
+        url.addEventListener('input', function () { var v = url.value.trim(); img.classList.remove('img--quebrada'); if (URL_OK.test(v)) img.src = v; else img.removeAttribute('src'); });
         var ids = cats.map(function (c) { return c.id; });
         var sel = h('select', { name: 'categoria', 'aria-label': 'Categoria da foto ' + (i + 1) },
           (ids.indexOf(it.categoria) === -1 && it.categoria ? [{ id: it.categoria, nome: it.categoria }] : []).concat(cats).map(function (c) {
@@ -314,16 +322,25 @@
     var form = h('form');
     var zap = campo('WhatsApp', texto('whatsapp', d.whatsapp, { inputmode: 'numeric' }), 'Só dígitos, com DDI e DDD. Ex.: 5585981822504.');
     var insta = campo('Instagram', texto('instagram', d.instagram), 'Sem o @.');
-    form.append(req(campo('Endereço', texto('endereco', d.endereco))), zap, insta, campo('URL do mapa', texto('mapaUrl', d.mapaUrl)));
+    var mapa = campo('URL do mapa', texto('mapaUrl', d.mapaUrl, { inputmode: 'url', placeholder: 'https://' }), 'Link de incorporação do Google Maps, começando com https://. Em branco, fica só o cartão com o endereço.');
+    form.append(req(campo('Endereço', texto('endereco', d.endereco))), zap, insta, mapa);
     aoSalvar(form, 'contato', {
       validar: function (f) {
+        var erros = 0;
         var w = f.querySelector('[name=whatsapp]');
         if (!/^\d{12,13}$/.test(w.value.trim())) {
           marcar(w, 'Use só dígitos, com 12 ou 13 dígitos (ex.: 5585981822504).');
           w.focus();
-          return 1;
+          erros++;
         }
-        return 0;
+        var m = f.querySelector('[name=mapaUrl]');
+        // o site só incorpora mapas em https (ver urlSegura em home.js)
+        if (m.value.trim() && !/^https:\/\/\S+$/i.test(m.value.trim())) {
+          marcar(m, 'Use um endereço que comece com https://.');
+          if (!erros) m.focus();
+          erros++;
+        }
+        return erros;
       },
       ler: function (f) {
         var o = Object.assign({}, conteudo().contato);

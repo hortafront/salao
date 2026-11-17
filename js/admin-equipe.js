@@ -2,6 +2,7 @@
   var TWO = window.TWO, h = TWO.ui.el, store = TWO.store, A = TWO.admin;
   var main = document.getElementById('conteudo');
   if (!main) return;
+  var URL_OK = /^https?:\/\/\S+$/i;
 
   function futurosDa(id) {
     var a = store.agora();
@@ -46,7 +47,9 @@
     var previa = h('img', { class: 'previa-foto', alt: 'Pré-visualização da foto', src: e.foto || null });
     function atualizar() {
       previa.classList.remove('img--quebrada');
-      if (foto.value.trim()) { previa.src = foto.value.trim(); previa.hidden = false; } else { previa.removeAttribute('src'); previa.hidden = true; }
+      // só pré-visualiza endereços http(s); o resto é recusado ao salvar
+      var v = foto.value.trim();
+      if (URL_OK.test(v)) { previa.src = v; previa.hidden = false; } else { previa.removeAttribute('src'); previa.hidden = true; }
     }
     foto.addEventListener('input', atualizar);
     TWO.ui.imgFallback(previa);
@@ -81,6 +84,8 @@
       var erros = {};
       if (!String(d.nome || '').trim()) erros.nome = 'Informe o nome.';
       if (!cats.length) erros.categorias = 'Escolha ao menos uma categoria.';
+      var url = String(d.foto || '').trim();
+      if (url && !URL_OK.test(url)) erros.foto = 'Use um endereço que comece com http:// ou https://.';
       if (A.mostrarErros(form, erros)) return;
       var dados = {
         nome: d.nome.trim(), especialidade: String(d.especialidade || '').trim(),

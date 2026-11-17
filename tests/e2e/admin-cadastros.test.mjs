@@ -109,7 +109,7 @@ async function novaPessoa(page, d) {
   const f = '#form-equipe ';
   await page.fill(f + '[name=nome]', d.nome);
   await page.fill(f + '[name=especialidade]', 'Nail designer');
-  await page.fill(f + '[name=foto]', 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600');
+  await page.fill(f + '[name=foto]', d.foto ?? 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600');
   await page.fill(f + '[name=instagram]', '@lia.two');
   for (const c of d.categorias) await page.check(f + `[name=categorias][value=${c}]`);
   await page.click(f + 'button[type=submit]');
@@ -150,6 +150,25 @@ test('equipe exige categoria', async () => {
   await novaPessoa(s.page, { nome: 'Sem Categoria', categorias: [] });
   assert.ok((await s.page.locator('#form-equipe').innerText()).includes('Escolha ao menos uma categoria'));
   assert.equal((await lerStore(s.page, 'equipe')).length, antes);
+  await s.fechar();
+});
+
+test('equipe: foto só aceita http(s)', async () => {
+  const s = await entrar('admin/equipe.html');
+  const antes = (await lerStore(s.page, 'equipe')).length;
+  for (const ruim of ['javascript:alert(1)', 'data:image/png;base64,AAAA', 'fotos/lia.jpg']) {
+    if (await s.page.locator('#form-equipe').count()) await s.page.locator('#form-equipe [data-fechar]').click();
+    await novaPessoa(s.page, { nome: 'Lia Prado', categorias: ['unhas'], foto: ruim });
+    assert.equal(await s.page.locator('#form-equipe [name=foto]').getAttribute('aria-invalid'), 'true', ruim);
+    assert.ok((await s.page.locator('#form-equipe').innerText()).includes('http:// ou https://'), ruim);
+    assert.equal((await lerStore(s.page, 'equipe')).length, antes, ruim);
+  }
+  // sem foto continua permitido
+  await s.page.locator('#form-equipe [data-fechar]').click();
+  await novaPessoa(s.page, { nome: 'Lia Prado', categorias: ['unhas'], foto: '' });
+  await s.page.waitForSelector('.eq-card:has-text("Lia Prado")');
+  assert.equal((await lerStore(s.page, 'equipe')).find((x) => x.nome === 'Lia Prado').foto, '');
+  assert.deepEqual(s.erros, []);
   await s.fechar();
 });
 
@@ -232,6 +251,45 @@ test('contato valida WhatsApp', async () => {
   await s.page.fill(f + '[name=whatsapp]', '5585999998888');
   await s.page.click(f + 'button[type=submit]');
   await s.page.waitForFunction(() => JSON.parse(localStorage.getItem('two:v1:conteudo')).contato.whatsapp === '5585999998888');
+  await s.fechar();
+});
+
+test('contato: URL do mapa só aceita https', async () => {
+  const s = await entrar('admin/conteudo.html');
+  await aba(s.page, 'Contato');
+  const f = 'form[data-secao=contato] ';
+  const original = (await lerStore(s.page, 'conteudo')).contato.mapaUrl;
+  for (const ruim of ['javascript:alert(1)', 'http://maps.google.com/?output=embed', 'maps.google.com']) {
+    await s.page.fill(f + '[name=mapaUrl]', ruim);
+    await s.page.click(f + 'button[type=submit]');
+    assert.equal(await s.page.locator(f + '[name=mapaUrl]').getAttribute('aria-invalid'), 'true', ruim);
+    assert.ok((await s.page.locator(f).innerText()).includes('comece com https://'), ruim);
+    assert.equal((await lerStore(s.page, 'conteudo')).contato.mapaUrl, original, ruim);
+  }
+  const novo = 'https://www.google.com/maps?q=Fortaleza&output=embed';
+  await s.page.fill(f + '[name=mapaUrl]', novo);
+  await s.page.click(f + 'button[type=submit]');
+  await s.page.waitForFunction((u) => JSON.parse(localStorage.getItem('two:v1:conteudo')).contato.mapaUrl === u, novo);
+  // em branco também vale: o site mostra só o cartão do endereço
+  await s.page.fill(f + '[name=mapaUrl]', '');
+  await s.page.click(f + 'button[type=submit]');
+  await s.page.waitForFunction(() => JSON.parse(localStorage.getItem('two:v1:conteudo')).contato.mapaUrl === '');
+  await s.page.goto(url('index.html'));
+  assert.equal(await s.page.locator('#contato iframe').count(), 0);
+  assert.ok((await s.page.locator('#contato').innerText()).includes('Pátio Dom Luís'));
+  assert.deepEqual(s.erros, []);
+  await s.fechar();
+});
+
+test('conteúdo: ajuda do itálico e prévia do hero', async () => {
+  const s = await entrar('admin/conteudo.html');
+  await aba(s.page, 'Hero');
+  const hero = s.page.locator('form[data-secao=hero]');
+  assert.ok((await hero.innerText()).includes('entre asteriscos'));
+  await s.page.fill('form[data-secao=hero] [name=titulo]', 'Seu *momento* TWO.');
+  assert.equal(await s.page.locator('.previa-hero h3 em').innerText(), 'momento');
+  await aba(s.page, 'Sobre');
+  assert.ok((await s.page.locator('form[data-secao=sobre]').innerText()).includes('entre asteriscos'));
   await s.fechar();
 });
 
