@@ -254,7 +254,7 @@ test('celular: Continuar fica na barra fixa', async () => {
 });
 
 test('sem rolagem horizontal / sem erros', async () => {
-  for (const largura of [360, 1366]) {
+  for (const largura of [360, 768, 1366]) {
     for (const caminho of ['servicos.html', 'agendar.html']) {
       const { page, erros, fechar } = await abrir(caminho, { largura });
       await page.waitForLoadState('networkidle');
@@ -278,6 +278,63 @@ test('sem rolagem horizontal / sem erros', async () => {
     await page.getByText('Agendamento recebido').waitFor();
     assert.equal(await semRolagemHorizontal(page), true, `confirmação @${largura}`);
     assert.deepEqual(erros, [], `fluxo @${largura}`);
+    await fechar();
+  }
+});
+
+// Caramelo puro como cor de texto sobre fundo claro só em tamanho ≥ 24px (restrição global de contraste).
+function caramelosPequenos(page) {
+  return page.evaluate(() => {
+    const CARAMELO = 'rgb(176, 138, 91)';
+    const PRETO = 'rgb(20, 20, 20)';
+    function fundo(el) {
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
+        const bg = getComputedStyle(n).backgroundColor;
+        if (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) return bg;
+      }
+      return getComputedStyle(document.body).backgroundColor;
+    }
+    const ruins = [];
+    document.querySelectorAll('body *').forEach((el) => {
+      const temTexto = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim());
+      // o logo ("HAIR DESIGN" em caramelo) é a marca definida na restrição global e fica de fora
+      if (!temTexto || !el.getClientRects().length || el.closest('.logo')) return;
+      const cs = getComputedStyle(el);
+      if (cs.color !== CARAMELO || parseFloat(cs.fontSize) >= 24) return;
+      if (fundo(el) === PRETO) return;
+      ruins.push(`${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}" ${cs.fontSize}`);
+    });
+    return ruins;
+  });
+}
+
+test('texto caramelo sobre fundo claro só com 24px ou mais', async () => {
+  for (const largura of [390, 768, 1366]) {
+    const s = await abrir('servicos.html', { largura, reducedMotion: 'reduce' });
+    assert.deepEqual(await caramelosPequenos(s.page), [], `servicos @${largura}`);
+    await s.fechar();
+
+    const { page, fechar } = await abrir('agendar.html', { largura, reducedMotion: 'reduce' });
+    await page.locator('input[name="servico"][value="corte"]').check();
+    await page.locator('input[name="servico"][value="mechas"]').check();
+    assert.deepEqual(await caramelosPequenos(page), [], `passo 1 @${largura}`);
+    await continuar(page);
+    await continuar(page);
+    await page.locator(`.ag-dia[data-data="${QUARTA}"]`).click();
+    assert.deepEqual(await caramelosPequenos(page), [], `passo 3 @${largura}`);
+    await continuar(page);
+    await page.locator('.ag-slot:not([disabled])').first().click();
+    assert.deepEqual(await caramelosPequenos(page), [], `passo 4 @${largura}`);
+    await continuar(page);
+    await continuar(page);
+    assert.deepEqual(await caramelosPequenos(page), [], `passo 5 com erros @${largura}`);
+    await page.getByLabel('Nome', { exact: true }).fill('Mariana Alves');
+    await page.getByLabel('WhatsApp', { exact: true }).fill('85999998888');
+    await continuar(page);
+    assert.deepEqual(await caramelosPequenos(page), [], `passo 6 @${largura}`);
+    await page.getByRole('button', { name: /Confirmar agendamento/ }).first().click();
+    await page.getByText('Agendamento recebido').waitFor();
+    assert.deepEqual(await caramelosPequenos(page), [], `confirmação @${largura}`);
     await fechar();
   }
 });
