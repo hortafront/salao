@@ -55,10 +55,10 @@
     if (!proximos.length) {
       lista.appendChild(el('div', { class: 'vazio' }, el('strong', null, 'Nenhum atendimento à frente.'), 'Quando houver novos pedidos, eles aparecem aqui.'));
     } else {
-      lista.appendChild(el('div', { class: 'tabela-rolagem' }, el('table', { class: 'tabela', 'data-proximos': '' },
+      lista.appendChild(el('div', { class: 'tabela-rolagem' }, el('table', { class: 'tabela ag-tab', 'data-proximos': '' },
         el('caption', { class: 'sr-only' }, 'Próximos atendimentos'),
-        A.cabecalho(true),
-        el('tbody', null, proximos.map(function (a) { return A.linha(a, { comData: true, aoMudar: desenhar }); })))));
+        A.cabecalho(false),
+        el('tbody', null, proximos.map(function (a) { return A.linha(a, { dataNaHora: true, aoMudar: desenhar }); })))));
     }
 
     // Ocupação de hoje por profissional.
@@ -71,7 +71,7 @@
       totalOcup += ocup; totalExp += expediente;
       var pct = expediente ? Math.round(ocup / expediente * 100) : 0;
       return el('li', null,
-        el('span', { class: 'av', 'aria-hidden': 'true' }, p.nome.charAt(0)),
+        el('span', { class: 'ag-av ocup__av', 'aria-hidden': 'true' }, p.nome.charAt(0)),
         el('span', { class: 'nome' }, p.nome.split(' ')[0]),
         el('span', { class: 'qt' }, horasTexto(ocup) + ' de ' + horasTexto(expediente)),
         el('span', { class: 'barra', role: 'img', 'aria-label': pct + '% ocupado' }, el('i', { style: { width: pct + '%' } })));

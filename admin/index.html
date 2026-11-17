@@ -29,7 +29,17 @@
 }
 .grade{display:grid;gap:28px;margin-top:36px}
 .grade>*{min-width:0}
-@media (min-width:1200px){.grade{grid-template-columns:minmax(0,1fr) 264px;align-items:start}}
+/* a ocupação vai para o lado só quando a tabela cabe sem rolar */
+@media (min-width:1280px){.grade{grid-template-columns:minmax(0,1fr) 264px;align-items:start}}
+/* a tabela do painel divide a largura com a ocupação: nomes e serviços quebram linha, o respiro entre colunas encolhe
+   e, abaixo de 1366px, as ações também podem quebrar (nada fica escondido atrás de rolagem) */
+[data-proximos] .ag-tab__cli{white-space:normal;min-width:90px}
+[data-proximos] .ag-tab__serv{min-width:96px}
+@media (min-width:900px){
+  [data-proximos] th,[data-proximos] td{padding-left:6px;padding-right:6px}
+  [data-proximos] .ag-tab__sep{margin:0 2px}
+}
+@media (min-width:900px) and (max-width:1365px){[data-proximos] .ag-tab__acts{white-space:normal;line-height:1.9}}
 .bloco-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
 .bloco-h h2{font:400 26px/1.1 var(--fonte-titulo)}
 .bloco-h a{font-size:13px;color:var(--cinza);text-decoration:none;border-bottom:1px solid var(--areia);padding-bottom:1px;white-space:nowrap}
@@ -38,7 +48,7 @@
 .ocup .nota{font-size:13px;color:var(--cinza);margin-top:4px}
 .ocup ul{list-style:none;padding:0;margin-top:18px;display:grid;gap:18px}
 .ocup li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px 12px}
-.ocup .av{width:28px;height:28px;grid-row:1/3}
+.ocup .ocup__av{width:28px;height:28px;grid-row:1/3}
 .ocup .nome{font-weight:400}
 .ocup .qt{font-size:12.5px;color:var(--cinza);font-variant-numeric:tabular-nums}
 .barra{grid-column:2/4;height:4px;background:var(--areia);position:relative;overflow:hidden}

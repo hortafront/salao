@@ -209,3 +209,33 @@ for (const largura of [360, 768, 1024, 1366]) {
     });
   }
 }
+
+test('tabelas da agenda: estilos no admin.css, ações visíveis sem rolar a tabela', async () => {
+  const s = await abrir('admin/login.html', { largura: 1366 });
+  try {
+    await loginAdmin(s.page);
+    // nada de <style> injetado pelo JS; classes com prefixo próprio
+    assert.equal(await s.page.locator('#estilo-agenda').count(), 0);
+    assert.ok(await s.page.locator('[data-proximos].ag-tab td.ag-tab__acts').count() > 0);
+    for (const largura of [900, 1024, 1200, 1280, 1366, 1440, 1920]) {
+      await s.page.setViewportSize({ width: largura, height: 900 });
+      const [total, visivel] = await s.page.locator('#painel-proximos .tabela-rolagem').evaluate((e) => [e.scrollWidth, e.clientWidth]);
+      assert.ok(total <= visivel, `painel @${largura}: ${total} > ${visivel}`);
+    }
+    // painel: a data fica embaixo da hora, sem coluna "Data"
+    await s.page.setViewportSize({ width: 1366, height: 900 });
+    assert.equal(await s.page.locator('[data-proximos] th', { hasText: /^Data$/ }).count(), 0);
+    assert.equal(await s.page.locator('[data-proximos] tr[data-id="ag-seed2"] .ag-tab__hora small').isVisible(), true);
+    // agendamentos: no desktop a data aparece só na coluna (a cópia sob a hora é do celular)
+    await s.page.goto(url('admin/agendamentos.html'));
+    const linha = s.page.locator('tr[data-id="ag-seed2"]');
+    assert.equal(await linha.locator('.ag-tab__so-mobile').isVisible(), false);
+    assert.equal(await linha.locator('.ag-tab__data').isVisible(), true);
+    await s.page.setViewportSize({ width: 390, height: 800 });
+    assert.equal(await linha.locator('.ag-tab__so-mobile').isVisible(), true);
+    assert.equal(await linha.locator('.ag-tab__data').isVisible(), false);
+    const alvo = await linha.getByRole('button', { name: /^Remarcar/ }).boundingBox();
+    assert.ok(alvo.height >= 44, 'alvo de toque das ações no celular');
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});

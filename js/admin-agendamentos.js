@@ -17,52 +17,6 @@
     return { de: ymd(seg), ate: ymd(sab) };
   }
 
-  var CSS = [
-    '.hora{font-family:var(--fonte-titulo);font-size:21px;font-weight:400;white-space:nowrap}',
-    '.hora small{display:block;font:300 12.5px var(--fonte-texto);color:var(--cinza)}',
-    '.cli{font-weight:400;white-space:nowrap}',
-    '.cli a{text-decoration:none;border-bottom:1px solid transparent}',
-    '.cli a:hover{border-color:var(--caramelo)}',
-    '.cli small{display:block;font-weight:300;font-size:12.5px;color:var(--cinza)}',
-    '.serv{color:var(--cinza);min-width:110px}',
-    '.pw{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}',
-    '.av{width:24px;height:24px;border-radius:50%;background:var(--areia);color:var(--preto);display:grid;place-items:center;font-size:11px;font-weight:400;flex:none}',
-    '.valor{white-space:nowrap;font-weight:400;font-variant-numeric:tabular-nums}',
-    '.acts{white-space:nowrap;font-size:13px;text-align:right}',
-    '.acts .acao{color:var(--preto);border-bottom:1px solid transparent;padding:0}',
-    '.acts .acao:hover{border-color:var(--caramelo)}',
-    '.acts .acao.forte{color:var(--caramelo-texto);font-weight:400}',
-    '.acts .sep{color:var(--areia);margin:0 5px}',
-    'tr.feito td:not(.status){color:var(--cinza)}',
-    'tr.cancel .hora, tr.cancel .cli{color:var(--cinza)}',
-    '.so-mobile{display:none}',
-    '@media (min-width:900px){.cli small{display:none}}',
-    '@media (max-width:899px){',
-    '.acts{text-align:left}',
-    '.acts .acao{min-height:44px;padding:0 8px}',
-    '.acts .sep{display:none}',
-    '.so-mobile{display:block}',
-    '.tabela td.data{display:none}',
-    '.tabela, .tabela tbody{display:block;background:none;border:0}',
-    '.tabela thead{display:none}',
-    '.tabela tr{display:grid;grid-template-columns:62px 1fr auto;gap:4px 14px;padding:16px;margin-bottom:10px;background:rgba(255,255,255,.55);border:1px solid var(--areia)}',
-    '.tabela td, .tabela td:first-child, .tabela td:last-child{padding:0;border:0}',
-    '.tabela td.hora{grid-row:1/3;align-self:start;font-size:24px;line-height:1}',
-    '.tabela td.cli{grid-column:2}',
-    '.tabela td.status{grid-column:3;grid-row:1;justify-self:end}',
-    '.tabela td.serv{grid-column:2/4;grid-row:2}',
-    '.tabela td.prof{grid-column:2;grid-row:3;margin-top:8px}',
-    '.tabela td.valor{grid-column:3;grid-row:3;margin-top:8px;justify-self:end;align-self:center}',
-    '.tabela td.acts{grid-column:1/4;grid-row:4;margin-top:8px;padding-top:4px;border-top:1px solid rgba(221,212,199,.8)}',
-    '}'
-  ].join('\n');
-  function estilos() {
-    if (document.getElementById('estilo-agenda')) return;
-    var s = el('style', { id: 'estilo-agenda' });
-    s.textContent = CSS;
-    document.head.appendChild(s);
-  }
-
   function aoMudar(cb) {
     if (window.TWO.admin.atualizarPendentes) window.TWO.admin.atualizarPendentes();
     if (cb) cb();
@@ -146,7 +100,7 @@
 
   // ---------- linha da tabela ----------
   function botao(texto, nome, forte, fn) {
-    return el('button', { type: 'button', class: 'acao' + (forte ? ' forte' : ''), 'aria-label': texto + ' ' + nome, onClick: fn }, texto);
+    return el('button', { type: 'button', class: 'ag-tab__acao' + (forte ? ' ag-tab__acao--forte' : ''), 'aria-label': texto + ' ' + nome, onClick: fn }, texto);
   }
   function acoes(ag, cb) {
     var n = ag.cliente.nome, lista = [];
@@ -158,9 +112,11 @@
     }
     if (!lista.length) return '—';
     var saida = [];
-    lista.forEach(function (b, i) { if (i) saida.push(el('span', { class: 'sep', 'aria-hidden': 'true' }, '·')); saida.push(b); });
+    lista.forEach(function (b, i) { if (i) saida.push(el('span', { class: 'ag-tab__sep', 'aria-hidden': 'true' }, '·')); saida.push(b); });
     return saida;
   }
+  // o.comData: coluna "Data" (no celular a data desce para baixo da hora).
+  // o.dataNaHora: sem coluna; a data fica sempre embaixo da hora (painel, que é mais estreito).
   function linha(ag, o) {
     o = o || {};
     var f = window.TWO.format;
@@ -169,16 +125,18 @@
       ? el('a', { href: 'https://wa.me/55' + tel, target: '_blank', rel: 'noopener', 'aria-label': 'Conversar com ' + ag.cliente.nome + ' no WhatsApp' }, ag.cliente.nome)
       : ag.cliente.nome;
     var removido = ag.profissional.nome === 'Profissional removido';
-    var cls = ag.status === 'concluido' ? 'feito' : ag.status === 'cancelado' ? 'cancel' : '';
+    var cls = ag.status === 'concluido' ? 'ag-tab__linha--feito' : ag.status === 'cancelado' ? 'ag-tab__linha--cancel' : '';
     return el('tr', { dataset: { id: ag.id, status: ag.status }, class: cls },
-      el('td', { class: 'hora' }, ag.hora, o.comData ? el('small', { class: 'so-mobile' }, f.dataCurta(ag.data)) : null),
-      o.comData ? el('td', { class: 'data' }, f.dataCurta(ag.data)) : null,
-      el('td', { class: 'cli' }, nome, el('small', null, f.mascaraWhats(ag.cliente.whatsapp))),
-      el('td', { class: 'serv' }, ag.servicos.map(function (s) { return s.nome; }).join(' + ')),
-      el('td', { class: 'prof' }, el('span', { class: 'pw' }, el('span', { class: 'av', 'aria-hidden': 'true' }, ag.profissional.nome.charAt(0)), removido ? ag.profissional.nome : ag.profissional.nome.split(' ')[0])),
-      el('td', { class: 'valor' }, ag.valor ? f.moeda(ag.valor) : 'Sob consulta'),
-      el('td', { class: 'status' }, el('span', { class: 'badge badge--' + ag.status }, ROTULO[ag.status] || ag.status)),
-      el('td', { class: 'acts' }, acoes(ag, o.aoMudar)));
+      el('td', { class: 'ag-tab__hora' }, ag.hora,
+        o.dataNaHora ? el('small', null, f.dataCurta(ag.data))
+          : o.comData ? el('small', { class: 'ag-tab__so-mobile' }, f.dataCurta(ag.data)) : null),
+      o.comData ? el('td', { class: 'ag-tab__data' }, f.dataCurta(ag.data)) : null,
+      el('td', { class: 'ag-tab__cli' }, nome, el('small', null, f.mascaraWhats(ag.cliente.whatsapp))),
+      el('td', { class: 'ag-tab__serv' }, ag.servicos.map(function (s) { return s.nome; }).join(' + ')),
+      el('td', { class: 'ag-tab__prof' }, el('span', { class: 'ag-tab__pw' }, el('span', { class: 'ag-av', 'aria-hidden': 'true' }, ag.profissional.nome.charAt(0)), removido ? ag.profissional.nome : ag.profissional.nome.split(' ')[0])),
+      el('td', { class: 'ag-tab__valor' }, ag.valor ? f.moeda(ag.valor) : 'Sob consulta'),
+      el('td', { class: 'ag-tab__status' }, el('span', { class: 'badge badge--' + ag.status }, ROTULO[ag.status] || ag.status)),
+      el('td', { class: 'ag-tab__acts' }, acoes(ag, o.aoMudar)));
   }
   function cabecalho(comData) {
     return el('thead', null, el('tr', null,
@@ -187,8 +145,7 @@
       el('th', { scope: 'col' }, 'Valor'), el('th', { scope: 'col' }, 'Status'), el('th', { scope: 'col', style: { textAlign: 'right' } }, 'Ações')));
   }
 
-  window.TWO.agenda = { estilos: estilos, linha: linha, cabecalho: cabecalho, hoje: hoje, semana: semana, ymd: ymd };
-  estilos();
+  window.TWO.agenda = { linha: linha, cabecalho: cabecalho, hoje: hoje, semana: semana, ymd: ymd };
 
   // ---------- página admin/agendamentos.html ----------
   var raiz = document.getElementById('ag-lista');
@@ -209,7 +166,7 @@
       raiz.appendChild(el('div', { class: 'vazio' }, el('strong', null, 'Nenhum agendamento por aqui.'), 'Mude o período ou o status para ver outros atendimentos.'));
       return;
     }
-    raiz.appendChild(el('div', { class: 'tabela-rolagem' }, el('table', { class: 'tabela' },
+    raiz.appendChild(el('div', { class: 'tabela-rolagem' }, el('table', { class: 'tabela ag-tab' },
       el('caption', { class: 'sr-only' }, 'Agendamentos'),
       cabecalho(true),
       el('tbody', null, lista.map(function (a) { return linha(a, { comData: true, aoMudar: desenhar }); })))));
