@@ -24,7 +24,7 @@ Repositório está vazio (só um `BACKLOG.md` antigo, já apagado pelo usuário,
 
 ## Identidade (do PDF)
 - Cores (tokens em `:root`): `--preto #141414`, `--offwhite #F5F0E8`, `--caramelo #B08A5B`, `--areia #DDD4C7`, `--cinza #6B6560`.
-- Fontes (Google Fonts): títulos **Cormorant Garamond**; texto/menus **Jost** leve, caixa alta com letter-spacing nos rótulos (eco do "HAIR DESIGN").
+- Fontes (Google Fonts): títulos **EB Garamond** (trocada da Cormorant Garamond após as maquetes: o circunflexo da Cormorant fica solto em "você", "três"); texto/menus **Jost** leve, caixa alta com letter-spacing nos rótulos (eco do "HAIR DESIGN").
 - Logo em texto: "T W O" fino + "HAIR DESIGN" espaçado em caramelo (até receber o SVG).
 - Contraste: seções escuras (#141414) alternando com off-white; caramelo só em detalhes/CTAs (testar contraste de texto caramelo sobre off-white — usar para títulos grandes ou fundo de botão com texto preto).
 - Tom: caloroso, frases curtas. Hero: "Conheça a experiência TWO. Hair, color & design em Fortaleza."

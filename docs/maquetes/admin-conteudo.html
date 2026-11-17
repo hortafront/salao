@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWO Admin · Conteúdo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#141414; --offwhite:#F5F0E8; --caramelo:#B08A5B; --areia:#DDD4C7; --cinza:#6B6560;
+  --fonte-titulo:'EB Garamond', Georgia, serif;
+  --fonte-texto:'Jost', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--offwhite);color:var(--preto);font-family:var(--fonte-texto);font-size:14.5px;font-weight:300;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:2px}
+
+/* ---------- casca ---------- */
+.app{min-height:100vh}
+.side{background:var(--preto);color:var(--areia);position:sticky;top:0;z-index:5}
+.side-top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{display:inline-flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--offwhite)}
+.logo b{font-weight:300;font-size:20px;letter-spacing:.45em;line-height:1}
+.logo small{font-size:8.5px;font-weight:400;letter-spacing:.5em;color:var(--caramelo)}
+.logo i{font-style:normal;font-size:10px;letter-spacing:.08em;color:var(--cinza);margin-left:2px}
+.menu-t{position:absolute;opacity:0;pointer-events:none}
+.burger{cursor:pointer;width:40px;height:40px;display:grid;place-items:center;color:var(--offwhite)}
+.menu-t:focus-visible + .side-top .burger{outline:2px solid var(--caramelo)}
+.side nav{display:none;padding:4px 8px 16px;border-top:1px solid rgba(221,212,199,.12)}
+.menu-t:checked ~ nav{display:block}
+.nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 14px;text-decoration:none;color:var(--areia);font-size:14px;font-weight:300;position:relative;border-radius:2px}
+.nav a svg{flex:none;opacity:.8}
+.nav a:hover{background:rgba(245,240,232,.05);color:var(--offwhite)}
+.nav a[aria-current]{color:var(--offwhite);background:rgba(176,138,91,.12);font-weight:400}
+.nav a[aria-current]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--caramelo)}
+.nav a[aria-current] svg{color:var(--caramelo);opacity:1}
+.nav .conta{font-size:11px;font-weight:400;padding:0 14px}
+.nav .badge-n{margin-left:auto;font-size:11px;font-weight:400;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--caramelo);color:var(--preto);display:grid;place-items:center}
+.side-foot{margin-top:12px;padding-top:12px;border-top:1px solid rgba(221,212,199,.12)}
+.side-foot a{height:38px;font-size:12.5px;padding:0 12px;gap:10px;color:rgba(221,212,199,.75);white-space:nowrap}
+
+.main{padding:28px 16px 64px;min-width:0}
+
+@media (min-width:1024px){
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr)}
+  .side{height:100vh;display:flex;flex-direction:column}
+  .side-top{height:auto;padding:36px 26px 32px}
+  .logo b{font-size:24px}
+  .burger{display:none}
+  .side nav{display:flex;flex-direction:column;flex:1;border-top:0;padding:0 14px 24px}
+  .side-foot{margin-top:auto}
+  .main{padding:44px 48px 80px}
+}
+
+/* ---------- cabeçalho ---------- */
+.topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-bottom:24px;border-bottom:1px solid var(--areia)}
+.topo h1{font-family:var(--fonte-titulo);font-weight:300;font-size:34px;line-height:1.05}
+.topo .data{color:var(--cinza);margin-top:6px;font-size:15px}
+.acoes-topo{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.acoes-topo .btn{flex:1;justify-content:center;white-space:nowrap;padding:0 10px;letter-spacing:.12em;font-size:11.5px;gap:6px}
+@media (min-width:760px){.acoes-topo{width:auto}.acoes-topo .btn{flex:none;padding:0 20px;letter-spacing:.2em;font-size:12px;gap:10px}}
+.btn{height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--preto);background:transparent;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.prim{background:var(--caramelo);border-color:var(--caramelo);color:var(--preto)}
+@media (min-width:1024px){.topo h1{font-size:40px}}
+
+/* ---------- conteúdo ---------- */
+.topo p.sub{color:var(--cinza);margin-top:6px;font-size:15px;max-width:52ch}
+.link-ext{font-size:13.5px;text-decoration:none;border-bottom:1px solid var(--caramelo);padding-bottom:2px;white-space:nowrap}
+
+.abas{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--areia);overflow-x:auto;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.abas a{flex:none;padding:12px 14px;text-decoration:none;font-size:14px;color:var(--cinza);position:relative;white-space:nowrap}
+.abas a:hover{color:var(--preto)}
+.abas a[aria-selected="true"]{color:var(--preto);font-weight:400}
+.abas a[aria-selected="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--caramelo)}
+
+.editor{display:grid;gap:32px;margin-top:32px}
+.editor>*{min-width:0}
+@media (min-width:1100px){.editor{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}}
+
+.campos{display:grid;gap:22px}
+.campo{display:grid;gap:8px}
+.campo label{font-size:13.5px;font-weight:400;display:flex;justify-content:space-between;gap:12px}
+.campo label span{font-weight:300;color:var(--cinza);font-size:12.5px}
+.campo input,.campo textarea{width:100%;border:1px solid var(--areia);background:rgba(255,255,255,.6);padding:12px 14px;font:inherit;font-size:15px;color:var(--preto);border-radius:2px;outline:none;line-height:1.45}
+.campo input{height:46px;padding:0 14px}
+.campo textarea{resize:vertical}
+.campo input:focus,.campo textarea:focus{border-color:var(--caramelo);box-shadow:0 0 0 3px rgba(176,138,91,.18)}
+.campo .dica{font-size:12.5px;color:var(--cinza)}
+.campo .dica em{font-style:normal;color:var(--preto);font-weight:400}
+.campo.foco input{border-color:var(--caramelo);box-shadow:0 0 0 3px rgba(176,138,91,.18)}
+.url{display:grid;grid-template-columns:46px 1fr;gap:10px}
+.url img{width:46px;height:46px;object-fit:cover;filter:saturate(.9) sepia(.08)}
+.url input{font-size:13.5px;color:var(--cinza)}
+
+.barra-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:6px;padding-top:22px;border-top:1px solid var(--areia)}
+.barra-acoes .descartar{font-size:13.5px;color:var(--cinza);text-decoration:none}
+.barra-acoes .salvo{font-size:12.5px;color:var(--cinza);margin-left:auto}
+
+/* prévia */
+.previa-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.previa-h p{font-size:13.5px;font-weight:400;display:flex;align-items:center;gap:8px}
+.previa-h p i{width:7px;height:7px;border-radius:50%;background:var(--caramelo);box-shadow:0 0 0 4px rgba(176,138,91,.2)}
+.seg{display:inline-flex;border:1px solid var(--areia);border-radius:2px}
+.seg button{border:0;background:none;height:30px;padding:0 12px;font-size:12.5px;color:var(--cinza);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--preto);color:var(--offwhite)}
+.moldura{border:1px solid var(--areia);background:#fff;padding:8px}
+.chrome{display:flex;align-items:center;gap:6px;padding:4px 4px 10px}
+.chrome i{width:7px;height:7px;border-radius:50%;background:var(--areia)}
+.chrome span{margin-left:10px;flex:1;height:20px;border-radius:2px;background:var(--offwhite);font-size:11px;color:var(--cinza);display:flex;align-items:center;padding:0 10px}
+.mini{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--preto) url("https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=80&auto=format&fit=crop") center 30%/cover no-repeat;color:var(--offwhite);display:flex;flex-direction:column}
+.mini::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,20,.86) 0%,rgba(20,20,20,.55) 55%,rgba(20,20,20,.2) 100%);backdrop-filter:sepia(.4) saturate(.7)}
+.mini>*{position:relative}
+.mini-head{display:flex;align-items:center;justify-content:space-between;padding:4% 5%}
+.mini-logo{display:flex;flex-direction:column;gap:3px}
+.mini-logo b{font-weight:300;font-size:13px;letter-spacing:.45em;line-height:1}
+.mini-logo small{font-size:5px;letter-spacing:.5em;color:var(--caramelo)}
+.mini-links{display:flex;gap:14px;font-size:6.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--areia)}
+.mini-cta{font-size:6.5px;letter-spacing:.3em;text-transform:uppercase;border:1px solid rgba(245,240,232,.7);padding:5px 9px}
+.mini-body{margin-top:auto;padding:0 5% 7%;max-width:74%}
+.mini-body .eyebrow{font-size:6.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--caramelo);margin-bottom:10px}
+.mini-body h3{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(28px,3.7vw,54px);line-height:.98;letter-spacing:-.01em}
+.mini-body h3 em{font-style:italic;color:var(--caramelo)}
+.mini-body p{font-size:clamp(9px,.85vw,12px);color:var(--areia);margin-top:12px;max-width:38ch;line-height:1.5}
+.mini-body .b{display:inline-flex;align-items:center;height:26px;padding:0 14px;margin-top:14px;background:var(--caramelo);color:var(--preto);font-size:7px;letter-spacing:.3em;text-transform:uppercase}
+.mini-arco{position:absolute;right:5%;bottom:0;width:22%;aspect-ratio:3/4;border:1px solid rgba(176,138,91,.7);border-bottom:0;border-radius:999px 999px 0 0}
+.previa-nota{font-size:12.5px;color:var(--cinza);margin-top:10px}
+.mini-links{display:none}
+@media (min-width:600px){.mini-links{display:flex}}
+
+/* toast */
+.toast-area{display:flex;margin-top:4px}
+.toast{display:flex;align-items:center;gap:14px;background:var(--preto);color:var(--offwhite);padding:14px 16px 14px 18px;font-size:14px;box-shadow:0 12px 32px -12px rgba(20,20,20,.45);border-left:2px solid var(--caramelo);max-width:100%}
+.toast svg{flex:none;color:var(--caramelo)}
+.toast a{color:var(--areia);font-size:13px;margin-left:8px}
+.toast button{border:0;background:none;color:var(--areia);cursor:pointer;display:grid;place-items:center;width:24px;height:24px;margin-left:4px}
+
+/* galeria */
+.galeria{margin-top:56px;padding-top:36px;border-top:1px solid var(--areia)}
+.galeria-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+.galeria-h h2{font-family:var(--fonte-titulo);font-weight:300;font-size:32px;line-height:1.05}
+.galeria-h p{color:var(--cinza);font-size:14px;margin-top:6px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap}
+.filtros span{font-size:12.5px;height:28px;padding:0 12px;border:1px solid var(--areia);border-radius:14px;display:inline-flex;align-items:center;color:var(--cinza)}
+.filtros span.on{background:var(--preto);border-color:var(--preto);color:var(--offwhite)}
+.grade-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;list-style:none}
+@media (min-width:700px){.grade-fotos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.grade-fotos{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}}
+.foto{background:rgba(255,255,255,.55);border:1px solid var(--areia)}
+.foto .img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) sepia(.08)}
+.foto .pos{position:absolute;top:8px;left:8px;min-width:22px;height:22px;padding:0 6px;background:rgba(20,20,20,.75);color:var(--offwhite);font-size:11.5px;display:grid;place-items:center}
+.foto .meta{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 8px 8px 10px}
+.foto .cat{font-size:12.5px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+.foto .cat svg{flex:none;color:var(--cinza)}
+.ctrl{display:flex;gap:2px}
+.ctrl button{width:26px;height:26px;border:1px solid transparent;background:none;cursor:pointer;color:var(--preto);font-size:13px;display:grid;place-items:center;border-radius:2px}
+.ctrl button:hover{border-color:var(--areia)}
+.ctrl button[disabled]{color:rgba(107,101,96,.35);cursor:default}
+.ctrl button.x{color:var(--cinza)}
+.grade-fotos>li{display:grid}
+.add{border:1px dashed var(--caramelo);background:rgba(176,138,91,.05);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:20px;min-height:220px;text-decoration:none;color:var(--preto)}
+.add .mais{width:44px;height:44px;border:1px solid var(--caramelo);border-radius:50%;display:grid;place-items:center;color:var(--caramelo)}
+.add b{font-weight:400;font-size:14px}
+.add small{font-size:12.5px;color:var(--cinza);max-width:20ch;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <input type="checkbox" id="menu" class="menu-t" aria-label="Abrir menu">
+    <div class="side-top">
+      <a class="logo" href="#"><b>TWO</b><small>HAIR DESIGN</small></a>
+      <label for="menu" class="burger" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+      <nav class="nav" aria-label="Administração">
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>Painel</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Agendamentos<span class="badge-n">2</span></a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Horários</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="2.75"/><circle cx="6.5" cy="17.5" r="2.75"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></svg>Serviços</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>Equipe</a>
+        <a href="#" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Conteúdo</a>
+        <div class="side-foot">
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Ver site ↗</a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>Restaurar dados de exemplo</a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>Sair</a>
+        </div>
+      </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topo">
+      <div>
+        <h1>Conteúdo do site</h1>
+        <p class="sub">Textos e fotos que os clientes veem no site. Ao salvar, a mudança entra no ar na hora.</p>
+      </div>
+      <a class="link-ext" href="#">Ver no site ↗</a>
+    </header>
+
+    <nav class="abas" role="tablist" aria-label="Seções do site">
+      <a href="#" role="tab" aria-selected="true">Hero</a>
+      <a href="#" role="tab">Sobre</a>
+      <a href="#" role="tab">Números</a>
+      <a href="#" role="tab">Galeria</a>
+      <a href="#" role="tab">Depoimentos</a>
+      <a href="#" role="tab">Dicas</a>
+      <a href="#" role="tab">Contato</a>
+    </nav>
+
+    <section class="editor" aria-label="Editar Hero">
+      <form class="campos" onsubmit="return false">
+        <div class="campo">
+          <label for="t">Título <span>28 de 60 caracteres</span></label>
+          <textarea id="t" rows="2">Conheça a *experiência* TWO.</textarea>
+          <p class="dica">Coloque a palavra entre <em>*asteriscos*</em> para ela aparecer em itálico dourado.</p>
+        </div>
+        <div class="campo">
+          <label for="s">Subtítulo <span>98 de 160</span></label>
+          <textarea id="s" rows="3">Há 7 anos cuidando de cabelos em Fortaleza. Corte, cor e tratamento com quem entende de você.</textarea>
+        </div>
+        <div class="campo">
+          <label for="b">Texto do botão</label>
+          <input id="b" type="text" value="Agende seu momento">
+          <p class="dica">O botão sempre leva para a página de agendamento.</p>
+        </div>
+        <div class="campo foco">
+          <label for="u">URL da imagem <span>horizontal, mínimo 1600px</span></label>
+          <div class="url">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&auto=format&fit=crop" alt="">
+            <input id="u" type="url" value="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=80&auto=format&fit=crop">
+          </div>
+        </div>
+        <div class="barra-acoes">
+          <button class="btn prim" type="submit">Salvar alterações</button>
+          <a class="descartar" href="#">Descartar</a>
+          <a class="link-ext" href="#">Ver no site ↗</a>
+        </div>
+        <div class="toast-area">
+          <div class="toast" role="status">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.5 2.7 2.7L16 9.5"/></svg>
+            <span>Hero atualizado — já está no site.</span>
+            <a href="#">Ver</a>
+            <button aria-label="Fechar aviso"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          </div>
+        </div>
+      </form>
+
+      <div class="previa">
+        <div class="previa-h">
+          <p><i></i>Prévia ao vivo</p>
+          <div class="seg" role="group" aria-label="Tamanho da prévia"><button aria-pressed="true">Computador</button><button aria-pressed="false">Celular</button></div>
+        </div>
+        <div class="moldura">
+          <div class="chrome"><i></i><i></i><i></i><span>twohairdesign.com.br</span></div>
+          <div class="mini">
+            <div class="mini-head">
+              <div class="mini-logo"><b>TWO</b><small>HAIR DESIGN</small></div>
+              <div class="mini-links"><span>Serviços</span><span>Equipe</span><span>Galeria</span><span>Contato</span></div>
+              <span class="mini-cta">Agendar</span>
+            </div>
+            <span class="mini-arco" aria-hidden="true"></span>
+            <div class="mini-body">
+              <p class="eyebrow">Hair · Color · Design</p>
+              <h3>Conheça a <em>experiência</em> TWO.</h3>
+              <p>Há 7 anos cuidando de cabelos em Fortaleza. Corte, cor e tratamento com quem entende de você.</p>
+              <span class="b">Agende seu momento</span>
+            </div>
+          </div>
+        </div>
+        <p class="previa-nota">A prévia muda enquanto você digita. Nada vai para o site antes de salvar.</p>
+      </div>
+    </section>
+
+    <section class="galeria" aria-label="Aba Galeria">
+      <div class="galeria-h">
+        <div>
+          <h2>Galeria</h2>
+          <p>9 fotos. A ordem aqui é a ordem no site.</p>
+        </div>
+        <div class="filtros"><span class="on">Todas</span><span>Cortes</span><span>Cor</span><span>Tratamentos</span><span>Penteados</span><span>Salão</span></div>
+      </div>
+      <ul class="grade-fotos">
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=80&auto=format&fit=crop" alt="Ondas iluminadas"><span class="pos">1</span></div><div class="meta"><span class="cat">Cor<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button disabled aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80&auto=format&fit=crop" alt="Escova com secador"><span class="pos">2</span></div><div class="meta"><span class="cat">Cortes<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?w=600&q=80&auto=format&fit=crop" alt="Cabelo longo com ondas"><span class="pos">3</span></div><div class="meta"><span class="cat">Penteados<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80&auto=format&fit=crop" alt="Escova modelada"><span class="pos">4</span></div><div class="meta"><span class="cat">Penteados<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=600&q=80&auto=format&fit=crop" alt="Lavatório"><span class="pos">5</span></div><div class="meta"><span class="cat">Tratamentos<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80&auto=format&fit=crop" alt="Cachos volumosos"><span class="pos">6</span></div><div class="meta"><span class="cat">Tratamentos<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80&auto=format&fit=crop" alt="Lavagem com massagem"><span class="pos">7</span></div><div class="meta"><span class="cat">Tratamentos<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=600&q=80&auto=format&fit=crop" alt="Espelhos redondos do salão"><span class="pos">8</span></div><div class="meta"><span class="cat">Salão<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li class="foto"><div class="img"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&q=80&auto=format&fit=crop" alt="Bancadas do salão"><span class="pos">9</span></div><div class="meta"><span class="cat">Salão<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 9 6 6 6-6"/></svg></span><span class="ctrl"><button aria-label="Subir">↑</button><button disabled aria-label="Descer">↓</button><button class="x" aria-label="Remover">✕</button></span></div></li>
+        <li><a class="add" href="#"><span class="mais"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><b>+ Adicionar foto</b><small>Cole a URL de uma imagem e escolha a categoria</small></a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+</body>
+</html>

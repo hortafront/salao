@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serviços · TWO Hair Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#141414; --offwhite:#F5F0E8; --caramelo:#B08A5B; --areia:#DDD4C7; --cinza:#6B6560;
+  --fonte-titulo:'EB Garamond', Georgia, serif;
+  --fonte-texto:'Jost', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--offwhite);color:var(--preto);font-family:var(--fonte-texto);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--caramelo);outline-offset:4px}
+.wrap{width:100%;max-width:1312px;margin:0 auto;padding:0 64px}
+.foto{filter:saturate(.9) sepia(.08);object-fit:cover;width:100%;height:100%}
+.rotulo{font-family:var(--fonte-texto);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+em{font-style:italic;color:var(--caramelo);font-weight:400}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 30px;font-family:var(--fonte-texto);font-weight:400;font-size:12px;letter-spacing:.24em;text-transform:uppercase;border:1px solid transparent;border-radius:0;white-space:nowrap}
+.btn-pri{background:var(--caramelo);color:var(--preto)}
+.btn-sec-claro{border-color:var(--offwhite);color:var(--offwhite)}
+.btn svg{width:18px;height:18px}
+
+/* ---------- Header ---------- */
+.header{background:var(--preto);color:var(--offwhite);border-bottom:1px solid rgba(221,212,199,.12)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-weight:300;font-size:26px;letter-spacing:.45em;margin-right:-.45em}
+.logo small{font-weight:400;font-size:9px;letter-spacing:.5em;color:var(--caramelo);margin-top:8px}
+.nav{display:flex;gap:36px}
+.nav a{font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,240,232,.72);padding:6px 0;border-bottom:1px solid transparent}
+.nav a.ativo{color:var(--offwhite);border-bottom-color:var(--caramelo)}
+.header .btn{height:44px;padding:0 24px;font-size:11px}
+.burger{display:none;background:none;border:0;padding:8px;color:var(--offwhite);cursor:pointer}
+.burger svg{width:28px;height:28px}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--preto);color:var(--offwhite);min-height:600px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;min-height:inherit;align-items:end}
+.hero-texto{padding:96px 0 88px}
+.hero-texto .rotulo{color:var(--caramelo);display:flex;align-items:center;gap:16px;margin:0 0 32px}
+.hero-texto .rotulo::before{content:"";width:40px;height:1px;background:var(--caramelo)}
+.hero h1{font-family:var(--fonte-titulo);font-weight:300;font-size:104px;line-height:.98;letter-spacing:-.01em;margin:0 0 32px;max-width:9.5em}
+.hero p:not(.rotulo){color:var(--areia);font-size:17px;max-width:30em;margin:0}
+.hero-meta{display:flex;gap:40px;margin-top:40px;padding-top:24px;border-top:1px solid rgba(221,212,199,.18);max-width:520px}
+.hero-meta span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:rgba(245,240,232,.6)}
+.hero-meta strong{display:block;font-family:var(--fonte-titulo);font-weight:300;font-size:30px;letter-spacing:0;text-transform:none;color:var(--offwhite);line-height:1.1;margin-bottom:4px}
+.arco-box{position:relative;align-self:end;justify-self:end;width:100%;max-width:380px;height:500px}
+.arco-box .linha{position:absolute;inset:-22px -22px 0 22px;border:1px solid rgba(176,138,91,.55);border-bottom:0;border-radius:999px 999px 0 0}
+.arco{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden}
+
+/* ---------- Chips ---------- */
+.chips{position:sticky;top:0;z-index:20;background:rgba(245,240,232,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--areia)}
+.chips .wrap{display:flex;align-items:center;gap:24px;height:76px}
+.chips .rotulo{color:var(--cinza);flex:none}
+.chips nav{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips nav::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border:1px solid rgba(20,20,20,.22);font-weight:400;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--preto)}
+.chip i{font-style:normal;font-family:var(--fonte-titulo);font-size:15px;letter-spacing:0;color:var(--caramelo)}
+.chip.ativo{background:var(--preto);border-color:var(--preto);color:var(--offwhite)}
+
+/* ---------- Categorias ---------- */
+.cat{padding:128px 0;scroll-margin-top:76px}
+.cat.escuro{background:var(--preto);color:var(--offwhite)}
+.cat .wrap{display:grid;grid-template-columns:5fr 7fr;gap:96px;align-items:start}
+.cat.inv .wrap{grid-template-columns:7fr 5fr}
+.cat.inv .midia{order:2}
+.midia{position:relative}
+.midia figure{margin:0;aspect-ratio:4/5;overflow:hidden}
+.midia figcaption{display:flex;justify-content:space-between;margin-top:16px;font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--cinza)}
+.escuro .midia figcaption{color:rgba(221,212,199,.6)}
+.cab{display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:start;margin-bottom:56px}
+.num{font-family:var(--fonte-titulo);font-weight:300;font-style:italic;font-size:120px;line-height:.8;color:var(--caramelo);margin-top:6px}
+.cab .rotulo{color:var(--cinza);margin:0 0 14px}
+.escuro .cab .rotulo{color:rgba(221,212,199,.6)}
+.cab h2{font-family:var(--fonte-titulo);font-weight:300;font-size:68px;line-height:1;margin:0;letter-spacing:-.005em}
+.cab p:not(.rotulo){grid-column:2;font-size:17px;color:var(--cinza);margin:20px 0 0;max-width:30em}
+.escuro .cab p:not(.rotulo){color:var(--areia)}
+
+.menu{list-style:none;margin:0;padding:0;border-top:1px solid var(--caramelo)}
+.item{padding:30px 0 28px;border-bottom:1px solid var(--areia)}
+.escuro .item{border-bottom-color:rgba(221,212,199,.16)}
+.linha-item{display:flex;align-items:baseline;gap:14px}
+.nome{font-family:var(--fonte-titulo);font-weight:400;font-size:28px;line-height:1.15}
+.pontos{flex:1;min-width:24px;border-bottom:1px dotted rgba(176,138,91,.7);transform:translateY(-6px)}
+.dur{font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza);white-space:nowrap}
+.escuro .dur{color:rgba(221,212,199,.7)}
+.preco{font-family:var(--fonte-titulo);font-weight:500;font-size:26px;white-space:nowrap;min-width:5.6em;text-align:right}
+.preco.consulta{font-style:italic;font-weight:400;color:var(--caramelo);font-size:24px}
+.desc-linha{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:8px}
+.desc{margin:0;font-size:15px;color:var(--cinza);max-width:34em}
+.escuro .desc{color:var(--areia)}
+.dur-m{display:none}
+.agendar{flex:none;font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--caramelo);border-bottom:1px solid rgba(176,138,91,.4);padding-bottom:3px}
+
+/* ---------- Marcas ---------- */
+.marcas{background:var(--areia);padding:112px 0}
+.marcas .wrap{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:end}
+.marcas-intro .rotulo{color:var(--cinza);margin:0 0 20px}
+.marcas-intro p:not(.rotulo){margin:0;color:var(--cinza);font-size:16px;max-width:24em}
+.marca-grande{font-family:var(--fonte-titulo);font-weight:300;font-size:168px;line-height:.85;letter-spacing:.02em;margin:0;color:var(--preto)}
+.marca-sub{display:flex;align-items:center;gap:20px;margin-top:28px;font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--preto)}
+.marca-sub::before{content:"";width:64px;height:1px;background:var(--caramelo)}
+
+/* ---------- CTA ---------- */
+.cta{background:var(--preto);color:var(--offwhite);padding:136px 0 0;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:end}
+.cta-texto{padding-bottom:136px}
+.cta .rotulo{color:var(--caramelo);margin:0 0 28px}
+.cta h2{font-family:var(--fonte-titulo);font-weight:300;font-size:96px;line-height:.98;margin:0 0 28px;max-width:8em}
+.cta p:not(.rotulo){color:var(--areia);font-size:17px;max-width:28em;margin:0 0 44px}
+.cta-btns{display:flex;gap:16px;flex-wrap:wrap}
+.cta .arco-box{max-width:420px;height:540px}
+
+/* ---------- Footer ---------- */
+.footer{background:var(--preto);color:var(--areia);border-top:1px solid rgba(221,212,199,.14);padding:48px 0 56px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.footer .logo{color:var(--offwhite)}
+.footer-info{display:flex;gap:40px;flex-wrap:wrap;font-size:13px}
+.footer-info span{color:rgba(221,212,199,.75)}
+.footer-copy{width:100%;display:flex;justify-content:space-between;margin-top:20px;padding-top:24px;border-top:1px solid rgba(221,212,199,.1);font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:rgba(221,212,199,.45)}
+
+/* ---------- WhatsApp ---------- */
+.wpp{position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--caramelo);color:var(--preto);display:flex;align-items:center;justify-content:center;z-index:50;box-shadow:0 10px 30px rgba(20,20,20,.28)}
+.wpp svg{width:26px;height:26px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1180px){
+  .wrap{padding:0 40px}
+  .nav{gap:22px}
+  .hero h1{font-size:84px}
+  .cat .wrap{gap:56px}
+  .marca-grande{font-size:128px}
+  .cta h2{font-size:76px}
+}
+@media (max-width:960px){
+  .nav,.header .btn{display:none}
+  .burger{display:block}
+  .hero .wrap{grid-template-columns:1fr 280px}
+  .arco-box{height:380px}
+  .cat .wrap,.cat.inv .wrap{grid-template-columns:1fr;gap:48px}
+  .cat.inv .midia{order:0}
+  .midia figure{aspect-ratio:16/10}
+  .marcas .wrap,.cta .wrap{grid-template-columns:1fr;gap:40px}
+  .cta .arco-box{justify-self:start;max-width:360px;height:420px}
+  .cta-texto{padding-bottom:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .header .wrap{height:72px}
+  .logo b{font-size:22px}
+  .logo small{font-size:8.5px;margin-top:7px}
+
+  .hero{min-height:0}
+  .hero .wrap{grid-template-columns:1fr;gap:0}
+  .hero-texto{padding:56px 0 48px;order:2}
+  .hero-texto .rotulo{margin-bottom:24px}
+  .hero h1{font-size:52px;line-height:1;margin-bottom:22px}
+  .hero p:not(.rotulo){font-size:16px}
+  .hero-meta{gap:28px;margin-top:32px}
+  .hero-meta strong{font-size:26px}
+  .arco-box{order:1;justify-self:center;max-width:none;width:calc(100% - 64px);height:300px;margin-top:56px}
+  .arco-box .linha{inset:-14px -14px 0 14px}
+
+  .chips .wrap{height:64px;padding-right:0;gap:0}
+  .chips .rotulo{display:none}
+  .chip{height:38px;padding:0 14px;font-size:10.5px;letter-spacing:.16em}
+
+  .cat{padding:72px 0;scroll-margin-top:64px}
+  .cat .wrap{gap:36px}
+  .midia figure{aspect-ratio:4/3}
+  .midia figcaption{font-size:10px;letter-spacing:.22em}
+  .cab{column-gap:16px;margin-bottom:32px}
+  .num{font-size:72px;margin-top:4px}
+  .cab .rotulo{font-size:10px;margin-bottom:10px}
+  .cab h2{font-size:40px;line-height:1.02}
+  .cab p:not(.rotulo){grid-column:1 / -1;font-size:16px;margin-top:18px}
+
+  .item{padding:24px 0 22px}
+  .linha-item{gap:10px}
+  .nome{font-size:23px}
+  .linha-item .dur{display:none}
+  .preco{font-size:22px;min-width:0}
+  .preco.consulta{font-size:20px}
+  .desc-linha{flex-direction:column;align-items:flex-start;gap:12px;margin-top:6px}
+  .desc{font-size:14.5px}
+  .dur-m{display:inline;font-weight:400;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cinza);margin-right:10px}
+  .escuro .dur-m{color:rgba(221,212,199,.7)}
+
+  .marcas{padding:72px 0}
+  .marca-grande{font-size:72px;line-height:.9}
+  .marca-sub{gap:14px;margin-top:20px}
+  .marca-sub::before{width:36px}
+
+  .cta{padding-top:80px}
+  .cta h2{font-size:50px;line-height:1}
+  .cta p:not(.rotulo){font-size:16px;margin-bottom:32px}
+  .cta-btns{flex-direction:column}
+  .cta-btns .btn{width:100%}
+  .cta .arco-box{justify-self:center;width:calc(100% - 64px);height:340px}
+
+  .footer{padding:40px 0 104px}
+  .footer .wrap{flex-direction:column;align-items:flex-start;gap:24px}
+  .footer-info{flex-direction:column;gap:10px}
+  .footer-copy{flex-direction:column;gap:8px;font-size:10px}
+  .wpp{right:20px;bottom:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="TWO Hair Design — início"><b>TWO</b><small>HAIR DESIGN</small></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#">Início</a>
+      <a href="#">Experiência</a>
+      <a href="#" class="ativo" aria-current="page">Serviços</a>
+      <a href="#">Equipe</a>
+      <a href="#">Galeria</a>
+      <a href="#">Contato</a>
+    </nav>
+    <a href="#" class="btn btn-pri">Agendar</a>
+    <button class="burger" aria-label="Abrir menu">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 9h22M3 15h22M9 21h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-texto">
+      <p class="rotulo">Cardápio de serviços</p>
+      <h1>Tudo o que o seu <em>momento</em> pede.</h1>
+      <p>Cabelo, cor, pele, unhas e pausa. Escolha por onde começar — a gente cuida do resto, sem pressa.</p>
+      <div class="hero-meta">
+        <span><strong>6</strong>categorias</span>
+        <span><strong>14</strong>serviços</span>
+        <span><strong>09h–20h</strong>seg a sáb</span>
+      </div>
+    </div>
+    <div class="arco-box" aria-hidden="true">
+      <span class="linha"></span>
+      <div class="arco"><img class="foto" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1600&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<div class="chips">
+  <div class="wrap">
+    <span class="rotulo">Ir para</span>
+    <nav aria-label="Categorias">
+      <a class="chip ativo" href="#cabelo"><i>01</i>Cabelo &amp; Coloração</a>
+      <a class="chip" href="#tratamentos"><i>02</i>Tratamentos capilares</a>
+      <a class="chip" href="#beleza"><i>03</i>Beleza &amp; Design</a>
+      <a class="chip" href="#unhas"><i>04</i>Unhas</a>
+      <a class="chip" href="#estetica"><i>05</i>Estética facial</a>
+      <a class="chip" href="#spa"><i>06</i>Spa &amp; Wellness</a>
+    </nav>
+  </div>
+</div>
+
+<!-- 01 -->
+<section class="cat" id="cabelo">
+  <div class="wrap">
+    <div class="midia">
+      <figure><img class="foto" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1600&q=80&auto=format&fit=crop" alt="Cabelo loiro em ondas soltas"></figure>
+      <figcaption><span>Hair · Color</span><span>4 serviços</span></figcaption>
+    </div>
+    <div>
+      <div class="cab">
+        <span class="num">01</span>
+        <div>
+          <p class="rotulo">Cabelo</p>
+          <h2>Cabelo &amp; <em>Coloração</em></h2>
+        </div>
+        <p>Corte, cor e brilho pensados para o seu rosto e a sua rotina.</p>
+      </div>
+      <ul class="menu">
+        <li class="item">
+          <div class="linha-item"><span class="nome">Corte feminino</span><span class="pontos"></span><span class="dur">1h</span><span class="preco">R$ 180,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">1h</span>Visagismo, lavagem e finalização inclusos.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Mechas &amp; loiros</span><span class="pontos"></span><span class="dur">4h</span><span class="preco consulta">Sob consulta</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">4h</span>Iluminação sob medida. O valor sai na avaliação.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Coloração de raiz</span><span class="pontos"></span><span class="dur">2h</span><span class="preco">R$ 220,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">2h</span>Retoque de cor com cobertura dos fios brancos.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Escova modelada</span><span class="pontos"></span><span class="dur">45 min</span><span class="preco">R$ 90,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">45 min</span>Ondas ou liso com movimento, do jeito que você gosta.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="cat escuro inv" id="tratamentos">
+  <div class="wrap">
+    <div class="midia">
+      <figure><img class="foto" src="https://images.unsplash.com/photo-1617897903246-719242758050?w=1600&q=80&auto=format&fit=crop" alt="Óleo capilar sobre madeira com folhas de eucalipto"></figure>
+      <figcaption><span>Saúde do fio</span><span>2 serviços</span></figcaption>
+    </div>
+    <div>
+      <div class="cab">
+        <span class="num">02</span>
+        <div>
+          <p class="rotulo">Tratamentos</p>
+          <h2>Tratamentos <em>capilares</em></h2>
+        </div>
+        <p>O verdadeiro luxo começa com um cabelo saudável.</p>
+      </div>
+      <ul class="menu">
+        <li class="item">
+          <div class="linha-item"><span class="nome">Reconstrução CPR Senscience</span><span class="pontos"></span><span class="dur">1h</span><span class="preco">R$ 250,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">1h</span>Devolve força e massa ao fio marcado pela química.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Hidratação profunda</span><span class="pontos"></span><span class="dur">45 min</span><span class="preco">R$ 150,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">45 min</span>Máscara nutritiva com calor e selagem de cutícula.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="cat" id="beleza">
+  <div class="wrap">
+    <div class="midia">
+      <figure><img class="foto" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1600&q=80&auto=format&fit=crop" alt="Maquiagem sendo aplicada nos olhos"></figure>
+      <figcaption><span>Design</span><span>2 serviços</span></figcaption>
+    </div>
+    <div>
+      <div class="cab">
+        <span class="num">03</span>
+        <div>
+          <p class="rotulo">Beleza</p>
+          <h2>Beleza &amp; <em>Design</em></h2>
+        </div>
+        <p>Olhar desenhado e pele pronta para a sua noite.</p>
+      </div>
+      <ul class="menu">
+        <li class="item">
+          <div class="linha-item"><span class="nome">Design de sobrancelhas</span><span class="pontos"></span><span class="dur">30 min</span><span class="preco">R$ 70,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">30 min</span>Mapeamento do rosto e acabamento com henna, se quiser.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Maquiagem social</span><span class="pontos"></span><span class="dur">1h</span><span class="preco">R$ 250,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">1h</span>Pele leve e duradoura para eventos e fotos.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="cat escuro inv" id="unhas">
+  <div class="wrap">
+    <div class="midia">
+      <figure><img class="foto" src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=1600&q=80&auto=format&fit=crop" alt="Mãos com unhas em tom nude"></figure>
+      <figcaption><span>Mãos &amp; pés</span><span>3 serviços</span></figcaption>
+    </div>
+    <div>
+      <div class="cab">
+        <span class="num">04</span>
+        <div>
+          <p class="rotulo">Mãos e pés</p>
+          <h2><em>Unhas</em></h2>
+        </div>
+        <p>Cuidado minucioso, do esmalte clássico ao gel.</p>
+      </div>
+      <ul class="menu">
+        <li class="item">
+          <div class="linha-item"><span class="nome">Manicure</span><span class="pontos"></span><span class="dur">45 min</span><span class="preco">R$ 45,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">45 min</span>Cutilagem cuidadosa e esmaltação tradicional.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Pedicure</span><span class="pontos"></span><span class="dur">45 min</span><span class="preco">R$ 55,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">45 min</span>Esfoliação, cutilagem e esmaltação.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Alongamento em gel</span><span class="pontos"></span><span class="dur">2h</span><span class="preco">R$ 200,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">2h</span>Formato natural, resistente e com acabamento fino.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="cat" id="estetica">
+  <div class="wrap">
+    <div class="midia">
+      <figure><img class="foto" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1600&q=80&auto=format&fit=crop" alt="Máscara facial sendo aplicada"></figure>
+      <figcaption><span>Pele</span><span>1 serviço</span></figcaption>
+    </div>
+    <div>
+      <div class="cab">
+        <span class="num">05</span>
+        <div>
+          <p class="rotulo">Estética</p>
+          <h2>Estética <em>facial</em></h2>
+        </div>
+        <p>Uma pausa para a pele respirar.</p>
+      </div>
+      <ul class="menu">
+        <li class="item">
+          <div class="linha-item"><span class="nome">Limpeza de pele</span><span class="pontos"></span><span class="dur">1h15</span><span class="preco">R$ 220,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">1h15</span>Higienização, extração e máscara calmante.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="cat escuro inv" id="spa">
+  <div class="wrap">
+    <div class="midia">
+      <figure><img class="foto" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=1600&q=80&auto=format&fit=crop" alt="Massagem com pedras quentes e orquídeas brancas"></figure>
+      <figcaption><span>Pausa</span><span>2 serviços</span></figcaption>
+    </div>
+    <div>
+      <div class="cab">
+        <span class="num">06</span>
+        <div>
+          <p class="rotulo">Spa</p>
+          <h2>Spa &amp; <em>Wellness</em></h2>
+        </div>
+        <p>Desacelere. Aqui o tempo é seu.</p>
+      </div>
+      <ul class="menu">
+        <li class="item">
+          <div class="linha-item"><span class="nome">Spa capilar</span><span class="pontos"></span><span class="dur">1h30</span><span class="preco">R$ 280,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">1h30</span>Massagem no couro cabeludo, máscara e escova.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+        <li class="item">
+          <div class="linha-item"><span class="nome">Massagem relaxante</span><span class="pontos"></span><span class="dur">1h</span><span class="preco">R$ 200,00</span></div>
+          <div class="desc-linha"><p class="desc"><span class="dur-m">1h</span>Óleos mornos e pressão suave para soltar o corpo.</p><a class="agendar" href="#">Agendar →</a></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="marcas">
+  <div class="wrap">
+    <div class="marcas-intro">
+      <p class="rotulo">Marcas parceiras</p>
+      <p>Trabalhamos só com linhas profissionais. Cada fio recebe o produto certo.</p>
+    </div>
+    <div>
+      <p class="marca-grande">Senscience</p>
+      <p class="marca-sub">e outras marcas profissionais</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-texto">
+      <p class="rotulo">Agende seu momento</p>
+      <h2>Não sabe por onde <em>começar</em>?</h2>
+      <p>Conte o que você quer sentir. A gente monta o seu momento com você.</p>
+      <div class="cta-btns">
+        <a href="#" class="btn btn-pri">Agendar online</a>
+        <a href="#" class="btn btn-sec-claro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .4-.2.7-.6.9-.6.3-1.5.4-2.5 0-1.9-.7-3.5-2.3-4.3-4.1-.4-1-.4-2.1-.1-2.7z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="arco-box" aria-hidden="true">
+      <span class="linha"></span>
+      <div class="arco"><img class="foto" src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=1600&q=80&auto=format&fit=crop" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <a href="#" class="logo"><b>TWO</b><small>HAIR DESIGN</small></a>
+    <div class="footer-info">
+      <span>Pátio Dom Luís, Térreo · Fortaleza (CE)</span>
+      <span>Seg a sáb · 09h às 20h</span>
+      <span>(85) 98182-2504</span>
+      <span>@twohdesign</span>
+    </div>
+    <div class="footer-copy"><span>© 2026 TWO Hair Design</span><span>Hair | Color | Design</span></div>
+  </div>
+</footer>
+
+<a href="#" class="wpp" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .4-.2.7-.6.9-.6.3-1.5.4-2.5 0-1.9-.7-3.5-2.3-4.3-4.1-.4-1-.4-2.1-.1-2.7z"/></svg>
+</a>
+
+</body>
+</html>

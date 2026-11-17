@@ -6,7 +6,7 @@
 
 **Architecture:** Várias páginas HTML estáticas que compartilham CSS (tokens da marca) e JS clássico sob o namespace global `window.TWO`. Toda leitura/escrita de dados passa por `TWO.store` (localStorage + seed), que concentra também a regra de agenda por profissional. Páginas do cliente e do admin só renderizam a partir do store.
 
-**Tech Stack:** HTML5, CSS3 (custom properties), JavaScript ES2020 em scripts clássicos; GSAP 3.13.0 + ScrollTrigger (cdnjs), Lenis 1.3.4 (unpkg); Google Fonts (Cormorant Garamond, Jost). Testes (só dev): `node --test` (Node 24) para o store, Playwright + Chromium para páginas.
+**Tech Stack:** HTML5, CSS3 (custom properties), JavaScript ES2020 em scripts clássicos; GSAP 3.13.0 + ScrollTrigger (cdnjs), Lenis 1.3.4 (unpkg); Google Fonts (EB Garamond, Jost). Testes (só dev): `node --test` (Node 24) para o store, Playwright + Chromium para páginas.
 
 **Spec:** `docs/superpowers/specs/2026-11-16-two-hair-design-site-design.md`
 
@@ -16,11 +16,12 @@
 - **Onda 2:** Task 7 (integração, varredura e correções) após o merge das quatro.
 
 ## Global Constraints
+- **Referência visual aprovada pelo usuário:** `docs/maquetes/` (`BRIEF.md` + `home.html`, `servicos.html`, `agendar-horario.html`, `agendar-confirmado.html`, `admin-login.html`, `admin-painel.html`, `admin-conteudo.html`; PDF em `../documentacao/TWO-proposta-visual.pdf`). Cada página reproduz fielmente a maquete correspondente (composição, tipografia, espaçamentos, molduras em arco, ritmo escuro/claro); o que a maquete mostra com dados fixos vem do store.
 - Sem `type="module"`, sem framework, sem build. Cada arquivo JS é um IIFE que pendura API em `window.TWO`. O site abre por duplo clique (`file://`).
 - Ordem de scripts nas páginas do cliente: `gsap.min.js`, `ScrollTrigger.min.js`, `lenis.min.js` (CDN), `js/format.js`, `js/seed.js`, `js/store.js`, `js/animations.js`, `js/site-common.js`, script da página. No admin: `../js/format.js`, `../js/seed.js`, `../js/store.js`, `../js/admin-common.js`, script da página (sem GSAP/Lenis).
 - CDN exatos: `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js`, `https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js`, `https://unpkg.com/lenis@1.3.4/dist/lenis.min.js`, `https://unpkg.com/lenis@1.3.4/dist/lenis.css`.
 - Paleta (só estas, via tokens): `--preto #141414`, `--offwhite #F5F0E8`, `--caramelo #B08A5B`, `--areia #DDD4C7`, `--cinza #6B6560`. Texto caramelo sobre off-white só em tamanho ≥ 24px; botão caramelo leva texto `--preto`.
-- Fontes: títulos `Cormorant Garamond` (300/400/500, itálico 400); texto `Jost` (300/400/500). Rótulos em caixa alta com `letter-spacing: .3em`.
+- Fontes: títulos `EB Garamond` (400/500, itálico 400 — não usar Cormorant); texto `Jost` (300/400/500). Rótulos em caixa alta com `letter-spacing: .3em`.
 - Logo em texto: "TWO" com `letter-spacing` amplo e peso 300 + "HAIR DESIGN" em caramelo, caixa alta espaçada.
 - Hero padrão: título "Conheça a experiência TWO." subtítulo "Hair, color & design em Fortaleza." CTA "Agende seu momento".
 - Dados reais do salão: WhatsApp `5585981822504`; Instagram `@twohdesign`; endereço "Pátio Dom Luís, Térreo, Fortaleza (CE)"; seg–sáb 09:00–20:00. Mensagem WhatsApp sempre começa com "Olá! Vim pelo site e quero agendar".
@@ -169,7 +170,7 @@ test('sem rolagem horizontal nos shells', ...) // 360/768/1366 em index, servico
 - Produces: seções com ids `inicio`, `faixa`, `experiencia`, `servicos`, `equipe`, `galeria`, `depoimentos`, `dicas`, `contato` (o header da Task 2 aponta para elas).
 
 Seções e efeitos (ordem da spec; tudo lido do store, nada hard-coded):
-1. `#inicio` hero 100svh, foto `conteudo.hero.imagem` com overlay preto, logo grande, título revelado por linha (máscara + translateY), CTA → `agendar.html`, indicador "role".
+1. `#inicio` hero 100svh, foto `conteudo.hero.imagem` com overlay preto, título revelado por linha (máscara + translateY), CTA → `agendar.html`, indicador "role". **Barra de agendamento rápido** (maquete): select de serviço (serviços ativos agrupados por categoria) + botão "Agendar" → `agendar.html?servico=<id>`; os campos Data/Profissional da maquete viram atalhos visuais que levam ao mesmo link.
 2. `#faixa` letreiro com `conteudo.faixa` separados por "|", deslocamento horizontal ligado ao scroll (scrub).
 3. `#experiencia` texto `sobre` + 3 fotos com `data-parallax`; `numeros` com contagem animada (texto final idêntico ao store).
 4. `#servicos` 6 cards de `categorias` (imagem, nome, "a partir de" menor preço não nulo ou "Sob consulta", nº de serviços) com stagger → `servicos.html#<categoriaId>`.
@@ -207,13 +208,13 @@ test('sem erros de console', ...)
 - Consumes: `TWO.store` (`list`, `profissionaisHabilitados`, `horariosLivres`, `criarAgendamento`, `getObj('horarios')`), `TWO.format`, `TWO.anim.refresh()`, `TWO.ui.el`.
 - Produces: `servicos.html` com seção por categoria `id="<categoriaId>"`; `agendar.html?servico=<id>` pré-seleciona.
 
-`servicos.html`: hero curto, chips âncora por categoria (sticky), cada serviço ativo com nome, descrição, `duracao`, `moeda`, botão "Agendar" → `agendar.html?servico=<id>`. Inativos não aparecem.
+`servicos.html` (maquete `servicos.html`): hero curto com foto em arco, chips âncora por categoria (sticky), bloco editorial por categoria (foto alternando lados), cada serviço ativo no estilo menu (nome · pontilhado · duração · preço), descrição, link "Agendar →" → `agendar.html?servico=<id>`. Inativos não aparecem. Faixa "Marcas parceiras" (Senscience) e CTA final "Não sabe por onde começar?" com Agendar online + WhatsApp.
 
 `agendar.html` — 6 passos, barra de progresso ("Passo 2 de 6"), botões Voltar/Continuar, resumo lateral (desktop) / rodapé fixo (mobile) com serviços, duração total e valor (`moeda`; se algum preço null soma os conhecidos + " + sob consulta"):
 1. Serviços agrupados por categoria, seleção múltipla.
 2. Profissional: "Sem preferência" + `profissionaisHabilitados`; lista vazia → aviso "Esses serviços são feitos por profissionais diferentes. Agende esses serviços separadamente." e Continuar desabilitado.
 3. Calendário do mês (navega até +2 meses, não volta antes do atual): desabilita passado, dias fora de `diasSemana`, bloqueios.
-4. Horários: botões de `horariosLivres`; lista vazia → "Sem horários disponíveis neste dia" + botão "Escolher outra data".
+4. Horários: botões de `horariosLivres` agrupados em Manhã (< 12h) / Tarde (12h–17h59) / Noite (≥ 18h) com contagem "N livres" (maquete `agendar-horario.html`); lista vazia → "Sem horários disponíveis neste dia" + botão "Escolher outra data".
 5. Nome (obrigatório, ≥ 2 letras) e WhatsApp (máscara, 11 dígitos) com erros ao lado do campo.
 6. Revisão → "Confirmar agendamento": desabilita o botão ao clicar, chama `criarAgendamento`; erro `horario_indisponivel` → volta ao passo 4 com aviso "Esse horário acabou de ser reservado"; sucesso → tela de confirmação com resumo e botão "Confirmar pelo WhatsApp" (`waLink` com "Olá! Vim pelo site e quero agendar: <serviços> em <dataLonga> às <hora> com <profissional>. Nome: <nome>.").
 
@@ -247,7 +248,7 @@ test('sem rolagem horizontal / sem erros', ...) // 360 e 1366 em ambas as págin
 **Interfaces:**
 - Consumes: `TWO.store` (`agendamentosComDetalhes`, `update`, `remarcar`, `horariosLivres`, `getObj/setObj('horarios')`), `TWO.admin` (`toast`, `confirmar`, `formParaObjeto`, `mostrarErros`), `TWO.format`, `TWO.ui.el`.
 
-- **Painel:** cards "Hoje" (não cancelados de hoje), "Esta semana" (seg–sáb da semana atual, não cancelados), "Pendentes", "Horários livres hoje" (para cada profissional: `horariosLivres(hoje, [id do serviço ativo de menor duração dentre as categorias dele], profId).length`; card mostra a soma); lista "Próximos atendimentos" (5 próximos, a partir de agora); atalhos para Agendamentos e Horários.
+- **Painel:** cards "Hoje" (não cancelados de hoje), "Esta semana" (seg–sáb da semana atual, não cancelados), "Pendentes", "Horários livres hoje" (para cada profissional: `horariosLivres(hoje, [id do serviço ativo de menor duração dentre as categorias dele], profId).length`; card mostra a soma); lista "Próximos atendimentos" (5 próximos, a partir de agora) com ações; card "Agenda de hoje por profissional" (minutos ocupados ÷ minutos de expediente, barra caramelo, e % do salão); botões "Bloquear horário" → `horarios.html` e "+ Novo agendamento" → `../agendar.html` (nova aba). Layout da maquete `admin-painel.html`.
 - **Agendamentos:** filtros Hoje / Semana / Todos + status; tabela (data, hora, cliente com link WhatsApp, serviços, profissional, valor, badge de status); ações por linha conforme status: Confirmar (pendente→confirmado), Concluir (confirmado→concluido), Remarcar (modal com data + horários de `horariosLivres(..., {ignorarId})` → `remarcar`), Cancelar (`confirmar` → status cancelado). Linhas com serviço/profissional removido mostram o texto de `agendamentosComDetalhes`.
 - **Horários:** checkboxes seg–dom, abertura/fechamento (`<input type="time">`, fecha > abre), intervalo (15/30/60), lista de datas bloqueadas com adicionar/remover; Salvar → `setObj('horarios')` + toast "Horários salvos".
 
@@ -280,7 +281,7 @@ test('validação de horário', ...)           // fecha 08:00 com abre 09:00 →
 
 - **Serviços:** tabela agrupada por categoria (nome, duração, preço, ativo com toggle) + botão "Novo serviço"; formulário em modal: nome (obrigatório), categoria (select de `categorias`), descrição, duração (min, múltiplo de 15, ≥ 15 → erro "Use múltiplos de 15 minutos"), preço (> 0, ou checkbox "Sob consulta" → `null`; erro "Informe um preço maior que zero"), ativo. Excluir: conta agendamentos futuros não cancelados que usam o serviço; se > 0 a mensagem do `confirmar` diz "Há N agendamentos futuros com este serviço. Excluir mesmo assim?".
 - **Equipe:** cards com foto; CRUD com nome, especialidade, foto (URL com pré-visualização), Instagram (sem @), categorias (checkboxes, ≥ 1). Excluir com aviso análogo ao de serviços.
-- **Conteúdo:** formulário por seção, cada uma com seu botão Salvar: Hero (título, subtítulo, CTA, imagem URL + prévia), Faixa (3 palavras), Sobre (título, texto, 3 URLs), Números (3 pares valor/rótulo), Galeria (lista: URL + categoria, adicionar/remover/reordenar com ↑↓), Depoimentos (lista texto/autoria), Dicas (lista título/texto), Contato (endereço, WhatsApp só dígitos com 12–13 dígitos, Instagram, URL do mapa). Link "Ver no site" para a âncora correspondente.
+- **Conteúdo** (maquete `admin-conteudo.html`: abas por seção, prévia ao vivo do hero ao lado do formulário, toast "… já está no site."): formulário por seção, cada uma com seu botão Salvar: Hero (título, subtítulo, CTA, imagem URL + prévia), Faixa (3 palavras), Sobre (título, texto, 3 URLs), Números (3 pares valor/rótulo), Galeria (lista: URL + categoria, adicionar/remover/reordenar com ↑↓), Depoimentos (lista texto/autoria), Dicas (lista título/texto), Contato (endereço, WhatsApp só dígitos com 12–13 dígitos, Instagram, URL do mapa). Link "Ver no site" para a âncora correspondente.
 
 - [ ] **Step 1: Testes que falham** (`admin-cadastros.test.mjs`, com login):
 ```js

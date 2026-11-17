@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWO Admin · Painel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#141414; --offwhite:#F5F0E8; --caramelo:#B08A5B; --areia:#DDD4C7; --cinza:#6B6560;
+  --fonte-titulo:'EB Garamond', Georgia, serif;
+  --fonte-texto:'Jost', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--offwhite);color:var(--preto);font-family:var(--fonte-texto);font-size:14.5px;font-weight:300;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--caramelo);outline-offset:2px}
+
+/* ---------- casca ---------- */
+.app{min-height:100vh}
+.side{background:var(--preto);color:var(--areia);position:sticky;top:0;z-index:5}
+.side-top{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{display:inline-flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--offwhite)}
+.logo b{font-weight:300;font-size:20px;letter-spacing:.45em;line-height:1}
+.logo small{font-size:8.5px;font-weight:400;letter-spacing:.5em;color:var(--caramelo)}
+.logo i{font-style:normal;font-size:10px;letter-spacing:.08em;color:var(--cinza);margin-left:2px}
+.menu-t{position:absolute;opacity:0;pointer-events:none}
+.burger{cursor:pointer;width:40px;height:40px;display:grid;place-items:center;color:var(--offwhite)}
+.menu-t:focus-visible + .side-top .burger{outline:2px solid var(--caramelo)}
+.side nav{display:none;padding:4px 8px 16px;border-top:1px solid rgba(221,212,199,.12)}
+.menu-t:checked ~ nav{display:block}
+.nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 14px;text-decoration:none;color:var(--areia);font-size:14px;font-weight:300;position:relative;border-radius:2px}
+.nav a svg{flex:none;opacity:.8}
+.nav a:hover{background:rgba(245,240,232,.05);color:var(--offwhite)}
+.nav a[aria-current]{color:var(--offwhite);background:rgba(176,138,91,.12);font-weight:400}
+.nav a[aria-current]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--caramelo)}
+.nav a[aria-current] svg{color:var(--caramelo);opacity:1}
+.nav .conta{font-size:11px;font-weight:400;padding:0 14px}
+.nav .badge-n{margin-left:auto;font-size:11px;font-weight:400;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--caramelo);color:var(--preto);display:grid;place-items:center}
+.side-foot{margin-top:12px;padding-top:12px;border-top:1px solid rgba(221,212,199,.12)}
+.side-foot a{height:38px;font-size:12.5px;padding:0 12px;gap:10px;color:rgba(221,212,199,.75);white-space:nowrap}
+
+.main{padding:28px 16px 64px;min-width:0}
+
+@media (min-width:1024px){
+  .app{display:grid;grid-template-columns:232px minmax(0,1fr)}
+  .side{height:100vh;display:flex;flex-direction:column}
+  .side-top{height:auto;padding:36px 26px 32px}
+  .logo b{font-size:24px}
+  .burger{display:none}
+  .side nav{display:flex;flex-direction:column;flex:1;border-top:0;padding:0 14px 24px}
+  .side-foot{margin-top:auto}
+  .main{padding:44px 48px 80px}
+}
+
+/* ---------- cabeçalho ---------- */
+.topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding-bottom:24px;border-bottom:1px solid var(--areia)}
+.topo h1{font-family:var(--fonte-titulo);font-weight:300;font-size:34px;line-height:1.05}
+.topo .data{color:var(--cinza);margin-top:6px;font-size:15px}
+.acoes-topo{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.acoes-topo .btn{flex:1;justify-content:center;white-space:nowrap;padding:0 10px;letter-spacing:.12em;font-size:11.5px;gap:6px}
+@media (min-width:760px){.acoes-topo{width:auto}.acoes-topo .btn{flex:none;padding:0 20px;letter-spacing:.2em;font-size:12px;gap:10px}}
+.btn{height:44px;padding:0 20px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--preto);background:transparent;font-size:12px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.prim{background:var(--caramelo);border-color:var(--caramelo);color:var(--preto)}
+@media (min-width:1024px){.topo h1{font-size:40px}}
+
+/* ---------- números ---------- */
+.nums{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border:1px solid var(--areia);background:rgba(255,255,255,.4)}
+.num{padding:18px 18px 20px;border-right:1px solid var(--areia);border-bottom:1px solid var(--areia)}
+.num:nth-child(2n){border-right:0}
+.num:nth-child(n+3){border-bottom:0}
+.num p{font-size:13px;color:var(--cinza)}
+.num strong{display:block;font-family:var(--fonte-titulo);font-weight:300;font-size:48px;line-height:1;margin-top:10px}
+.num span{display:block;font-size:12.5px;color:var(--cinza);margin-top:8px}
+.num.alerta strong{color:var(--caramelo)}
+@media (min-width:760px){
+  .nums{grid-template-columns:repeat(4,1fr)}
+  .num{border-bottom:0;border-right:1px solid var(--areia);padding:22px 26px 24px}
+  .num:nth-child(2n){border-right:1px solid var(--areia)}
+  .num:last-child{border-right:0}
+  .num strong{font-size:56px}
+}
+
+/* ---------- grade principal ---------- */
+.grade{display:grid;gap:28px;margin-top:36px}
+.grade>*{min-width:0}
+@media (min-width:1200px){.grade{grid-template-columns:minmax(0,1fr) 264px;gap:28px;align-items:start}}
+.bloco-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.bloco-h h2{font-family:var(--fonte-titulo);font-weight:400;font-size:26px;line-height:1.1}
+.bloco-h a{font-size:13px;color:var(--cinza);text-decoration:none;border-bottom:1px solid var(--areia);padding-bottom:1px;white-space:nowrap}
+
+/* tabela */
+.tabela{width:100%;border-collapse:collapse;background:rgba(255,255,255,.45);border:1px solid var(--areia)}
+.tabela th{text-align:left;font-weight:400;font-size:12px;color:var(--cinza);padding:12px 10px;border-bottom:1px solid var(--areia);white-space:nowrap}
+.tabela td{padding:15px 10px;border-bottom:1px solid rgba(221,212,199,.7);vertical-align:middle}
+.tabela tr:last-child td{border-bottom:0}
+.hora{font-family:var(--fonte-titulo);font-size:21px;font-weight:400;white-space:nowrap}
+.cli{font-weight:400;white-space:nowrap}
+.tabela th:first-child,.tabela td:first-child{padding-left:16px}
+.tabela th:last-child,.tabela td:last-child{padding-right:16px}
+.cli small{display:block;font-weight:300;font-size:12.5px;color:var(--cinza)}
+.serv{color:var(--cinza);min-width:110px}
+.pw{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.av{width:24px;height:24px;border-radius:50%;background:var(--areia);color:var(--preto);display:grid;place-items:center;font-size:11px;font-weight:400}
+.valor{white-space:nowrap;font-weight:400;font-variant-numeric:tabular-nums}
+.st{display:inline-flex;align-items:center;height:24px;padding:0 10px;font-size:12px;font-weight:400;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.st.pendente{border-color:var(--caramelo);color:#8a6a43}
+.st.confirmado{background:var(--areia);color:var(--preto)}
+.st.concluido{background:var(--preto);color:var(--offwhite)}
+.st.cancelado{background:rgba(107,101,96,.12);color:var(--cinza);text-decoration:line-through}
+.acts{white-space:nowrap;font-size:13px;text-align:right}
+.acts a{text-decoration:none;color:var(--preto);border-bottom:1px solid transparent}
+.acts a:hover{border-color:var(--caramelo)}
+.acts a.forte{color:#8a6a43;font-weight:400}
+.acts a[aria-disabled]{color:rgba(107,101,96,.45);pointer-events:none}
+.acts .sep{color:var(--areia);margin:0 5px}
+tr.feito td:not(:nth-child(6)){color:var(--cinza)}
+tr.cancel .hora, tr.cancel .cli{color:var(--cinza)}
+
+@media (min-width:900px){.cli small{display:none}}
+@media (max-width:899px){
+  .acts{text-align:left}
+  .tabela, .tabela tbody{display:block;background:none;border:0}
+  .tabela thead{display:none}
+  .tabela tr{display:grid;grid-template-columns:58px 1fr auto;gap:4px 14px;padding:16px;margin-bottom:10px;background:rgba(255,255,255,.55);border:1px solid var(--areia)}
+  .tabela td, .tabela td:first-child, .tabela td:last-child{padding:0;border:0}
+  .tabela td.hora{grid-row:1/3;align-self:start;font-size:24px;line-height:1}
+  .tabela td.cli{grid-column:2}
+  .tabela td.status{grid-column:3;grid-row:1;justify-self:end}
+  .tabela td.serv{grid-column:2/4;grid-row:2}
+  .tabela td.prof{grid-column:2;grid-row:3;margin-top:8px}
+  .tabela td.valor{grid-column:3;grid-row:3;margin-top:8px;justify-self:end;align-self:center}
+  .tabela td.acts{grid-column:1/4;grid-row:4;margin-top:12px;padding-top:12px;border-top:1px solid rgba(221,212,199,.8)}
+}
+
+/* ocupação */
+.ocup{border:1px solid var(--areia);background:rgba(255,255,255,.45);padding:20px 22px 22px}
+.ocup h2{font-family:var(--fonte-titulo);font-weight:400;font-size:24px;line-height:1.15}
+.ocup .nota{font-size:13px;color:var(--cinza);margin-top:4px}
+.ocup ul{list-style:none;margin-top:18px;display:grid;gap:18px}
+.ocup li{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px 12px}
+.ocup .av{width:28px;height:28px;grid-row:1/3}
+.ocup .nome{font-weight:400}
+.ocup .qt{font-size:12.5px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.barra{grid-column:2/4;height:4px;background:var(--areia);position:relative;overflow:hidden}
+.barra i{position:absolute;inset:0 auto 0 0;background:var(--caramelo)}
+.ocup .rodape{margin-top:22px;padding-top:14px;border-top:1px solid var(--areia);font-size:13px;color:var(--cinza);display:flex;justify-content:space-between}
+.ocup .rodape b{font-weight:400;color:var(--preto)}
+
+.aviso{margin-top:16px;border:1px solid var(--caramelo);padding:16px 18px;font-size:13.5px;line-height:1.55;display:flex;gap:12px}
+.aviso svg{flex:none;color:var(--caramelo);margin-top:1px}
+.aviso a{color:#8a6a43;font-weight:400}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <input type="checkbox" id="menu" class="menu-t" aria-label="Abrir menu">
+    <div class="side-top">
+      <a class="logo" href="#"><b>TWO</b><small>HAIR DESIGN</small></a>
+      <label for="menu" class="burger" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+    </div>
+      <nav class="nav" aria-label="Administração">
+        <a href="#" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>Painel</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>Agendamentos<span class="badge-n">2</span></a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Horários</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="2.75"/><circle cx="6.5" cy="17.5" r="2.75"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></svg>Serviços</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/></svg>Equipe</a>
+        <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>Conteúdo</a>
+        <div class="side-foot">
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Ver site ↗</a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>Restaurar dados de exemplo</a>
+          <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M10 4H4v16h6M15 8l4 4-4 4M19 12H9"/></svg>Sair</a>
+        </div>
+      </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topo">
+      <div>
+        <h1>Bom dia, TWO.</h1>
+        <p class="data">segunda, 16 de novembro</p>
+      </div>
+      <div class="acoes-topo">
+        <a class="btn" href="#">Bloquear horário</a>
+        <a class="btn prim" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Novo agendamento</a>
+      </div>
+    </header>
+
+    <section class="nums" aria-label="Resumo">
+      <div class="num"><p>Hoje</p><strong>6</strong><span>1 já concluído</span></div>
+      <div class="num"><p>Esta semana</p><strong>23</strong><span>4 a mais que a anterior</span></div>
+      <div class="num alerta"><p>Pendentes</p><strong>2</strong><span>esperando confirmação</span></div>
+      <div class="num"><p>Horários livres hoje</p><strong>31</strong><span>entre 4 profissionais</span></div>
+    </section>
+
+    <div class="grade">
+      <section>
+        <div class="bloco-h"><h2>Próximos atendimentos</h2><a href="#">Ver agenda completa</a></div>
+        <table class="tabela">
+          <thead><tr><th>Hora</th><th>Cliente</th><th>Serviços</th><th>Profissional</th><th>Valor</th><th>Status</th><th style="text-align:right">Ações</th></tr></thead>
+          <tbody>
+            <tr class="feito">
+              <td class="hora">09:00</td>
+              <td class="cli">Mariana Lopes<small>(85) 99812-4471</small></td>
+              <td class="serv">Corte + escova</td>
+              <td class="prof"><span class="pw"><span class="av">A</span>Ana</span></td>
+              <td class="valor">R$ 180</td>
+              <td class="status"><span class="st concluido">Concluído</span></td>
+              <td class="acts"><a aria-disabled="true">Confirmar</a><span class="sep">·</span><a aria-disabled="true">Remarcar</a><span class="sep">·</span><a aria-disabled="true">Cancelar</a></td>
+            </tr>
+            <tr>
+              <td class="hora">10:30</td>
+              <td class="cli">Juliana Prado<small>(85) 98744-0192</small></td>
+              <td class="serv">Mechas iluminadas + tonalização</td>
+              <td class="prof"><span class="pw"><span class="av">B</span>Bruna</span></td>
+              <td class="valor">R$ 650</td>
+              <td class="status"><span class="st confirmado">Confirmado</span></td>
+              <td class="acts"><a aria-disabled="true">Confirmar</a><span class="sep">·</span><a href="#">Remarcar</a><span class="sep">·</span><a href="#">Cancelar</a></td>
+            </tr>
+            <tr>
+              <td class="hora">11:00</td>
+              <td class="cli">Renata Sales<small>(85) 99130-5528</small></td>
+              <td class="serv">Manicure + pedicure</td>
+              <td class="prof"><span class="pw"><span class="av">C</span>Carla</span></td>
+              <td class="valor">R$ 100</td>
+              <td class="status"><span class="st pendente">Pendente</span></td>
+              <td class="acts"><a class="forte" href="#">Confirmar</a><span class="sep">·</span><a href="#">Remarcar</a><span class="sep">·</span><a href="#">Cancelar</a></td>
+            </tr>
+            <tr>
+              <td class="hora">13:30</td>
+              <td class="cli">Patrícia Moura<small>(85) 98605-3317</small></td>
+              <td class="serv">Limpeza de pele</td>
+              <td class="prof"><span class="pw"><span class="av">D</span>Daniela</span></td>
+              <td class="valor">R$ 220</td>
+              <td class="status"><span class="st confirmado">Confirmado</span></td>
+              <td class="acts"><a aria-disabled="true">Confirmar</a><span class="sep">·</span><a href="#">Remarcar</a><span class="sep">·</span><a href="#">Cancelar</a></td>
+            </tr>
+            <tr>
+              <td class="hora">15:00</td>
+              <td class="cli">Camila Torres<small>(85) 99457-8820</small></td>
+              <td class="serv">Corte + finalização em ondas</td>
+              <td class="prof"><span class="pw"><span class="av">A</span>Ana</span></td>
+              <td class="valor">R$ 160</td>
+              <td class="status"><span class="st pendente">Pendente</span></td>
+              <td class="acts"><a class="forte" href="#">Confirmar</a><span class="sep">·</span><a href="#">Remarcar</a><span class="sep">·</span><a href="#">Cancelar</a></td>
+            </tr>
+            <tr class="cancel">
+              <td class="hora">16:30</td>
+              <td class="cli">Luana Ribeiro<small>(85) 98221-6040</small></td>
+              <td class="serv">Escova modelada</td>
+              <td class="prof"><span class="pw"><span class="av">B</span>Bruna</span></td>
+              <td class="valor">R$ 90</td>
+              <td class="status"><span class="st cancelado">Cancelado</span></td>
+              <td class="acts"><a aria-disabled="true">Confirmar</a><span class="sep">·</span><a href="#">Remarcar</a><span class="sep">·</span><a aria-disabled="true">Cancelar</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <aside>
+        <section class="ocup">
+          <h2>Agenda de hoje por profissional</h2>
+          <p class="nota">Horas ocupadas de 09h às 20h</p>
+          <ul>
+            <li><span class="av">A</span><span class="nome">Ana</span><span class="qt">7h30 de 11h</span><span class="barra"><i style="width:68%"></i></span></li>
+            <li><span class="av">B</span><span class="nome">Bruna</span><span class="qt">9h de 11h</span><span class="barra"><i style="width:82%"></i></span></li>
+            <li><span class="av">C</span><span class="nome">Carla</span><span class="qt">5h de 11h</span><span class="barra"><i style="width:45%"></i></span></li>
+            <li><span class="av">D</span><span class="nome">Daniela</span><span class="qt">7h de 11h</span><span class="barra"><i style="width:64%"></i></span></li>
+          </ul>
+          <p class="rodape"><span>Salão hoje</span><b>65% ocupado</b></p>
+        </section>
+        <p class="aviso">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>2 pedidos esperam resposta. Clientes confirmados recebem a mensagem no WhatsApp. <a href="#">Ver pendentes</a></span>
+        </p>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

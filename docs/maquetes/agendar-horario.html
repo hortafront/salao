@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar · Horário — TWO Hair Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#141414; --offwhite:#F5F0E8; --caramelo:#B08A5B; --areia:#DDD4C7; --cinza:#6B6560;
+  --fonte-titulo:'EB Garamond', Georgia, serif;
+  --fonte-texto:'Jost', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--offwhite);color:var(--preto);font-family:var(--fonte-texto);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:1px solid var(--caramelo);outline-offset:3px}
+
+.wrap{max-width:1312px;margin:0 auto;padding:0 56px}
+.rotulo{font-family:var(--fonte-texto);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+em.c{font-style:italic;font-weight:400;color:var(--caramelo)}
+
+/* ---------- Header ---------- */
+.topo{background:var(--offwhite);border-bottom:1px solid var(--areia)}
+.topo .wrap{height:88px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-weight:300;font-size:26px;letter-spacing:.45em;margin-right:-.45em}
+.logo span{font-weight:400;font-size:9px;letter-spacing:.5em;color:var(--caramelo);margin-top:8px}
+.voltar-site{display:inline-flex;align-items:center;gap:12px;color:var(--preto)}
+.voltar-site svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.25}
+.voltar-site .rotulo{border-bottom:1px solid transparent;padding-bottom:2px}
+.voltar-site:hover .rotulo{border-color:var(--caramelo)}
+.voltar-site .curto{display:none}
+
+/* ---------- Título + progresso ---------- */
+.abertura{padding:72px 0 0}
+.abertura-grid{display:grid;grid-template-columns:1fr 340px;align-items:end;gap:48px}
+.titulo-pagina{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(52px,7.6vw,108px);line-height:.96;letter-spacing:-.01em}
+.abertura p{color:var(--cinza);font-size:16px;max-width:34ch;padding-bottom:14px}
+
+.progresso{margin-top:64px;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.progresso li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.progresso li::before{content:"";position:absolute;top:15px;left:32px;right:0;height:1px;background:var(--areia)}
+.progresso li:last-child::before{display:none}
+.progresso li.feito::before{background:var(--caramelo)}
+.marco{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:400;border:1px solid var(--areia);color:var(--cinza);background:var(--offwhite)}
+.marco svg{width:14px;height:14px;stroke:var(--preto);stroke-width:1.5;fill:none}
+.feito .marco{background:var(--caramelo);border-color:var(--caramelo)}
+.atual .marco{background:var(--preto);border-color:var(--preto);color:var(--offwhite);box-shadow:0 0 0 6px var(--offwhite),0 0 0 7px var(--preto)}
+.progresso .rotulo{font-size:10.5px;color:var(--cinza)}
+.feito .rotulo{color:var(--caramelo)}
+.atual .rotulo{color:var(--preto);font-weight:500}
+.passo-mobile{display:none}
+
+/* ---------- Corpo ---------- */
+.corpo{padding:80px 0 120px}
+.corpo-grid{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:96px;align-items:start}
+
+.resumo-escolhas{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-top:1px solid var(--areia);border-bottom:1px solid var(--areia)}
+.escolha{padding:22px 24px;border-left:1px solid var(--areia);display:flex;flex-direction:column;gap:6px}
+.escolha:first-child{border-left:0;padding-left:0}
+.escolha .rotulo{font-size:10px;color:var(--cinza)}
+.escolha .valor{font-weight:400;font-size:15px;line-height:1.35}
+.escolha a{font-size:13px;color:var(--caramelo);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;align-self:flex-start}
+
+.titulo-passo{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(36px,4.2vw,56px);line-height:1;margin-top:64px;max-width:14ch}
+.sub-passo{color:var(--cinza);margin-top:18px;max-width:52ch}
+.sub-passo strong{font-weight:400;color:var(--preto)}
+
+.turno{margin-top:48px}
+.turno-cab{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--areia);margin-bottom:20px}
+.turno-cab h3{font-family:var(--fonte-titulo);font-weight:400;font-style:italic;font-size:26px;line-height:1}
+.turno-cab .rotulo{font-size:10px;color:var(--cinza)}
+.horarios{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.slot{height:52px;border:1px solid var(--areia);display:grid;place-items:center;font-size:15px;font-weight:400;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--preto);background:transparent;transition:border-color .2s}
+.slot:hover{border-color:var(--preto)}
+.slot.off{color:rgba(107,101,96,.55);background:rgba(221,212,199,.35);border-color:transparent;text-decoration:line-through;text-decoration-thickness:1px;cursor:not-allowed;font-weight:300}
+.slot.sel{background:var(--preto);border-color:var(--preto);color:var(--offwhite);position:relative}
+.slot.sel::after{content:"";position:absolute;top:7px;right:7px;width:5px;height:5px;border-radius:50%;background:var(--caramelo)}
+.nota-turno{margin-top:14px;font-size:13px;color:var(--cinza)}
+
+.legenda{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.legenda span{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--cinza)}
+.legenda i{display:inline-block;width:18px;height:12px;border:1px solid var(--areia)}
+.legenda i.s{background:var(--preto);border-color:var(--preto)}
+.legenda i.o{background:rgba(221,212,199,.6);border-color:transparent}
+
+.acoes{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:32px;border-top:1px solid var(--areia);gap:16px}
+.btn{height:52px;padding:0 34px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-family:var(--fonte-texto);font-weight:400;font-size:12px;letter-spacing:.3em;text-transform:uppercase;border-radius:0;white-space:nowrap}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.25}
+.btn-contorno{border:1px solid var(--preto);color:var(--preto)}
+.btn-primario{background:var(--caramelo);color:var(--preto);border:1px solid var(--caramelo)}
+.btn-primario:hover{background:#a37f52}
+
+/* calendário (passo 3) */
+.data-escolhida{margin-top:96px;display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start}
+.data-escolhida .rotulo{color:var(--caramelo)}
+.data-escolhida h4{font-family:var(--fonte-titulo);font-weight:300;font-size:40px;line-height:1.02;margin-top:18px}
+.data-escolhida p{color:var(--cinza);margin-top:14px;font-size:15px;max-width:36ch}
+.data-escolhida a.alt{display:inline-block;margin-top:20px;font-size:13px;color:var(--caramelo);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.cal{border:1px solid var(--areia);padding:24px 24px 20px;background:rgba(221,212,199,.18)}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cal-cab strong{font-family:var(--fonte-titulo);font-weight:400;font-size:24px}
+.cal-cab strong em{color:var(--caramelo);font-style:italic}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--areia)}
+.cal-nav button[disabled]{opacity:.35}
+.cal-nav svg{width:14px;height:14px;stroke:var(--preto);stroke-width:1.25;fill:none}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-grid .dow{font-size:10px;letter-spacing:.2em;color:var(--cinza);padding-bottom:10px;font-weight:400}
+.cal-grid .d{height:40px;display:grid;place-items:center;font-size:14px;font-weight:400;font-variant-numeric:tabular-nums;position:relative}
+.cal-grid .d.passado,.cal-grid .d.dom{color:rgba(107,101,96,.38);font-weight:300}
+.cal-grid .d.dom{text-decoration:line-through;text-decoration-thickness:1px}
+.cal-grid .d.hoje::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--caramelo)}
+.cal-grid .d.sel{background:var(--preto);color:var(--offwhite)}
+.cal-rodape{display:flex;gap:18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--areia);font-size:12px;color:var(--cinza)}
+
+/* lateral escura */
+.lateral{position:sticky;top:32px;background:var(--preto);color:var(--offwhite);padding:44px 40px 40px}
+.lateral > .rotulo{color:var(--caramelo)}
+.bloco{padding:26px 0;border-bottom:1px solid rgba(221,212,199,.16)}
+.bloco:last-of-type{border-bottom:0}
+.bloco .rotulo{font-size:10px;color:rgba(221,212,199,.6);margin-bottom:14px;display:block}
+.linha-serv{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:baseline}
+.linha-serv + .linha-serv{margin-top:14px}
+.linha-serv b{font-weight:400;font-size:15px}
+.linha-serv .preco{font-size:15px;font-variant-numeric:tabular-nums;color:var(--offwhite)}
+.linha-serv small{font-size:13px;color:var(--areia);opacity:.75;grid-column:1}
+.prof{display:flex;align-items:center;gap:18px}
+.arco-mini{width:52px;height:66px;border-radius:999px 999px 0 0;overflow:hidden;flex:none;background:var(--cinza)}
+.arco-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.9) sepia(.08)}
+.prof strong{font-family:var(--fonte-titulo);font-weight:400;font-size:26px;line-height:1;display:block}
+.prof small{font-size:13px;color:var(--areia);opacity:.75}
+.quando{font-family:var(--fonte-titulo);font-weight:400;font-size:24px;line-height:1.15}
+.quando span{display:block;font-family:var(--fonte-texto);font-weight:300;font-size:14px;color:var(--areia);margin-top:6px}
+.quando span b{font-weight:400;color:var(--offwhite)}
+.fio{height:1px;background:var(--caramelo);opacity:.7;margin:6px 0 22px}
+.tot-linha{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--areia)}
+.tot-linha + .tot-linha{margin-top:10px}
+.tot-linha b{font-weight:400;color:var(--offwhite)}
+.tot-linha.grande{color:var(--offwhite)}
+.tot-linha.grande b{font-family:var(--fonte-titulo);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.01em}
+.lateral .obs{margin-top:26px;font-size:13px;line-height:1.55;color:var(--areia);opacity:.7}
+
+/* barra fixa mobile */
+.barra-mobile{display:none}
+
+/* whatsapp flutuante */
+.zap{position:fixed;right:28px;bottom:28px;width:56px;height:56px;border-radius:50%;background:var(--caramelo);display:grid;place-items:center;z-index:20}
+.zap svg{width:24px;height:24px;fill:var(--preto)}
+
+/* rodapé */
+.rodape{background:var(--preto);color:var(--areia)}
+.rodape .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;padding-bottom:40px;flex-wrap:wrap}
+.rodape .logo b{color:var(--offwhite);font-size:20px}
+.rodape p{font-size:13px;opacity:.8}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1180px){
+  .corpo-grid{grid-template-columns:minmax(0,1fr) 340px;gap:56px}
+  .horarios{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .data-escolhida{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .topo .wrap{height:68px}
+  .logo b{font-size:21px}
+  .logo span{font-size:8px;margin-top:6px}
+  .voltar-site .longo{display:none}
+  .voltar-site .curto{display:inline}
+  .abertura{padding-top:44px}
+  .abertura-grid{grid-template-columns:1fr;gap:16px}
+  .titulo-pagina{font-size:52px}
+  .abertura p{font-size:15px;padding-bottom:0}
+  .progresso{margin-top:36px;grid-template-columns:repeat(5,1fr) auto}
+  .progresso .rotulo{display:none}
+  .progresso li::before{left:28px;top:13px}
+  .marco{width:28px;height:28px;font-size:11px}
+  .atual .marco{box-shadow:0 0 0 4px var(--offwhite),0 0 0 5px var(--preto)}
+  .passo-mobile{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+  .passo-mobile .rotulo{font-size:10px;color:var(--cinza)}
+  .passo-mobile strong{font-family:var(--fonte-titulo);font-weight:400;font-style:italic;font-size:22px}
+  .corpo{padding:44px 0 72px}
+  .corpo-grid{grid-template-columns:1fr}
+  .lateral,.zap{display:none}
+  .resumo-escolhas{grid-template-columns:1fr}
+  .escolha{border-left:0;border-top:1px solid var(--areia);padding:16px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 16px}
+  .escolha:first-child{border-top:0}
+  .escolha .rotulo{grid-column:1}
+  .escolha .valor{grid-column:1;font-size:15px}
+  .escolha a{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .titulo-passo{margin-top:44px;font-size:38px}
+  .sub-passo{font-size:15px}
+  .turno{margin-top:36px}
+  .turno-cab h3{font-size:24px}
+  .horarios{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .slot{height:48px;font-size:14px;letter-spacing:.03em}
+  .legenda{gap:18px;margin-top:28px}
+  .acoes{margin-top:40px;padding-top:24px}
+  .acoes .btn{flex:1;padding:0 18px}
+  .acoes .btn-primario{display:none}
+  .data-escolhida{margin-top:64px;gap:28px}
+  .data-escolhida h4{font-size:34px}
+  .cal{padding:20px 16px 16px}
+  .cal-grid .d{height:42px}
+  .rodape .wrap{flex-direction:column;align-items:flex-start;padding-bottom:128px}
+  .barra-mobile{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--preto);color:var(--offwhite);padding:14px 20px calc(14px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--caramelo)}
+  .barra-mobile .rotulo{font-size:9.5px;color:var(--caramelo);display:block}
+  .barra-mobile strong{font-family:var(--fonte-titulo);font-weight:400;font-size:30px;line-height:1.05;display:block}
+  .barra-mobile small{font-size:12px;color:var(--areia);opacity:.8;display:block}
+  .barra-mobile .btn{padding:0 22px;letter-spacing:.24em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="TWO Hair Design — início"><b>TWO</b><span>HAIR DESIGN</span></a>
+    <a href="#" class="voltar-site">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+      <span class="rotulo longo">Voltar ao site</span><span class="rotulo curto">Site</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="wrap">
+      <div class="abertura-grid">
+        <h1 class="titulo-pagina">Agende seu <em class="c">momento</em>.</h1>
+        <p>Leva menos de dois minutos. O salão confirma seu horário pelo WhatsApp.</p>
+      </div>
+
+      <ol class="progresso" aria-label="Etapas do agendamento">
+        <li class="feito"><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Serviços</span></li>
+        <li class="feito"><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Profissional</span></li>
+        <li class="feito"><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Data</span></li>
+        <li class="atual" aria-current="step"><span class="marco">4</span><span class="rotulo">Horário</span></li>
+        <li><span class="marco">5</span><span class="rotulo">Seus dados</span></li>
+        <li><span class="marco">6</span><span class="rotulo">Confirmação</span></li>
+      </ol>
+      <div class="passo-mobile"><span class="rotulo">Passo 4 de 6</span><strong>Horário</strong></div>
+    </div>
+  </section>
+
+  <section class="corpo">
+    <div class="wrap corpo-grid">
+
+      <div class="principal">
+        <div class="resumo-escolhas">
+          <div class="escolha"><span class="rotulo">Serviços</span><span class="valor">Corte feminino + Hidratação profunda</span><a href="#">alterar</a></div>
+          <div class="escolha"><span class="rotulo">Profissional</span><span class="valor">Ana Ribeiro</span><a href="#">alterar</a></div>
+          <div class="escolha"><span class="rotulo">Data</span><span class="valor">quarta, 18 de novembro</span><a href="#">alterar</a></div>
+        </div>
+
+        <h2 class="titulo-passo">Qual horário fica <em class="c">melhor</em> para você?</h2>
+        <p class="sub-passo">Mostramos só os horários em que a Ana tem <strong>1h45 livres</strong> seguidas — o tempo dos seus dois serviços.</p>
+
+        <div class="turno">
+          <div class="turno-cab"><h3>Manhã</h3><span class="rotulo">4 livres</span></div>
+          <div class="horarios">
+            <button class="slot off" disabled>09:00</button>
+            <button class="slot">09:30</button>
+            <button class="slot">10:00</button>
+            <button class="slot off" disabled>10:30</button>
+            <button class="slot">11:00</button>
+            <button class="slot">11:30</button>
+          </div>
+        </div>
+
+        <div class="turno">
+          <div class="turno-cab"><h3>Tarde</h3><span class="rotulo">7 livres</span></div>
+          <div class="horarios">
+            <button class="slot off" disabled>12:00</button>
+            <button class="slot off" disabled>12:30</button>
+            <button class="slot">13:00</button>
+            <button class="slot">13:30</button>
+            <button class="slot">14:00</button>
+            <button class="slot sel" aria-pressed="true">14:30</button>
+            <button class="slot off" disabled>15:00</button>
+            <button class="slot">15:30</button>
+            <button class="slot">16:00</button>
+            <button class="slot off" disabled>16:30</button>
+            <button class="slot">17:00</button>
+          </div>
+        </div>
+
+        <div class="turno">
+          <div class="turno-cab"><h3>Noite</h3><span class="rotulo">2 livres</span></div>
+          <div class="horarios">
+            <button class="slot">17:30</button>
+            <button class="slot">18:00</button>
+          </div>
+          <p class="nota-turno">O salão fecha às 20h, então 18:00 é o último início para os seus serviços.</p>
+        </div>
+
+        <div class="legenda" aria-hidden="true">
+          <span><i></i>Livre</span>
+          <span><i class="s"></i>Seu horário</span>
+          <span><i class="o"></i>Ocupado</span>
+        </div>
+
+        <div class="acoes">
+          <a href="#" class="btn btn-contorno"><svg viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>Voltar</a>
+          <a href="#" class="btn btn-primario">Continuar<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <!-- Como fica o passo 3 -->
+        <div class="data-escolhida">
+          <div>
+            <span class="rotulo">Data escolhida · passo 3</span>
+            <h4>Quarta, 18 de <em class="c">novembro</em></h4>
+            <p>Domingo o salão descansa. De segunda a sábado, atendemos das 9h às 20h.</p>
+            <a href="#" class="alt">escolher outra data</a>
+          </div>
+          <div class="cal" role="group" aria-label="Calendário de novembro de 2026">
+            <div class="cal-cab">
+              <strong>Novembro <em>2026</em></strong>
+              <div class="cal-nav">
+                <button disabled aria-label="Mês anterior"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button>
+                <button aria-label="Próximo mês"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button>
+              </div>
+            </div>
+            <div class="cal-grid">
+              <span class="dow">D</span><span class="dow">S</span><span class="dow">T</span><span class="dow">Q</span><span class="dow">Q</span><span class="dow">S</span><span class="dow">S</span>
+              <span class="d dom">1</span><span class="d passado">2</span><span class="d passado">3</span><span class="d passado">4</span><span class="d passado">5</span><span class="d passado">6</span><span class="d passado">7</span>
+              <span class="d dom">8</span><span class="d passado">9</span><span class="d passado">10</span><span class="d passado">11</span><span class="d passado">12</span><span class="d passado">13</span><span class="d passado">14</span>
+              <span class="d dom">15</span><span class="d hoje">16</span><span class="d">17</span><span class="d sel">18</span><span class="d">19</span><span class="d">20</span><span class="d">21</span>
+              <span class="d dom">22</span><span class="d">23</span><span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d">28</span>
+              <span class="d dom">29</span><span class="d">30</span>
+            </div>
+            <div class="cal-rodape"><span>• hoje</span><span>Domingos fechado</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lateral" aria-label="Resumo do agendamento">
+        <span class="rotulo">Seu agendamento</span>
+
+        <div class="bloco">
+          <span class="rotulo">Serviços</span>
+          <div class="linha-serv"><b>Corte feminino</b><span class="preco">R$ 180,00</span><small>1h</small></div>
+          <div class="linha-serv"><b>Hidratação profunda</b><span class="preco">R$ 150,00</span><small>45 min</small></div>
+        </div>
+
+        <div class="bloco">
+          <span class="rotulo">Profissional</span>
+          <div class="prof">
+            <div class="arco-mini"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=80&auto=format&fit=crop" alt="Ana Ribeiro"></div>
+            <div><strong>Ana Ribeiro</strong><small>Hair stylist · 9 anos de TWO</small></div>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <span class="rotulo">Data e horário</span>
+          <p class="quando">Quarta, 18 de novembro<span><b>14:30</b> às 16:15</span></p>
+        </div>
+
+        <div class="fio"></div>
+        <div class="tot-linha"><span>Duração total</span><b>1h45</b></div>
+        <div class="tot-linha grande"><span>Total</span><b>R$ 330,00</b></div>
+        <p class="obs">Você paga no salão, no dia. Precisa remarcar? Sem custo até 24h antes.</p>
+      </aside>
+
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="logo"><b>TWO</b><span>HAIR DESIGN</span></span>
+    <p>Pátio Dom Luís, Térreo · Fortaleza (CE) · Seg a sáb, 09h às 20h</p>
+    <p>(85) 98182-2504 · @twohdesign</p>
+  </div>
+</footer>
+
+<div class="barra-mobile" role="region" aria-label="Resumo e continuar">
+  <div>
+    <span class="rotulo">Total · 1h45</span>
+    <strong>R$ 330,00</strong>
+    <small>Qua, 18/11 às 14:30 · Ana Ribeiro</small>
+  </div>
+  <a href="#" class="btn btn-primario">Continuar</a>
+</div>
+
+<a href="#" class="zap" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>

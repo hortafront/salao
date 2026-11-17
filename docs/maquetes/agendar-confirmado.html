@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendamento recebido — TWO Hair Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#141414; --offwhite:#F5F0E8; --caramelo:#B08A5B; --areia:#DDD4C7; --cinza:#6B6560;
+  --fonte-titulo:'EB Garamond', Georgia, serif;
+  --fonte-texto:'Jost', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--offwhite);color:var(--preto);font-family:var(--fonte-texto);font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:1px solid var(--caramelo);outline-offset:3px}
+
+.wrap{max-width:1312px;margin:0 auto;padding:0 56px}
+.rotulo{font-family:var(--fonte-texto);font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+em.c{font-style:italic;font-weight:400;color:var(--caramelo)}
+
+/* ---------- Header ---------- */
+.topo{background:var(--offwhite);border-bottom:1px solid var(--areia)}
+.topo .wrap{height:88px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;flex-direction:column;line-height:1}
+.logo b{font-weight:300;font-size:26px;letter-spacing:.45em;margin-right:-.45em}
+.logo span{font-weight:400;font-size:9px;letter-spacing:.5em;color:var(--caramelo);margin-top:8px}
+.voltar-site{display:inline-flex;align-items:center;gap:12px;color:var(--preto)}
+.voltar-site svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.25}
+.voltar-site .curto{display:none}
+
+/* ---------- Título + progresso ---------- */
+.abertura{padding:72px 0 0}
+.abertura-grid{display:grid;grid-template-columns:1fr 340px;align-items:end;gap:48px}
+.titulo-pagina{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(52px,7.6vw,108px);line-height:.96;letter-spacing:-.01em}
+.abertura p{color:var(--cinza);font-size:16px;max-width:34ch;padding-bottom:14px}
+
+.progresso{margin-top:64px;list-style:none;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.progresso li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.progresso li::before{content:"";position:absolute;top:15px;left:32px;right:0;height:1px;background:var(--caramelo)}
+.progresso li:last-child::before{display:none}
+.marco{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--caramelo);border:1px solid var(--caramelo)}
+.marco svg{width:14px;height:14px;stroke:var(--preto);stroke-width:1.5;fill:none}
+.atual .marco{box-shadow:0 0 0 6px var(--offwhite),0 0 0 7px var(--caramelo)}
+.progresso .rotulo{font-size:10.5px;color:var(--caramelo)}
+.atual .rotulo{color:var(--preto);font-weight:500}
+.passo-mobile{display:none}
+
+/* ---------- Confirmação ---------- */
+.confirma{padding:104px 0 136px;text-align:center}
+.confirma .wrap{display:flex;flex-direction:column;align-items:center}
+.arco{position:relative;width:300px;height:392px}
+.arco .foto{width:100%;height:100%;border-radius:999px 999px 0 0;overflow:hidden;background:var(--areia)}
+.arco img{width:100%;height:100%;object-fit:cover;object-position:28% 50%;filter:saturate(.9) sepia(.16)}
+.arco::before{content:"";position:absolute;inset:-14px -14px 0 -14px;border:1px solid var(--caramelo);border-bottom:0;border-radius:999px 999px 0 0;opacity:.55}
+.selo{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--caramelo);display:grid;place-items:center;box-shadow:0 0 0 8px var(--offwhite)}
+.selo svg{width:24px;height:24px;stroke:var(--preto);stroke-width:1.5;fill:none}
+
+.confirma .rotulo.ok{margin-top:64px;color:var(--caramelo)}
+.titulo-conf{font-family:var(--fonte-titulo);font-weight:300;font-size:clamp(56px,8vw,116px);line-height:.98;letter-spacing:-.015em;margin-top:22px}
+.acolhe{margin-top:26px;color:var(--cinza);font-size:17px;max-width:40ch}
+
+/* recibo */
+.recibo{margin-top:64px;width:100%;max-width:600px;text-align:left;background:rgba(221,212,199,.32);border:1px solid var(--areia);position:relative}
+.recibo-topo{display:flex;justify-content:space-between;align-items:baseline;padding:28px 40px 24px}
+.recibo-topo .rotulo{font-size:10px;color:var(--cinza)}
+.recibo-topo .cod{font-family:var(--fonte-titulo);font-size:20px;font-style:italic;color:var(--caramelo)}
+.picote{position:relative;height:0;border-top:1px dashed rgba(107,101,96,.45);margin:0 40px}
+.picote::before,.picote::after{content:"";position:absolute;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--offwhite);border:1px solid var(--areia)}
+.picote::before{left:-54px;clip-path:inset(0 0 0 50%)}
+.picote::after{right:-54px;clip-path:inset(0 50% 0 0)}
+.recibo dl{padding:12px 40px 8px}
+.recibo dl > div{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--areia)}
+.recibo dl > div:last-child{border-bottom:0}
+.recibo dt{font-size:10px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--cinza);padding-top:4px}
+.recibo dd{font-size:15px;font-weight:400;line-height:1.45}
+.recibo dd small{display:block;font-weight:300;font-size:13.5px;color:var(--cinza);margin-top:2px}
+.serv{display:flex;justify-content:space-between;gap:16px}
+.serv + .serv{margin-top:12px}
+.serv span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.prof{display:flex;align-items:center;gap:14px}
+.arco-mini{width:36px;height:46px;border-radius:999px 999px 0 0;overflow:hidden;flex:none}
+.arco-mini img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.9) sepia(.08)}
+.recibo dd a{color:var(--caramelo);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;font-weight:300;font-size:13.5px}
+.recibo-total{display:flex;justify-content:space-between;align-items:baseline;margin:0 40px;padding:22px 0 26px;border-top:1px solid var(--caramelo)}
+.recibo-total span{font-size:14px;color:var(--cinza)}
+.recibo-total b{font-family:var(--fonte-titulo);font-weight:400;font-size:44px;line-height:1}
+.status{display:flex;gap:16px;align-items:flex-start;padding:20px 40px;background:var(--preto);color:var(--offwhite)}
+.status i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--caramelo);margin-top:7px;box-shadow:0 0 0 5px rgba(176,138,91,.25)}
+.status strong{display:block;font-weight:400;font-size:15px}
+.status span{display:block;font-size:13.5px;color:var(--areia);opacity:.8;margin-top:2px}
+
+.botoes{display:flex;gap:14px;margin-top:48px;justify-content:center;flex-wrap:wrap}
+.btn{height:52px;padding:0 32px;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-family:var(--fonte-texto);font-weight:400;font-size:12px;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap}
+.btn-primario{background:var(--caramelo);color:var(--preto);border:1px solid var(--caramelo)}
+.btn-primario:hover{background:#a37f52}
+.btn-primario svg{width:18px;height:18px;fill:var(--preto)}
+.btn-contorno{border:1px solid var(--preto);color:var(--preto)}
+.btn-contorno svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.25;fill:none}
+.inicio{margin-top:30px;font-size:14px;color:var(--cinza);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--areia)}
+.inicio:hover{color:var(--preto);text-decoration-color:var(--caramelo)}
+.assina{margin-top:72px;font-family:var(--fonte-titulo);font-style:italic;font-size:22px;color:var(--cinza)}
+.assina em{color:var(--caramelo)}
+
+/* rodapé */
+.rodape{background:var(--preto);color:var(--areia)}
+.rodape .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;padding-bottom:40px;flex-wrap:wrap}
+.rodape .logo b{color:var(--offwhite);font-size:20px}
+.rodape p{font-size:13px;opacity:.8}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .topo .wrap{height:68px}
+  .logo b{font-size:21px}
+  .logo span{font-size:8px;margin-top:6px}
+  .voltar-site .longo{display:none}
+  .voltar-site .curto{display:inline}
+  .abertura{padding-top:44px}
+  .abertura-grid{grid-template-columns:1fr;gap:16px}
+  .titulo-pagina{font-size:52px}
+  .abertura p{font-size:15px;padding-bottom:0}
+  .progresso{margin-top:36px;grid-template-columns:repeat(5,1fr) auto}
+  .progresso .rotulo{display:none}
+  .progresso li::before{left:28px;top:13px}
+  .marco{width:28px;height:28px}
+  .marco svg{width:12px;height:12px}
+  .atual .marco{box-shadow:0 0 0 4px var(--offwhite),0 0 0 5px var(--caramelo)}
+  .passo-mobile{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+  .passo-mobile .rotulo{font-size:10px;color:var(--cinza)}
+  .passo-mobile strong{font-family:var(--fonte-titulo);font-weight:400;font-style:italic;font-size:22px}
+
+  .confirma{padding:64px 0 88px}
+  .arco{width:224px;height:292px}
+  .arco::before{inset:-10px -10px 0 -10px}
+  .selo{width:52px;height:52px;bottom:-26px}
+  .selo svg{width:20px;height:20px}
+  .confirma .rotulo.ok{margin-top:54px;font-size:10px}
+  .titulo-conf{font-size:56px;margin-top:18px}
+  .acolhe{font-size:16px;margin-top:20px}
+  .recibo{margin-top:44px}
+  .recibo-topo{padding:22px 22px 18px}
+  .picote{margin:0 22px}
+  .picote::before{left:-36px}
+  .picote::after{right:-36px}
+  .recibo dl{padding:4px 22px 4px}
+  .recibo dl > div{grid-template-columns:1fr;gap:8px;padding:18px 0}
+  .recibo dt{padding-top:0}
+  .recibo-total{margin:0 22px}
+  .recibo-total b{font-size:38px}
+  .status{padding:18px 22px}
+  .botoes{flex-direction:column;width:100%;margin-top:36px;gap:12px}
+  .botoes .btn{width:100%;padding:0 16px;letter-spacing:.22em}
+  .assina{margin-top:56px;font-size:20px}
+  .rodape .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="TWO Hair Design — início"><b>TWO</b><span>HAIR DESIGN</span></a>
+    <a href="#" class="voltar-site">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+      <span class="rotulo longo">Voltar ao site</span><span class="rotulo curto">Site</span>
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="abertura">
+    <div class="wrap">
+      <div class="abertura-grid">
+        <div class="titulo-pagina">Agende seu <em class="c">momento</em>.</div>
+        <p>Leva menos de dois minutos. O salão confirma seu horário pelo WhatsApp.</p>
+      </div>
+
+      <ol class="progresso" aria-label="Etapas do agendamento">
+        <li><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Serviços</span></li>
+        <li><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Profissional</span></li>
+        <li><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Data</span></li>
+        <li><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Horário</span></li>
+        <li><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Seus dados</span></li>
+        <li class="atual" aria-current="step"><span class="marco"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="rotulo">Confirmação</span></li>
+      </ol>
+      <div class="passo-mobile"><span class="rotulo">Passo 6 de 6</span><strong>Confirmação</strong></div>
+    </div>
+  </section>
+
+  <section class="confirma">
+    <div class="wrap">
+      <figure class="arco">
+        <div class="foto"><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?w=1600&q=80&auto=format&fit=crop" alt="Salão TWO com espelhos redondos iluminados"></div>
+        <span class="selo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      </figure>
+
+      <span class="rotulo ok">Agendamento recebido</span>
+      <h1 class="titulo-conf">Até <em class="c">quarta</em>, Mariana.</h1>
+      <p class="acolhe">Estamos preparando tudo para receber você. Assim que o salão confirmar, avisamos pelo WhatsApp.</p>
+
+      <div class="recibo">
+        <div class="recibo-topo"><span class="rotulo">Seu horário no TWO</span><span class="cod">nº 4821</span></div>
+        <div class="picote" aria-hidden="true"></div>
+        <dl>
+          <div>
+            <dt>Serviços</dt>
+            <dd>
+              <div class="serv">Corte feminino <span>R$ 180,00</span></div>
+              <div class="serv">Hidratação profunda <span>R$ 150,00</span></div>
+            </dd>
+          </div>
+          <div>
+            <dt>Profissional</dt>
+            <dd><div class="prof"><span class="arco-mini"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=1600&q=80&auto=format&fit=crop" alt=""></span><span>Ana Ribeiro<small>Hair stylist</small></span></div></dd>
+          </div>
+          <div>
+            <dt>Data e hora</dt>
+            <dd>Quarta, 18 de novembro<small>14:30 às 16:15 · 1h45</small></dd>
+          </div>
+          <div>
+            <dt>Endereço</dt>
+            <dd>Pátio Dom Luís, Térreo<small>Fortaleza (CE) · <a href="#">ver no mapa</a></small></dd>
+          </div>
+        </dl>
+        <div class="recibo-total"><span>Total, pago no salão</span><b>R$ 330,00</b></div>
+        <div class="status" role="status">
+          <i aria-hidden="true"></i>
+          <div><strong>Aguardando confirmação do salão</strong><span>Costumamos responder em até 2 horas, de segunda a sábado.</span></div>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <a href="#" class="btn btn-primario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Confirmar pelo WhatsApp
+        </a>
+        <a href="#" class="btn btn-contorno">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+          Adicionar à agenda
+        </a>
+      </div>
+      <a href="#" class="inicio">Voltar ao início</a>
+
+      <p class="assina">O TWO é feito de pessoas e para <em>pessoas</em>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span class="logo"><b>TWO</b><span>HAIR DESIGN</span></span>
+    <p>Pátio Dom Luís, Térreo · Fortaleza (CE) · Seg a sáb, 09h às 20h</p>
+    <p>(85) 98182-2504 · @twohdesign</p>
+  </div>
+</footer>
+
+</body>
+</html>
