@@ -7,6 +7,26 @@ function galeriaVisivel(page) {
   return page.$$eval('#galeria figure', (fs) => fs.filter((f) => f.checkVisibility()).map((f) => f.dataset.categoria));
 }
 
+// tudo que pode começar escondido (reveal, stagger e entradas do hero) precisa estar visível e no lugar
+const ESCONDIVEIS = [
+  '[data-reveal]:not([data-reveal="stagger"])', '[data-reveal="stagger"] > *',
+  '.hero__rotulo', '.hero__sub', '.hero__ctas', '.agenda-rapida', '.hero__titulo .mascara > span',
+];
+function escondidos(page) {
+  return page.evaluate((sels) => {
+    const ruins = [];
+    for (const sel of sels) {
+      for (const el of document.querySelectorAll(sel)) {
+        const cs = getComputedStyle(el);
+        const t = cs.transform;
+        const parado = t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)';
+        if (cs.opacity !== '1' || !parado) ruins.push(`${sel} → ${(el.textContent || '').trim().slice(0, 30)} (opacity ${cs.opacity}, ${t})`);
+      }
+    }
+    return { total: sels.reduce((n, s) => n + document.querySelectorAll(s).length, 0), ruins };
+  }, ESCONDIVEIS);
+}
+
 test('renderiza do store', async () => {
   const { page, fechar } = await abrir('index.html');
   assert.match(await page.locator('#inicio h1').innerText(), /Conheça a experiência TWO\./);
@@ -36,6 +56,12 @@ test('renderiza do store', async () => {
   assert.equal(await mapa.getAttribute('loading'), 'lazy');
   assert.ok((await mapa.getAttribute('title')).length > 0);
   assert.match(await mapa.getAttribute('src'), /google\.com\/maps/);
+  // sem filter no iframe de outra origem (o Chromium pinta só um canto) e com aviso por baixo enquanto carrega
+  assert.equal(await mapa.evaluate((e) => getComputedStyle(e).filter), 'none');
+  assert.match(await page.locator('#contato .contato__mapa-espera').textContent(), /Pátio Dom Luís/);
+  const abrirMapa = page.locator('#contato .contato__cartao a');
+  assert.match(await abrirMapa.getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/);
+  assert.ok((await abrirMapa.boundingBox()).height >= 44);
   assert.equal(await page.locator('#contato a[href^="https://wa.me/5585981822504"]').count() >= 1, true);
   assert.equal(await page.locator('#contato a[href="https://instagram.com/twohdesign"]').count() >= 1, true);
   await fechar();
@@ -133,7 +159,65 @@ test('sem CDN o conteúdo aparece', async () => {
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains('has-anim')), false);
   assert.equal(await page.locator('#experiencia h2').evaluate((e) => getComputedStyle(e).opacity), '1');
   assert.equal(await page.locator('#inicio h1').isVisible(), true);
+  const { total, ruins } = await escondidos(page);
+  assert.ok(total >= 30, `só ${total} elementos conferidos`);
+  assert.deepEqual(ruins, []);
   assert.deepEqual(erros.filter((e) => !e.includes('net::ERR')), []);
+  await fechar();
+});
+
+test('GSAP carrega mas uma animação falha: tudo visível', async () => {
+  const { page, erros, fechar } = await abrir('index.html');
+  // gsap.timeline passa a lançar erro (usado na entrada do hero)
+  await page.addInitScript(() => {
+    let real;
+    Object.defineProperty(window, 'gsap', {
+      configurable: true,
+      get() { return real; },
+      set(v) { real = v; v.timeline = () => { throw new Error('falha simulada de animação'); }; },
+    });
+  });
+  await page.reload();
+  await page.waitForLoadState('load');
+  assert.equal(await page.evaluate(() => /falha simulada/.test(String(window.gsap.timeline))), true, 'injeção não pegou');
+  await page.waitForFunction(() => !document.documentElement.classList.contains('has-anim'), null, { timeout: 5000 });
+  let r = await escondidos(page);
+  assert.ok(r.total >= 30);
+  assert.deepEqual(r.ruins, []);
+  // rolar até o fim não volta a esconder nada
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(600);
+  r = await escondidos(page);
+  assert.deepEqual(r.ruins, []);
+  assert.equal(await semRolagemHorizontal(page), true);
+  assert.deepEqual(erros, []);
+  await fechar();
+});
+
+test('reveals depois da galeria pinada calculam com o espaço do pin (1366)', async () => {
+  const { page, fechar } = await abrir('index.html', { largura: 1366 });
+  await page.waitForFunction(() => document.documentElement.classList.contains('has-anim'));
+  await page.waitForTimeout(1500); // entrada do hero + refresh depois das fontes
+  const desvios = await page.evaluate(() => {
+    const vh = window.innerHeight;
+    return ScrollTrigger.getAll()
+      .filter((st) => st.trigger && st.trigger.closest && st.trigger.closest('#depoimentos, #dicas, #contato') && st.trigger.hasAttribute('data-reveal'))
+      .map((st) => {
+        const topo = st.trigger.getBoundingClientRect().top + window.scrollY;
+        return { id: st.trigger.closest('section').id, desvio: Math.round(st.start - (topo - vh * 0.88)) };
+      });
+  });
+  assert.ok(desvios.length >= 5, JSON.stringify(desvios));
+  assert.deepEqual(desvios.filter((d) => Math.abs(d.desvio) > 2), []);
+  // e, rolando de verdade até o contato, os reveals de lá disparam
+  const alvo = await page.evaluate(() => document.getElementById('contato').getBoundingClientRect().top + window.scrollY);
+  for (let y = 0; y <= alvo; y += 600) {
+    await page.evaluate((v) => window.scrollTo(0, v), y);
+    await page.waitForTimeout(40);
+  }
+  await page.evaluate((v) => window.scrollTo(0, v), alvo);
+  await page.waitForFunction(() => [...document.querySelectorAll('#contato [data-reveal]')]
+    .every((e) => getComputedStyle(e).opacity === '1'), null, { timeout: 5000 });
   await fechar();
 });
 
@@ -143,6 +227,9 @@ test('reduced motion', async () => {
   assert.ok(opacidades.length >= 6);
   assert.ok(opacidades.every((o) => o === '1'), opacidades.join(','));
   assert.equal(await page.evaluate(() => document.documentElement.classList.contains('has-anim')), false);
+  const { total, ruins } = await escondidos(page);
+  assert.ok(total >= 30, `só ${total} elementos conferidos`);
+  assert.deepEqual(ruins, []);
   // sem animação os números já aparecem com o texto do store
   const numeros = await page.$$eval('#experiencia .numero strong', (els) => els.map((e) => e.textContent));
   assert.deepEqual(numeros, ['7', '36,5 mil', '2.639']);
