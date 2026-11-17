@@ -170,7 +170,7 @@ body.admin { line-height: 1.45; }
 }
 .login__demo .ico { color: var(--caramelo); margin-top: 2px; width: 16px; height: 16px; }
 .login__demo code { font-family: var(--fonte-texto); font-weight: 400; color: var(--preto); }
-.login__voltar { display: inline-block; margin-top: 28px; padding: 12px 0 2px; font-size: 13px; color: var(--cinza); border-bottom: 1px solid var(--areia); }
+.login__voltar { display: inline-flex; align-items: flex-end; min-height: 44px; margin-top: 16px; padding: 0 0 2px; font-size: 13px; color: var(--cinza); border-bottom: 1px solid var(--areia); }
 .login__voltar:hover { color: var(--preto); border-color: var(--caramelo); }
 
 @media (min-width: 1024px) {

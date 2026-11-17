@@ -22,6 +22,14 @@ test('seed inicial', () => {
   assert.deepEqual(h.diasSemana, [1, 2, 3, 4, 5, 6]);
 });
 
+test('seed: hero com o texto padrão da marca', () => {
+  const { TWO } = novo();
+  const hero = TWO.store.getObj('conteudo').hero;
+  assert.strictEqual(hero.titulo, 'Conheça a experiência TWO.');
+  assert.strictEqual(hero.subtitulo, 'Hair, color & design em Fortaleza.');
+  assert.strictEqual(hero.cta, 'Agende seu momento');
+});
+
 test('CRUD persiste em two:v1:servicos', () => {
   const { TWO, storage } = novo();
   const s = TWO.store;

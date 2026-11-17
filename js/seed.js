@@ -87,8 +87,9 @@
 
     var conteudo = {
       hero: {
-        titulo: 'Seu cabelo, do seu jeito.',
-        subtitulo: 'Um espaço acolhedor no Pátio Dom Luís para cuidar de você com atenção, técnica e carinho.',
+        titulo: 'Conheça a experiência TWO.',
+        subtitulo: 'Hair, color & design em Fortaleza.',
+        cta: 'Agende seu momento',
         imagem: img(IMG.salao, 1600)
       },
       faixa: ['HAIR', 'COLOR', 'DESIGN'],

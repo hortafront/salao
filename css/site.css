@@ -100,11 +100,17 @@ html.menu-aberto { overflow: hidden; }
 /* ============ RODAPÉ ============ */
 /* padding inferior deixa a última linha livre do botão de WhatsApp flutuante */
 .rodape { background: var(--preto); color: var(--offwhite); border-top: 1px solid var(--linha-clara); padding: 56px 0 96px; }
-.rodape__topo { display: grid; gap: 36px; }
-.rodape__links { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.rodape__topo { display: grid; gap: 28px; }
+/* todos os links do rodapé: alvo de toque ≥ 44px (inline-flex + min-height) */
+.rodape a.logo, .rodape__links a, .rodape__info a, .rodape--simples .rodape__linha a,
+.rodape__info span:not(.rotulo) {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.rodape a.logo { flex-direction: column; align-items: flex-start; justify-content: center; justify-self: start; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .rodape__links a {
   font: 400 11px/1 var(--fonte-texto); letter-spacing: .3em; text-transform: uppercase;
-  color: var(--areia); padding: 8px 0;
+  color: var(--areia);
   transition: color var(--transicao);
 }
 .rodape__links a:hover { color: var(--caramelo); }
@@ -112,7 +118,7 @@ html.menu-aberto { overflow: hidden; }
   display: grid; gap: 22px; margin-top: 48px; padding-top: 32px;
   border-top: 1px solid var(--linha-clara);
 }
-.rodape__info li { display: grid; gap: 8px; }
+.rodape__info li { display: grid; gap: 4px; justify-items: start; }
 .rodape__info .rotulo { font-size: 10px; color: var(--caramelo); }
 .rodape__info span:not(.rotulo), .rodape__info a { font: 400 20px/1.3 var(--fonte-titulo); color: var(--offwhite); }
 .rodape__info a:hover { color: var(--caramelo); }

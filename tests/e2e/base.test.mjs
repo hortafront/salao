@@ -147,6 +147,21 @@ test('sem CDN o conteúdo fica visível (sem html.has-anim)', async () => {
   await reduzido.fechar();
 });
 
+test('alvos de toque ≥ 44px no rodapé e no login (360px)', async () => {
+  const baixos = (page, seletor) => page.$$eval(seletor, (els) => els
+    .map((e) => ({ alvo: e.textContent.trim() || e.getAttribute('aria-label') || e.tagName, altura: e.getBoundingClientRect().height }))
+    .filter((r) => r.altura < 44));
+  for (const caminho of SITE) {
+    const { page, fechar } = await abrir(caminho, { largura: 360 });
+    assert.ok(await page.locator('[data-two-footer] a').count() > 0, caminho);
+    assert.deepEqual(await baixos(page, '[data-two-footer] a, [data-two-footer] button'), [], caminho);
+    await fechar();
+  }
+  const { page, fechar } = await abrir('admin/login.html', { largura: 360 });
+  assert.deepEqual(await baixos(page, '.login__voltar'), []);
+  await fechar();
+});
+
 test('sem rolagem horizontal nos shells', async () => {
   for (const largura of [360, 768, 1366]) {
     for (const caminho of SITE) {
