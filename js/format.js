@@ -1,0 +1,49 @@
+(function () {
+  window.TWO = window.TWO || {};
+  var NUMERO_FIXO = '5585981822504';
+  var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var nf = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+  function partes(data) {
+    var p = String(data).split('-').map(Number);
+    return { a: p[0], m: p[1], d: p[2], dow: new Date(p[0], p[1] - 1, p[2]).getDay() };
+  }
+  function dois(n) { return (n < 10 ? '0' : '') + n; }
+
+  function moeda(valor) {
+    if (valor === null || valor === undefined) return 'Sob consulta';
+    return nf.format(valor).replace(/[  ]/g, ' ');
+  }
+  function dataLonga(data) {
+    var p = partes(data);
+    return DIAS[p.dow] + ', ' + p.d + ' de ' + MESES[p.m - 1];
+  }
+  function dataCurta(data) {
+    var p = partes(data);
+    return dois(p.d) + '/' + dois(p.m);
+  }
+  function duracao(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h === 0) return m + ' min';
+    return m === 0 ? h + 'h' : h + 'h' + dois(m);
+  }
+  function mascaraWhats(txt) {
+    var d = String(txt || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length === 0) return '';
+    if (d.length <= 2) return '(' + d;
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function waLink(texto) {
+    var numero = NUMERO_FIXO;
+    try {
+      var c = window.TWO.store && window.TWO.store.getObj('conteudo');
+      if (c && c.contato && c.contato.whatsapp) numero = c.contato.whatsapp;
+    } catch (e) { /* usa o número fixo */ }
+    return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+  }
+
+  window.TWO.format = { moeda: moeda, dataLonga: dataLonga, dataCurta: dataCurta, duracao: duracao, mascaraWhats: mascaraWhats, waLink: waLink };
+})();

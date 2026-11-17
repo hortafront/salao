@@ -1,0 +1,7 @@
+{
+  "name": "two-hair-design",
+  "private": true,
+  "scripts": {
+    "test:unit": "node --test tests/unit/*.test.mjs"
+  }
+}
