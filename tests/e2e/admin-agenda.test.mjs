@@ -228,6 +228,12 @@ test('tabelas da agenda: estilos no admin.css, ações visíveis sem rolar a tab
     assert.equal(await s.page.locator('[data-proximos] tr[data-id="ag-seed2"] .ag-tab__hora small').isVisible(), true);
     // agendamentos: no desktop a data aparece só na coluna (a cópia sob a hora é do celular)
     await s.page.goto(url('admin/agendamentos.html'));
+    for (const largura of [900, 1024, 1280, 1366, 1440, 1920]) {
+      await s.page.setViewportSize({ width: largura, height: 900 });
+      const [total, visivel] = await s.page.locator('#ag-lista .tabela-rolagem').evaluate((e) => [e.scrollWidth, e.clientWidth]);
+      assert.ok(total <= visivel, `agendamentos @${largura}: ${total} > ${visivel}`);
+    }
+    await s.page.setViewportSize({ width: 1366, height: 900 });
     const linha = s.page.locator('tr[data-id="ag-seed2"]');
     assert.equal(await linha.locator('.ag-tab__so-mobile').isVisible(), false);
     assert.equal(await linha.locator('.ag-tab__data').isVisible(), true);

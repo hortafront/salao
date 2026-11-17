@@ -140,7 +140,7 @@
   }
   function cabecalho(comData) {
     return el('thead', null, el('tr', null,
-      el('th', { scope: 'col' }, 'Hora'), comData ? el('th', { scope: 'col' }, 'Data') : null,
+      el('th', { scope: 'col' }, 'Hora'), comData ? el('th', { scope: 'col', class: 'ag-tab__data' }, 'Data') : null,
       el('th', { scope: 'col' }, 'Cliente'), el('th', { scope: 'col' }, 'Serviços'), el('th', { scope: 'col' }, 'Profissional'),
       el('th', { scope: 'col' }, 'Valor'), el('th', { scope: 'col' }, 'Status'), el('th', { scope: 'col', style: { textAlign: 'right' } }, 'Ações')));
   }

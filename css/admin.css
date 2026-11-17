@@ -67,7 +67,8 @@ body.admin { line-height: 1.45; }
 .admin-bloco__titulo { font: 400 26px/1.1 var(--fonte-titulo); }
 
 /* ============ TABELA ============ */
-.tabela-rolagem { overflow-x: auto; }
+/* position: relative prende os .sr-only (absolutos) dentro da rolagem: sem isso eles vazam e a página inteira rola de lado */
+.tabela-rolagem { position: relative; overflow-x: auto; }
 .tabela {
   width: 100%; border-collapse: collapse;
   background: rgba(255, 255, 255, .45); border: 1px solid var(--areia);
@@ -107,6 +108,17 @@ body.admin { line-height: 1.45; }
 .ag-tab__linha--cancel .ag-tab__hora, .ag-tab__linha--cancel .ag-tab__cli { color: var(--cinza); }
 .ag-tab__hora .ag-tab__so-mobile { display: none; }
 @media (min-width: 900px) { .ag-tab__cli small { display: none; } }
+/* 900–1279px (tablet e notebook pequeno): a tabela inteira cabe sem rolar —
+   a data desce para baixo da hora, nomes e ações quebram linha e o respiro encolhe */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .ag-tab .ag-tab__data { display: none; }
+  .ag-tab__hora .ag-tab__so-mobile { display: block; }
+  .ag-tab th, .ag-tab td { padding-left: 6px; padding-right: 6px; }
+  .ag-tab .ag-tab__cli { white-space: normal; min-width: 90px; }
+  .ag-tab__serv { min-width: 96px; }
+  .ag-tab__acts { white-space: normal; line-height: 1.9; }
+  .ag-tab__sep { margin: 0 2px; }
+}
 /* abaixo de 900px cada linha vira um cartão */
 @media (max-width: 899px) {
   .ag-tab__acts { text-align: left; }
