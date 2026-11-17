@@ -11,18 +11,39 @@
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/admin.css">
+<style>
+.grupos { display: grid; gap: 40px; margin-top: 32px; }
+.grupo { display: grid; gap: 14px; }
+.grupo .tabela { table-layout: fixed; min-width: 640px; }
+.tabela th:nth-child(2) { width: 110px; } .tabela th:nth-child(3) { width: 130px; } .tabela th:nth-child(4) { width: 70px; } .tabela th:nth-child(5) { width: 190px; }
+.tabela .acoes { display: flex; gap: 8px; justify-content: flex-end; }
+.admin .btn--mini { min-height: 44px; padding: 0 14px; font-size: 11px; letter-spacing: .15em; }
+.tabela tr.inativo .nome { color: var(--cinza); font-weight: 300; }
+.tabela .nome { font-weight: 400; }
+.chave { width: 44px; height: 44px; display: inline-grid; place-items: center; background: none; border: 0; cursor: pointer; }
+.chave span { width: 40px; height: 22px; border-radius: 11px; background: var(--areia); position: relative; transition: background .2s; }
+.chave span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--offwhite); box-shadow: 0 1px 2px rgba(20,20,20,.3); transition: transform .2s; }
+.chave[aria-checked="true"] span { background: var(--caramelo); }
+.chave[aria-checked="true"] span::after { transform: translateX(18px); background: var(--preto); }
+.chave:focus-visible { outline: 2px solid var(--caramelo); outline-offset: -4px; }
+.modal__caixa--form { max-width: 520px; }
+.form-cadastro { display: grid; gap: 18px; margin-top: 20px; }
+.form-par { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14.5px; cursor: pointer; }
+.marca input { width: 20px; height: 20px; accent-color: var(--caramelo); }
+</style>
 </head>
 <body class="admin">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="admin-layout">
   <aside data-admin-sidebar></aside>
   <main class="admin-main" id="conteudo">
-    <!-- preenchido pela Task 6 -->
   </main>
 </div>
 <script src="../js/format.js"></script>
 <script src="../js/seed.js"></script>
 <script src="../js/store.js"></script>
 <script src="../js/admin-common.js"></script>
+<script src="../js/admin-servicos.js"></script>
 </body>
 </html>
