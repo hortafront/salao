@@ -282,8 +282,11 @@ button.ag-dia:hover:not([disabled]):not(.sel) { background: rgba(221, 212, 199, 
 .ag-barra small { display: block; font-size: 12px; color: rgba(221, 212, 199, .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ag-barra .btn { flex: none; padding: 0 20px; letter-spacing: .2em; }
 .ag-barra .btn .ico { display: none; }
-/* espaço para a barra: o WhatsApp sobe e o rodapé ganha folga */
+/* espaço para a barra: o rodapé ganha folga. Durante os 6 passos (barra não [hidden]) o
+   WhatsApp flutuante sai de cena, como na maquete: no celular cobria a coluna de preços e,
+   no desktop, o resumo lateral. Volta na tela de confirmação. */
 .site:has(.ag-barra:not([hidden])) { --wa-offset: 116px; }
+.site:has(.ag-barra:not([hidden])) .wa-flutuante { display: none; }
 .site:has(.ag-barra:not([hidden])) .rodape { padding-bottom: 196px; }
 
 /* ============ CONFIRMAÇÃO (recibo) ============ */
