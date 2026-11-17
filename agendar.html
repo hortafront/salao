@@ -12,12 +12,24 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/agendar.css">
 </head>
 <body class="site">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header data-two-header="simples"></header>
-<main id="conteudo">
-  <!-- preenchido pela Task 4 -->
+<main id="conteudo" class="ag">
+  <section class="ag-abertura">
+    <div class="container">
+      <div class="ag-abertura__grade">
+        <h1 class="ag-titulo-pagina" data-ag-titulo-pagina>Agende seu <em>momento</em>.</h1>
+        <p class="ag-abertura__lede">Leva menos de dois minutos. O salão confirma seu horário pelo WhatsApp.</p>
+      </div>
+      <ol class="ag-progresso" aria-label="Etapas do agendamento" data-ag-progresso></ol>
+      <div class="ag-passo-mobile" aria-hidden="true"><span class="rotulo" data-ag-passo-n>Passo 1 de 6</span><strong data-ag-passo-nome>Serviços</strong></div>
+    </div>
+  </section>
+  <div data-ag-corpo></div>
+  <div class="ag-barra" role="region" aria-label="Resumo e continuar" data-ag-barra></div>
 </main>
 <footer data-two-footer="simples"></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -28,5 +40,6 @@
 <script src="js/store.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/site-common.js"></script>
+<script src="js/agendar.js"></script>
 </body>
 </html>

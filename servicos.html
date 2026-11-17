@@ -12,12 +12,69 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/servicos.css">
 </head>
 <body class="site">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header data-two-header></header>
-<main id="conteudo">
-  <!-- preenchido pela Task 4 -->
+<main id="conteudo" class="svc">
+  <section class="svc-hero">
+    <div class="container svc-hero__grade">
+      <div class="svc-hero__texto">
+        <p class="rotulo svc-hero__rotulo">Cardápio de serviços</p>
+        <h1 class="svc-hero__titulo">Tudo o que o seu <em>momento</em> pede.</h1>
+        <p class="svc-hero__lede">Cabelo, cor, pele, unhas e pausa. Escolha por onde começar — a gente cuida do resto, sem pressa.</p>
+        <div class="svc-hero__meta" data-svc-meta></div>
+      </div>
+      <div class="svc-arco" aria-hidden="true">
+        <span class="svc-arco__linha"></span>
+        <div class="svc-arco__foto arco" data-svc-hero-foto></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="svc-chips">
+    <div class="container svc-chips__barra">
+      <span class="rotulo svc-chips__rotulo">Ir para</span>
+      <nav class="svc-chips__nav" aria-label="Categorias" data-svc-chips></nav>
+    </div>
+  </div>
+
+  <div data-svc-categorias></div>
+
+  <section class="svc-marcas">
+    <div class="container svc-marcas__grade">
+      <div class="svc-marcas__intro">
+        <p class="rotulo">Marcas parceiras</p>
+        <p>Trabalhamos só com linhas profissionais. Cada fio recebe o produto certo.</p>
+      </div>
+      <div>
+        <p class="svc-marcas__nome">Senscience</p>
+        <p class="svc-marcas__sub">e outras marcas profissionais</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc-cta">
+    <div class="container svc-cta__grade">
+      <div class="svc-cta__texto">
+        <p class="rotulo svc-cta__rotulo">Agende seu momento</p>
+        <h2 class="svc-cta__titulo">Não sabe por onde <em>começar</em>?</h2>
+        <p class="svc-cta__lede">Conte o que você quer sentir. A gente monta o seu momento com você.</p>
+        <div class="svc-cta__botoes">
+          <a class="btn btn--primario" href="agendar.html">Agendar online</a>
+          <a class="btn btn--claro" data-svc-whats target="_blank" rel="noopener" href="https://wa.me/5585981822504">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .5.6 1 1.4 1.8 2.4 2.3.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .4-.2.7-.6.9-.6.3-1.5.4-2.5 0-1.9-.7-3.5-2.3-4.3-4.1-.4-1-.4-2.1-.1-2.7z"/></svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="svc-arco svc-arco--cta" aria-hidden="true">
+        <span class="svc-arco__linha"></span>
+        <div class="svc-arco__foto arco" data-svc-cta-foto></div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer data-two-footer></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -28,5 +85,6 @@
 <script src="js/store.js"></script>
 <script src="js/animations.js"></script>
 <script src="js/site-common.js"></script>
+<script src="js/servicos.js"></script>
 </body>
 </html>
