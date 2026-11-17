@@ -353,6 +353,8 @@ button.ag-dia:hover:not([disabled]):not(.sel) { background: rgba(221, 212, 199, 
 }
 .ag-confirma__inicio:hover { color: var(--preto); text-decoration-color: var(--caramelo); }
 .ag-confirma__assina { margin-top: 56px; font: italic 400 20px/1.3 var(--fonte-titulo); color: var(--cinza); }
+/* abaixo de 24px o caramelo puro não tem contraste sobre off-white: usa o caramelo escurecido */
+.ag-confirma__assina em { color: var(--caramelo-texto); }
 
 /* ============ TABLET ============ */
 @media (min-width: 768px) {
