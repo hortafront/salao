@@ -168,13 +168,14 @@
     var nome = tel.length >= 10
       ? el('a', { href: 'https://wa.me/55' + tel, target: '_blank', rel: 'noopener', 'aria-label': 'Conversar com ' + ag.cliente.nome + ' no WhatsApp' }, ag.cliente.nome)
       : ag.cliente.nome;
+    var removido = ag.profissional.nome === 'Profissional removido';
     var cls = ag.status === 'concluido' ? 'feito' : ag.status === 'cancelado' ? 'cancel' : '';
     return el('tr', { dataset: { id: ag.id, status: ag.status }, class: cls },
       el('td', { class: 'hora' }, ag.hora, o.comData ? el('small', { class: 'so-mobile' }, f.dataCurta(ag.data)) : null),
       o.comData ? el('td', { class: 'data' }, f.dataCurta(ag.data)) : null,
       el('td', { class: 'cli' }, nome, el('small', null, f.mascaraWhats(ag.cliente.whatsapp))),
       el('td', { class: 'serv' }, ag.servicos.map(function (s) { return s.nome; }).join(' + ')),
-      el('td', { class: 'prof' }, el('span', { class: 'pw' }, el('span', { class: 'av', 'aria-hidden': 'true' }, ag.profissional.nome.charAt(0)), ag.profissional.nome.split(' ')[0])),
+      el('td', { class: 'prof' }, el('span', { class: 'pw' }, el('span', { class: 'av', 'aria-hidden': 'true' }, ag.profissional.nome.charAt(0)), removido ? ag.profissional.nome : ag.profissional.nome.split(' ')[0])),
       el('td', { class: 'valor' }, ag.valor ? f.moeda(ag.valor) : 'Sob consulta'),
       el('td', { class: 'status' }, el('span', { class: 'badge badge--' + ag.status }, ROTULO[ag.status] || ag.status)),
       el('td', { class: 'acts' }, acoes(ag, o.aoMudar)));
@@ -208,10 +209,10 @@
       raiz.appendChild(el('div', { class: 'vazio' }, el('strong', null, 'Nenhum agendamento por aqui.'), 'Mude o período ou o status para ver outros atendimentos.'));
       return;
     }
-    raiz.appendChild(el('table', { class: 'tabela' },
+    raiz.appendChild(el('div', { class: 'tabela-rolagem' }, el('table', { class: 'tabela' },
       el('caption', { class: 'sr-only' }, 'Agendamentos'),
       cabecalho(true),
-      el('tbody', null, lista.map(function (a) { return linha(a, { comData: true, aoMudar: desenhar }); }))));
+      el('tbody', null, lista.map(function (a) { return linha(a, { comData: true, aoMudar: desenhar }); })))));
   }
   chips.forEach(function (c) { c.addEventListener('click', function () { periodo = c.dataset.periodo; desenhar(); }); });
   seletor.addEventListener('change', function () { status = seletor.value; desenhar(); });

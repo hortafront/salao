@@ -16,10 +16,15 @@ const livres = (page, data, servicos, prof) =>
 test('painel bate com o store', async () => {
   const s = await entrar('admin/index.html');
   try {
+    // pendente em data passada não conta (mesma regra do contador da sidebar)
+    const base = await lerStore(s.page, 'agendamentos');
+    await gravarStore(s.page, 'agendamentos', base.concat([{ ...base[0], id: 'ag-passado', data: '2026-11-10', status: 'pendente' }]));
+    await s.page.reload();
+    await s.page.waitForSelector('[data-card="pendentes"]');
     const ags = await lerStore(s.page, 'agendamentos');
     const hoje = ags.filter((a) => a.data === '2026-11-17' && a.status !== 'cancelado').length;
     const semana = ags.filter((a) => a.data >= '2026-11-16' && a.data <= '2026-11-21' && a.status !== 'cancelado').length;
-    const pend = ags.filter((a) => a.status === 'pendente').length;
+    const pend = ags.filter((a) => a.status === 'pendente' && a.data >= '2026-11-17').length;
     assert.equal(await s.page.locator('[data-card="hoje"] strong').innerText(), String(hoje));
     assert.equal(await s.page.locator('[data-card="semana"] strong').innerText(), String(semana));
     assert.equal(await s.page.locator('[data-card="pendentes"] strong').innerText(), String(pend));
@@ -32,7 +37,8 @@ test('painel bate com o store', async () => {
     });
     assert.equal(await s.page.locator('[data-card="livres"] strong').innerText(), String(livresHoje));
     assert.ok(await s.page.locator('[data-proximos] tbody tr').count() <= 5);
-    assert.ok(await s.page.locator('[data-ocupacao] li').count() === 4);
+    assert.equal(await s.page.locator('[data-ocupacao] li').count(), 4);
+    assert.ok((await lerStore(s.page, 'agendamentos')).some((a) => a.id === 'ag-passado' && a.status === 'pendente'));
     assert.deepEqual(s.erros, []);
   } finally { await s.fechar(); }
 });
@@ -131,12 +137,61 @@ test('validação de horário', async () => {
   } finally { await s.fechar(); }
 });
 
-test('sem rolagem horizontal a 390px e dados vazios', async () => {
-  for (const p of ['admin/index.html', 'admin/agendamentos.html', 'admin/horarios.html']) {
-    const s = await entrar(p, { largura: 390, altura: 800 });
-    try {
-      assert.equal(await semRolagemHorizontal(s.page), true, p);
-      assert.deepEqual(s.erros, [], p);
-    } finally { await s.fechar(); }
-  }
+test('removidos: profissional removido não quebra painel, agenda e remarcar', async () => {
+  const s = await entrar('admin/index.html');
+  try {
+    await gravarStore(s.page, 'equipe', (await lerStore(s.page, 'equipe')).filter((p) => p.id !== 'bruna'));
+    await s.page.reload();
+    await s.page.waitForSelector('[data-proximos] tbody tr');
+    assert.match(await s.page.locator('[data-proximos]').innerText(), /Profissional removido/);
+    assert.equal(await s.page.locator('[data-ocupacao] li').count(), 3);
+    await s.page.locator('[data-proximos] tr[data-id="ag-seed2"]').getByRole('button', { name: 'Remarcar' }).click();
+    const dlg = s.page.getByRole('dialog');
+    assert.match(await dlg.innerText(), /Profissional removido/);
+    await dlg.getByRole('button', { name: 'Voltar' }).click();
+    await s.page.goto(url('admin/agendamentos.html'));
+    await s.page.waitForSelector('tr[data-id="ag-seed6"]');
+    assert.match(await s.page.locator('tr[data-id="ag-seed6"]').innerText(), /Profissional removido/);
+    await s.page.locator('tr[data-id="ag-seed6"]').getByRole('button', { name: 'Remarcar' }).click();
+    await s.page.getByRole('dialog').locator('input[type="date"]').fill('2026-11-20');
+    assert.equal(await s.page.getByRole('dialog').locator('select[name="hora"] option').count(), 1);
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
 });
+
+test('removidos: serviço removido não quebra painel e remarcar', async () => {
+  const s = await entrar('admin/index.html');
+  try {
+    await gravarStore(s.page, 'servicos', (await lerStore(s.page, 'servicos')).filter((x) => x.id !== 'escova'));
+    await s.page.reload();
+    await s.page.waitForSelector('[data-proximos] tbody tr');
+    assert.match(await s.page.locator('[data-proximos] tr[data-id="ag-seed2"]').innerText(), /Serviço removido/);
+    assert.equal(await s.page.locator('[data-ocupacao] li').count(), 4);
+    await s.page.locator('[data-proximos] tr[data-id="ag-seed2"]').getByRole('button', { name: 'Remarcar' }).click();
+    const dlg = s.page.getByRole('dialog');
+    await dlg.locator('input[type="date"]').fill('2026-11-20');
+    assert.equal(await dlg.locator('select[name="hora"] option').count(), 1);
+    assert.match(await dlg.innerText(), /Nenhum horário livre/);
+    await dlg.getByRole('button', { name: 'Remarcar' }).click();
+    assert.equal(await s.page.locator('.campo__erro', { hasText: /horário/ }).count() > 0, true);
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});
+
+for (const largura of [360, 768, 1024, 1366]) {
+  for (const vazio of [false, true]) {
+    test(`sem rolagem horizontal a ${largura}px${vazio ? ' sem agendamentos' : ''}`, async () => {
+      const s = await abrir('admin/login.html', { largura, altura: 800 });
+      try {
+        await loginAdmin(s.page);
+        for (const p of ['index', 'agendamentos', 'horarios']) {
+          await s.page.goto(url(`admin/${p}.html`));
+          if (vazio) { await gravarStore(s.page, 'agendamentos', []); await s.page.reload(); }
+          await s.page.waitForSelector('.admin-main h1');
+          assert.equal(await semRolagemHorizontal(s.page), true, `${p} @${largura}`);
+        }
+        assert.deepEqual(s.erros, []);
+      } finally { await s.fechar(); }
+    });
+  }
+}

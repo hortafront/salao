@@ -55,10 +55,10 @@
     if (!proximos.length) {
       lista.appendChild(el('div', { class: 'vazio' }, el('strong', null, 'Nenhum atendimento à frente.'), 'Quando houver novos pedidos, eles aparecem aqui.'));
     } else {
-      lista.appendChild(el('table', { class: 'tabela', 'data-proximos': '' },
+      lista.appendChild(el('div', { class: 'tabela-rolagem' }, el('table', { class: 'tabela', 'data-proximos': '' },
         el('caption', { class: 'sr-only' }, 'Próximos atendimentos'),
         A.cabecalho(true),
-        el('tbody', null, proximos.map(function (a) { return A.linha(a, { comData: true, aoMudar: desenhar }); }))));
+        el('tbody', null, proximos.map(function (a) { return A.linha(a, { comData: true, aoMudar: desenhar }); })))));
     }
 
     // Ocupação de hoje por profissional.
