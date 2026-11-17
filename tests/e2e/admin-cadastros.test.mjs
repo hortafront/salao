@@ -1,7 +1,7 @@
 // Admin: serviços, equipe e conteúdo (CRUD refletido no store e no site).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { abrir, existe, url, loginAdmin, lerStore } from './helpers.mjs';
+import { abrir, url, loginAdmin, lerStore } from './helpers.mjs';
 
 async function entrar(caminho, opcoes) {
   const s = await abrir('admin/login.html', opcoes);
@@ -21,7 +21,7 @@ async function novoServico(page, d) {
   await page.click(f + 'button[type=submit]');
 }
 
-test('criar serviço aparece no site', { skip: !existe('js/servicos.js') }, async () => {
+test('criar serviço aparece no site', async () => {
   const s = await entrar('admin/servicos.html');
   await novoServico(s.page, { nome: 'Corte masculino', categoria: 'cabelo', duracaoMin: 30, preco: 90 });
   await s.page.waitForSelector('tr:has-text("Corte masculino")');
@@ -75,10 +75,9 @@ test('inativar esconde no site', async () => {
   await s.page.click('tr[data-id="corte"] [role=switch]');
   await s.page.waitForFunction(() => JSON.parse(localStorage.getItem('two:v1:servicos')).find((x) => x.id === 'corte').ativo === false);
   assert.equal((await lerStore(s.page, 'servicos')).find((x) => x.id === 'corte').ativo, false);
-  if (existe('js/servicos.js')) {
-    await s.page.goto(url('servicos.html'));
-    assert.ok(!(await s.page.locator('body').innerText()).includes('Corte feminino'));
-  }
+  await s.page.goto(url('servicos.html'));
+  assert.equal(await s.page.locator('.svc-item', { hasText: 'Corte feminino' }).count(), 0);
+  assert.ok(!(await s.page.locator('body').innerText()).includes('Corte feminino'));
   await s.fechar();
 });
 
@@ -90,10 +89,8 @@ test('excluir serviço com agendamentos avisa', async () => {
   await modal.locator('button:has-text("Excluir")').click();
   await s.page.waitForSelector('tr[data-id="mechas"]', { state: 'detached' });
   assert.ok(!(await lerStore(s.page, 'servicos')).some((x) => x.id === 'mechas'));
-  if (existe('js/admin-agendamentos.js')) {
-    await s.page.goto(url('admin/agendamentos.html'));
-    assert.ok((await s.page.locator('body').innerText()).includes('Serviço removido'));
-  }
+  await s.page.goto(url('admin/agendamentos.html'));
+  assert.ok((await s.page.locator('body').innerText()).includes('Serviço removido'));
   assert.deepEqual(s.erros, []);
   await s.fechar();
 });
@@ -125,10 +122,13 @@ test('equipe CRUD', async () => {
   const nova = (await lerStore(s.page, 'equipe')).find((x) => x.nome === 'Lia Prado');
   assert.deepEqual(nova.categorias, ['unhas']);
   assert.equal(nova.instagram, 'lia.two');
-  if (existe('js/agendar.js')) {
-    await s.page.goto(url('agendar.html?servico=manicure'));
-    await s.page.waitForSelector('text=Lia Prado');
-  }
+  // a nova profissional aparece no passo 2 do agendamento de manicure
+  await s.page.goto(url('agendar.html?servico=manicure'));
+  assert.equal(await s.page.locator('input[name="servico"][value="manicure"]').isChecked(), true);
+  await s.page.getByRole('button', { name: 'Continuar', exact: true }).click();
+  await s.page.getByRole('radio', { name: /Lia Prado/ }).waitFor();
+  assert.match(await s.page.locator('.ag-profs').innerText(), /Lia Prado[\s\S]*Nail designer/);
+  await s.page.goto(url('admin/equipe.html'));
   // editar
   await s.page.click('.eq-card:has-text("Lia Prado") button:has-text("Editar")');
   await s.page.fill('#form-equipe [name=especialidade]', 'Manicure');
@@ -185,12 +185,9 @@ test('conteúdo grava hero e dica, sem perder campos extras', async () => {
   assert.equal(c.dicas[0].titulo, 'Hidratação semanal');
   assert.ok(c.dicas[0].imagem);
   assert.equal(c.dicas[3].titulo, 'Dica nova');
-  if (existe('js/home.js')) {
-    await s.page.goto(url('index.html'));
-    const txt = await s.page.locator('body').innerText();
-    assert.ok(txt.includes('Nova experiência'));
-    assert.ok(txt.includes('Dica nova'));
-  }
+  await s.page.goto(url('index.html'));
+  assert.match(await s.page.locator('.hero h1').innerText(), /Nova experiência/);
+  assert.ok((await s.page.locator('#dicas').innerText()).includes('Dica nova'));
   assert.deepEqual(s.erros, []);
   await s.fechar();
 });
@@ -209,10 +206,13 @@ test('galeria adicionar/remover/reordenar', async () => {
   let g = (await lerStore(s.page, 'conteudo')).galeria;
   assert.equal(g[8].imagem, 'https://example.com/nova.jpg');
   assert.ok(g[0].legenda);
-  if (existe('js/home.js')) {
-    await s.page.goto(url('index.html'));
-    assert.equal(await s.page.locator('#galeria img').count(), 10);
-  }
+  await s.page.goto(url('index.html'));
+  const fotos = s.page.locator('#galeria .gal__item');
+  assert.equal(await fotos.count(), 10);
+  // item novo, sem legenda: alt genérico e sem figcaption
+  assert.equal(await fotos.nth(8).locator('img').getAttribute('src'), 'https://example.com/nova.jpg');
+  assert.match(await fotos.nth(8).locator('img').getAttribute('alt'), /^Resultado TWO/);
+  assert.equal(await fotos.nth(8).locator('figcaption').count(), 0);
   await s.page.goto(url('admin/conteudo.html'));
   await aba(s.page, 'Galeria');
   await s.page.locator('form[data-secao=galeria] .lista-item').nth(8).locator('button[aria-label^="Remover"]').click();

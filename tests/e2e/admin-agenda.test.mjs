@@ -1,7 +1,7 @@
 // Admin: painel, agendamentos e horários. Relógio fixo: terça 2026-11-17 08:00.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { abrir, loginAdmin, lerStore, gravarStore, semRolagemHorizontal, existe, url } from './helpers.mjs';
+import { abrir, loginAdmin, lerStore, gravarStore, semRolagemHorizontal, url } from './helpers.mjs';
 
 async function entrar(caminho, opts = {}) {
   const s = await abrir('admin/login.html', opts);
@@ -99,14 +99,28 @@ test('serviço removido não quebra', async () => {
   } finally { await s.fechar(); }
 });
 
-test('horários refletem no agendar', { skip: !existe('js/agendar.js') }, async () => {
+test('horários refletem no agendar', async () => {
   const s = await entrar('admin/horarios.html');
   try {
+    const sabado = '.ag-dia[data-data="2026-11-21"]';
+    const dataDoCorte = async () => {
+      await s.page.goto(url('agendar.html?servico=corte'));
+      await s.page.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await s.page.getByRole('radio', { name: /Sem preferência/ }).check();
+      await s.page.getByRole('button', { name: 'Continuar', exact: true }).click();
+      await s.page.waitForSelector('.ag-cal');
+    };
+    await dataDoCorte();
+    assert.equal(await s.page.locator(sabado).isDisabled(), false);
+    await s.page.goto(url('admin/horarios.html'));
     await s.page.locator('input[name="diasSemana"][value="6"]').uncheck();
     await s.page.getByRole('button', { name: 'Salvar' }).click();
-    await s.page.goto(url('agendar.html?servico=corte'));
-    await s.page.waitForSelector('button');
-    assert.equal(await s.page.locator('button[disabled]', { hasText: /^21$/ }).count(), 1);
+    await s.page.waitForFunction(() => !JSON.parse(localStorage.getItem('two:v1:horarios')).diasSemana.includes(6));
+    await dataDoCorte();
+    assert.equal(await s.page.locator(sabado).isDisabled(), true);
+    assert.match(await s.page.locator(sabado).getAttribute('aria-label'), /fechado/);
+    assert.match(await s.page.locator('.ag-data__info').innerText(), /Domingos e sábados o salão descansa\. Atendemos seg a sex/);
+    assert.deepEqual(s.erros, []);
   } finally { await s.fechar(); }
 });
 
