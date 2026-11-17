@@ -1,0 +1,159 @@
+/* TWO Hair Design — partes comuns do site do cliente (header, menu mobile, rodapé, WhatsApp). */
+
+body.site { background: var(--preto); }
+body.site > main { background: var(--offwhite); }
+
+/* ============ HEADER ============ */
+.header {
+  position: fixed; inset: 0 0 auto; z-index: 40;
+  color: var(--offwhite);
+  transition: background-color var(--transicao), border-color var(--transicao);
+  border-bottom: 1px solid transparent;
+}
+.header__barra {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4);
+  height: var(--altura-header);
+  border-bottom: 1px solid var(--linha-clara);
+  transition: height var(--transicao), border-color var(--transicao);
+}
+.header--solido { background: var(--preto); border-bottom-color: var(--linha-clara); }
+.header--solido .header__barra { border-bottom-color: transparent; }
+.header__nav { display: none; }
+.header__nav a {
+  position: relative; padding: 8px 0;
+  font: 400 11px/1 var(--fonte-texto); letter-spacing: .3em; text-transform: uppercase;
+  color: rgba(245, 240, 232, .78);
+  transition: color var(--transicao);
+}
+.header__nav a::after {
+  content: ""; position: absolute; left: 0; right: .3em; bottom: 0; height: 1px;
+  background: var(--caramelo); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--transicao);
+}
+.header__nav a:hover, .header__nav a[aria-current="page"] { color: var(--offwhite); }
+.header__nav a:hover::after, .header__nav a[aria-current="page"]::after { transform: scaleX(1); }
+.header__cta { display: none; min-height: 44px; padding: 0 24px; font-size: 11px; }
+.header--solido .header__cta { background: var(--caramelo); border-color: var(--caramelo); color: var(--preto); }
+.header__menu {
+  width: 44px; height: 44px; margin-right: -10px;
+  display: grid; place-items: center; color: var(--offwhite);
+}
+.header__menu .ico { width: 26px; height: 26px; }
+@media (min-width: 1024px) {
+  .header__nav { display: flex; gap: 28px; }
+  .header__cta { display: inline-flex; }
+  .header__menu { display: none; }
+  .header--solido .header__barra { height: 76px; }
+}
+@media (min-width: 1280px) { .header__nav { gap: 36px; } }
+
+/* variante simples (fluxo de agendamento): fundo claro, logo + voltar ao site */
+.header--simples {
+  position: relative; background: var(--offwhite); color: var(--preto);
+  border-bottom: 1px solid var(--areia);
+}
+.header--simples .header__barra { border-bottom: 0; }
+.header__voltar { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+.header__voltar .rotulo { padding-bottom: 2px; border-bottom: 1px solid transparent; transition: border-color var(--transicao); }
+.header__voltar:hover .rotulo { border-color: var(--caramelo); }
+.header__voltar .longo { display: none; }
+@media (min-width: 768px) {
+  .header__voltar .longo { display: inline; }
+  .header__voltar .curto { display: none; }
+}
+
+/* ============ MENU MOBILE (tela cheia) ============ */
+.menu-mobile {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column;
+  background: var(--preto); color: var(--offwhite);
+  overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden;
+  transition: opacity 300ms ease, visibility 0s linear 300ms;
+}
+.menu-mobile.aberto { opacity: 1; visibility: visible; transition: opacity 300ms ease; }
+.menu-mobile__topo {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--altura-header); flex: none;
+  border-bottom: 1px solid var(--linha-clara);
+}
+.menu-mobile__fechar { width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; }
+.menu-mobile__fechar .ico { width: 24px; height: 24px; }
+.menu-mobile__nav { display: grid; padding: var(--esp-5) 0 var(--esp-4); }
+.menu-mobile__nav a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--esp-3);
+  padding: 14px 0; border-bottom: 1px solid var(--linha-clara);
+  font: 400 clamp(34px, 9vw, 48px)/1.05 var(--fonte-titulo);
+}
+.menu-mobile__nav a[aria-current="page"] { font-style: italic; color: var(--caramelo); }
+.menu-mobile__nav a .ico { width: 20px; height: 20px; color: var(--caramelo); align-self: center; }
+.menu-mobile__acoes { display: grid; gap: 12px; }
+.menu-mobile__info {
+  margin-top: auto; padding: var(--esp-5) 0 var(--esp-5);
+  display: grid; gap: 6px; font-size: 14px; color: rgba(221, 212, 199, .75);
+}
+.menu-mobile__info .rotulo { color: var(--caramelo); margin-bottom: 6px; }
+.menu-mobile .container { display: flex; flex-direction: column; flex: 1; }
+html.menu-aberto { overflow: hidden; }
+@media (min-width: 1024px) { .menu-mobile { display: none; } }
+
+/* ============ RODAPÉ ============ */
+/* padding inferior deixa a última linha livre do botão de WhatsApp flutuante */
+.rodape { background: var(--preto); color: var(--offwhite); border-top: 1px solid var(--linha-clara); padding: 56px 0 96px; }
+.rodape__topo { display: grid; gap: 36px; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.rodape__links a {
+  font: 400 11px/1 var(--fonte-texto); letter-spacing: .3em; text-transform: uppercase;
+  color: var(--areia); padding: 8px 0;
+  transition: color var(--transicao);
+}
+.rodape__links a:hover { color: var(--caramelo); }
+.rodape__info {
+  display: grid; gap: 22px; margin-top: 48px; padding-top: 32px;
+  border-top: 1px solid var(--linha-clara);
+}
+.rodape__info li { display: grid; gap: 8px; }
+.rodape__info .rotulo { font-size: 10px; color: var(--caramelo); }
+.rodape__info span:not(.rotulo), .rodape__info a { font: 400 20px/1.3 var(--fonte-titulo); color: var(--offwhite); }
+.rodape__info a:hover { color: var(--caramelo); }
+.rodape__base {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px;
+  margin-top: 48px; padding-top: 20px;
+  border-top: 1px solid rgba(221, 212, 199, .12);
+  font: 300 13px/1.4 var(--fonte-texto); color: rgba(221, 212, 199, .6);
+}
+.rodape__base a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: rgba(221, 212, 199, .6); transition: color var(--transicao); }
+.rodape__base a:hover { color: var(--areia); }
+.rodape__base .ico { width: 14px; height: 14px; }
+@media (min-width: 768px) {
+  .rodape { padding: 72px 0 104px; }
+  .rodape__info { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+}
+@media (min-width: 1024px) {
+  .rodape__topo { grid-template-columns: auto 1fr; align-items: center; }
+  .rodape__links { justify-content: flex-end; }
+  .rodape__info { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+}
+
+/* variante simples (fluxo de agendamento) */
+.rodape--simples { padding-top: 36px; }
+.rodape--simples .rodape__linha {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px;
+  font-size: 13px; color: rgba(221, 212, 199, .8);
+}
+.rodape--simples .logo b { font-size: 20px; }
+.rodape--simples .rodape__base { margin-top: 24px; }
+
+/* ============ WHATSAPP FLUTUANTE ============ */
+.wa-flutuante {
+  position: fixed; right: 20px; bottom: var(--wa-offset, 20px); z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--caramelo); color: var(--preto);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicao), background-color var(--transicao);
+}
+.wa-flutuante:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--caramelo) 88%, var(--offwhite)); }
+.wa-flutuante svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html.menu-aberto .wa-flutuante { opacity: 0; pointer-events: none; }
+@media (min-width: 1024px) { .wa-flutuante { right: 32px; bottom: var(--wa-offset, 32px); } }

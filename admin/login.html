@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Área do salão · TWO Hair Design</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin">
+<main class="login">
+  <section class="login__foto" aria-label="Salão TWO Hair Design">
+    <img class="foto" data-login-foto alt="">
+    <div></div>
+    <a class="logo" href="../index.html" aria-label="TWO Hair Design, ir para o site"><b>TWO</b><small>HAIR DESIGN</small></a>
+    <span class="login__linha" aria-hidden="true"></span>
+    <div class="login__rodape"><span>Pátio Dom Luís · Fortaleza</span><span>Desde 2019</span></div>
+  </section>
+
+  <section class="login__lado">
+    <div class="login__caixa">
+      <h1>Área do salão</h1>
+      <p class="login__sub">Entre para ver a agenda do dia e atualizar o site.</p>
+
+      <form class="login__form" novalidate>
+        <p class="login__erro" role="alert" data-login-erro></p>
+        <div class="campo">
+          <label for="usuario">Usuário</label>
+          <input id="usuario" name="usuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <div class="senha">
+            <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+            <button type="button" aria-label="Mostrar senha" aria-pressed="false" aria-controls="senha" data-login-olho>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button class="btn btn--primario" type="submit">Entrar</button>
+      </form>
+
+      <p class="login__demo">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.5v.01"/></svg>
+        <span>Acesso de demonstração. Use <code>admin</code> / <code>two2026</code>. Os dados são de exemplo e podem ser restaurados a qualquer momento.</span>
+      </p>
+      <a class="login__voltar" href="../index.html">Voltar para o site</a>
+    </div>
+  </section>
+</main>
+<script src="../js/format.js"></script>
+<script src="../js/seed.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin-common.js"></script>
+<script src="../js/admin-login.js"></script>
+</body>
+</html>

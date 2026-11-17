@@ -1,0 +1,44 @@
+/* TWO Hair Design — tokens (paleta e tipografia aprovadas em docs/maquetes/BRIEF.md) */
+:root {
+  /* paleta: só estas cinco cores (e transparências/misturas delas) */
+  --preto: #141414;
+  --offwhite: #F5F0E8;
+  --caramelo: #B08A5B;
+  --areia: #DDD4C7;
+  --cinza: #6B6560;
+  /* caramelo escurecido com o próprio preto: para texto caramelo pequeno sobre fundo claro */
+  --caramelo-texto: color-mix(in srgb, var(--caramelo) 65%, var(--preto));
+
+  /* linhas finas */
+  --linha-clara: rgba(221, 212, 199, .18);   /* areia sobre escuro */
+  --linha-escura: var(--areia);              /* areia sobre claro */
+
+  --fonte-titulo: 'EB Garamond', Georgia, serif;
+  --fonte-texto: 'Jost', system-ui, sans-serif;
+
+  /* escala de espaçamento */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 16px;
+  --esp-4: 24px;
+  --esp-5: 40px;
+  --esp-6: 64px;
+  --esp-7: 96px;
+  --esp-8: 152px;
+
+  --raio: 2px;
+  --arco: 999px 999px 0 0;                   /* moldura em arco (espelhos do salão) */
+  --sombra: 0 10px 30px rgba(20, 20, 20, .28);
+  --transicao: 240ms cubic-bezier(.22, .61, .36, 1);
+
+  /* grade */
+  --gutter: 20px;
+  --max: 1320px;
+  --altura-header: 72px;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 40px; --altura-header: 88px; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: 56px; --altura-header: 96px; }
+}
