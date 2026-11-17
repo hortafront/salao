@@ -25,7 +25,8 @@
     chev: 'M6 9l6 6 6-6',
     tesoura: 'M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z|M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z|M8.1 8.1L20 20M8.1 15.9L20 4',
     cal: 'M3.5 5h17v15.5h-17z|M3.5 10h17M8 3v4M16 3v4',
-    pessoa: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5'
+    pessoa: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z|M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5',
+    pino: 'M12 21.5s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z|M12 7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'
   };
 
   function lista(v) { return Array.isArray(v) ? v : []; }
@@ -382,6 +383,8 @@
           h('a', { class: 'btn btn--primario', href: wa, target: '_blank', rel: 'noopener' }, 'Agendar pelo WhatsApp'),
           h('a', { class: 'btn btn--claro', href: mapsBusca, target: '_blank', rel: 'noopener' }, 'Como chegar'))),
       h('div', { class: 'contato__mapa' },
+        // aparece enquanto o mapa carrega (ou se ele não vier); o iframe cobre quando pinta
+        h('div', { class: 'contato__mapa-espera', 'aria-hidden': 'true' }, icone(ICO.pino), h('span', null, local(contato.endereco) || contato.endereco || '')),
         mapa ? h('iframe', { src: mapa, title: 'Mapa: ' + (contato.endereco || 'TWO Hair Design'), loading: 'lazy', referrerpolicy: 'no-referrer-when-downgrade' }) : null,
         h('div', { class: 'contato__cartao' },
           h('div', null, h('strong', null, 'TWO Hair Design'), h('span', null, local(contato.endereco))),
@@ -447,6 +450,7 @@
       var alvo = parseFloat(final.replace(/\./g, '').replace(',', '.'));
       if (!isFinite(alvo)) return;
       var fmt = nf(casas, final.indexOf('.') > -1);
+      el.setAttribute('data-final', final);
       var obj = { v: 0 };
       el.textContent = fmt.format(0);
       window.gsap.to(obj, {
@@ -470,9 +474,12 @@
         scrollTrigger: {
           trigger: g.pino, pin: g.pino, start: 'top top', end: function () { return '+=' + Math.max(1, distancia()); },
           scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
+          // os reveals abaixo (criados antes, no TWO.anim.init) só acertam a posição se o pin calcular primeiro
+          refreshPriority: 1,
           onUpdate: function (self) { g.progresso(self.progress); }
         }
       });
+      window.ScrollTrigger.sort();
       g.atualizar = function () { window.ScrollTrigger.refresh(); };
       return function () {
         g.sec.classList.remove('galeria--pinada');
@@ -499,8 +506,19 @@
   }
   // falha em qualquer animação: tira o estado escondido e deixa o conteúdo à vista
   function mostrarTudo() {
-    document.documentElement.classList.remove('has-anim');
-    if (window.gsap) window.gsap.set('.hero__titulo .mascara > span, .hero__rotulo, .hero__sub, .hero__ctas, .agenda-rapida, [data-reveal], [data-reveal="stagger"] > *', { clearProps: 'all' });
+    var raiz = document.documentElement;
+    raiz.classList.remove('has-anim');
+    galeriaEstado.atualizar = null;
+    var gsap = window.gsap;
+    if (!gsap) return;
+    try {
+      // para tudo (triggers, pin, tweens em andamento) e devolve os elementos ao estado do CSS
+      if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach(function (st) { st.kill(); });
+      gsap.globalTimeline.getChildren(true, true, false).forEach(function (t) { t.kill(); });
+      document.querySelectorAll('.galeria--pinada').forEach(function (s) { s.classList.remove('galeria--pinada'); });
+      gsap.set('.hero__titulo .mascara > span, .hero__rotulo, .hero__sub, .hero__ctas, .agenda-rapida, [data-reveal], [data-reveal="stagger"] > *, [data-parallax], .hero__fundo img, .faixa__trilho, .gal__trilho, .depos blockquote', { clearProps: 'all' });
+      document.querySelectorAll('.numero__v[data-final]').forEach(function (el) { el.textContent = el.getAttribute('data-final'); });
+    } catch (e) { /* o CSS já mostra tudo sem has-anim */ }
   }
 
   // site-common inicia TWO.anim no DOMContentLoaded (registrado antes deste script)

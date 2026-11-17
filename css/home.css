@@ -346,12 +346,21 @@ html.has-anim .hero__rotulo, html.has-anim .hero__sub, html.has-anim .hero__ctas
 .contato__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 @media (max-width: 520px) { .contato__ctas .btn { flex: 1 1 100%; } }
 .contato__mapa { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--areia); }
+.contato__mapa-espera {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px;
+  font: 400 20px/1.3 var(--fonte-titulo); color: var(--preto); text-align: center;
+}
+.contato__mapa-espera .ico { width: 36px; height: 36px; color: var(--caramelo-texto); }
 .contato__mapa iframe {
   position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
-  filter: grayscale(1) sepia(.35) contrast(.92) brightness(1.02);
+}
+/* tom quente por cima do mapa (filter em iframe de outra origem faz o Chromium pintar só um canto) */
+.contato__mapa::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: rgba(176, 138, 91, .12); mix-blend-mode: normal;
 }
 .contato__cartao {
-  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 18px 20px; background: var(--preto); color: var(--offwhite);
 }
