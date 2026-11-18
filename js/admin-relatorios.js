@@ -8,6 +8,10 @@
 
   function dois(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(d) { return d.getFullYear() + '-' + dois(d.getMonth() + 1) + '-' + dois(d.getDate()); }
+  // Quantos meses o período cobre (inclusive). Limita o desenho: um ano digitado pela metade (ex.: 0202) não vira milhares de barras.
+  function meses(de, ate) {
+    return (Number(ate.slice(0, 4)) - Number(de.slice(0, 4))) * 12 + Number(ate.slice(5, 7)) - Number(de.slice(5, 7)) + 1;
+  }
   function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
   var campoDe = document.getElementById('rel-de');
@@ -48,13 +52,19 @@
 
   function desenhar() {
     var de = campoDe.value, ate = campoAte.value;
-    var msg = !de || !ate ? 'Escolha as duas datas.' : de > ate ? 'A data inicial precisa ser antes da final.' : '';
+    var msg = !de || !ate ? 'Escolha as duas datas.' : de > ate ? 'A data inicial precisa ser antes da final.'
+      : meses(de, ate) > 120 ? 'Escolha um período de até 10 anos.' : '';
     ultimo = msg ? null : R.calcular(ST.list('agendamentos'), ST.list('servicos'), { de: de, ate: ate, profissionalId: campoProf.value });
     erro.textContent = msg;
     erro.hidden = !msg;
     nums.hidden = graficos.hidden = !!msg;
     campoDe.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (msg) { nota.hidden = true; return; }
+    if (msg) {
+      nota.hidden = true;
+      nums.replaceChildren();
+      graficos.querySelectorAll('.g-corpo').forEach(function (c) { c.replaceChildren(); });
+      return;
+    }
 
     var r = ultimo;
     nums.replaceChildren(

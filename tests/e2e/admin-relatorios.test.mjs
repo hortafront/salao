@@ -103,3 +103,16 @@ test('relatórios: período longo no celular', async () => {
     assert.deepEqual(s.erros, []);
   } finally { await s.fechar(); }
 });
+
+test('relatórios: período acima de 10 anos mostra aviso e não desenha', async () => {
+  const s = await entrar('admin/relatorios.html');
+  try {
+    await periodo(s.page, '0202-01-01', '2026-11-17');
+    assert.equal(await s.page.locator('[data-erro]').innerText(), 'Escolha um período de até 10 anos.');
+    assert.equal(await s.page.locator('#rel-nums').isVisible(), false);
+    assert.equal(await s.page.locator('rect[data-mes]').count(), 0);
+    await periodo(s.page, '2016-12-01', '2026-11-17'); // exatamente 120 meses: vale
+    assert.equal(await s.page.locator('[data-erro]').isVisible(), false);
+    assert.equal(await s.page.locator('[data-grafico="faturamento-mes"] rect[data-mes]').count(), 120);
+  } finally { await s.fechar(); }
+});
