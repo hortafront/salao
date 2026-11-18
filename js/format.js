@@ -15,6 +15,14 @@
     if (valor === null || valor === undefined) return 'Sob consulta';
     return nf.format(valor).replace(/[  ]/g, ' ');
   }
+  // Valor curto para cartões e gráficos: R$ 850 · R$ 21,4 mil · R$ 1,3 mi.
+  var nf1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+  function moedaCurta(valor) {
+    var v = Number(valor) || 0;
+    if (Math.abs(v) < 1000) return 'R$ ' + Math.round(v);
+    if (Math.abs(v) < 1000000) return 'R$ ' + nf1.format(v / 1000) + ' mil';
+    return 'R$ ' + nf1.format(v / 1000000) + ' mi';
+  }
   function dataLonga(data) {
     var p = partes(data);
     return DIAS[p.dow] + ', ' + p.d + ' de ' + MESES[p.m - 1];
@@ -46,5 +54,5 @@
     return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
   }
 
-  window.TWO.format = { moeda: moeda, dataLonga: dataLonga, dataCurta: dataCurta, duracao: duracao, mascaraWhats: mascaraWhats, waLink: waLink };
+  window.TWO.format = { moeda: moeda, moedaCurta: moedaCurta, dataLonga: dataLonga, dataCurta: dataCurta, duracao: duracao, mascaraWhats: mascaraWhats, waLink: waLink };
 })();

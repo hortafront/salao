@@ -13,7 +13,7 @@ export function carregarStore({ agora, storage = new Map() } = {}) {
   };
   const window = { localStorage };
   const ctx = vm.createContext({ window, localStorage, Intl, Date, JSON, Math, encodeURIComponent });
-  for (const arq of ['format.js', 'seed.js', 'store.js']) {
+  for (const arq of ['format.js', 'seed.js', 'store.js', 'relatorios.js']) {
     vm.runInContext(fs.readFileSync(path.join(raiz, 'js', arq), 'utf8'), ctx, { filename: arq });
   }
   const TWO = window.TWO;
