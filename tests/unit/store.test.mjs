@@ -15,7 +15,7 @@ test('seed inicial', () => {
   assert.strictEqual(s.list('servicos').length, 14);
   assert.strictEqual(s.list('categorias').length, 6);
   assert.strictEqual(s.list('equipe').length, 4);
-  assert.strictEqual(s.list('agendamentos').length, 10);
+  assert.strictEqual(s.list('agendamentos').filter((a) => !a.id.startsWith('ag-hist-')).length, 10);
   const h = s.getObj('horarios');
   assert.strictEqual(h.abre, '09:00');
   assert.strictEqual(h.fecha, '20:00');
@@ -77,7 +77,7 @@ test('seed não tem sobreposição por profissional e respeita expediente', () =
     assert.ok(min(a.hora) + a.duracaoMin <= min(b.hora) || min(b.hora) + b.duracaoMin <= min(a.hora), `${a.id} x ${b.id}`);
   }
   const cont = {};
-  ags.forEach((a) => { cont[a.status] = (cont[a.status] || 0) + 1; });
+  ags.filter((a) => !a.id.startsWith('ag-hist-')).forEach((a) => { cont[a.status] = (cont[a.status] || 0) + 1; });
   assert.deepEqual(cont, { confirmado: 6, pendente: 2, concluido: 1, cancelado: 1 });
 });
 
@@ -206,7 +206,7 @@ test('agendamentosComDetalhes marca removidos', () => {
   const { TWO } = novo();
   const s = TWO.store;
   const todos = s.agendamentosComDetalhes();
-  assert.strictEqual(todos.length, 10);
+  assert.strictEqual(todos.filter((a) => !a.id.startsWith('ag-hist-')).length, 10);
   for (let i = 1; i < todos.length; i++) assert.ok((todos[i - 1].data + todos[i - 1].hora) <= (todos[i].data + todos[i].hora));
   const alvo = todos[0];
   assert.ok(alvo.servicos[0].nome !== 'Serviço removido');
