@@ -176,6 +176,12 @@
     if (periodo === 'proximos') { var s = proximos7(); filtro.de = s.de; filtro.ate = s.ate; }
     if (status) filtro.status = status;
     var lista = ST.agendamentosComDetalhes(filtro);
+    if (periodo === 'todos') {
+      // de hoje em diante primeiro (em ordem); depois o histórico, do mais recente ao mais antigo
+      var d = hoje();
+      lista = lista.filter(function (a) { return a.data >= d; })
+        .concat(lista.filter(function (a) { return a.data < d; }).reverse());
+    }
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.periodo === periodo)); });
     raiz.textContent = '';
     if (!lista.length) {

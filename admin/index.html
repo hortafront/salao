@@ -12,21 +12,6 @@
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/admin.css">
 <style>
-.nums{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border:1px solid var(--areia);background:rgba(255,255,255,.4)}
-.num{padding:18px 18px 20px;border-right:1px solid var(--areia);border-bottom:1px solid var(--areia)}
-.num:nth-child(2n){border-right:0}
-.num:nth-child(n+3){border-bottom:0}
-.num p{font-size:13px;color:var(--cinza)}
-.num strong{display:block;font-family:var(--fonte-titulo);font-weight:300;font-size:48px;line-height:1;margin-top:10px}
-.num span{display:block;font-size:12.5px;color:var(--cinza);margin-top:8px}
-.num.alerta strong{color:var(--caramelo)}
-@media (min-width:900px){
-  .nums{grid-template-columns:repeat(4,1fr)}
-  .num{border-bottom:0;border-right:1px solid var(--areia);padding:22px 26px 24px}
-  .num:nth-child(2n){border-right:1px solid var(--areia)}
-  .num:last-child{border-right:0}
-  .num strong{font-size:56px}
-}
 .grade{display:grid;gap:28px;margin-top:36px}
 .grade>*{min-width:0}
 /* a ocupação vai para o lado só quando a tabela cabe sem rolar */

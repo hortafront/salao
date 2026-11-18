@@ -89,6 +89,7 @@
     servicos: [['circle', { cx: 6.5, cy: 6.5, r: 2.75 }], ['circle', { cx: 6.5, cy: 17.5, r: 2.75 }], p('M8.5 8.5 20 19M8.5 15.5 20 5')],
     equipe: [['circle', { cx: 9, cy: 8, r: 3.5 }], p('M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5'), p('M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2')],
     conteudo: [p('M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16v4z'), p('M13.5 6.5l4 4')],
+    relatorios: [p('M3.5 20.5h17'), ['rect', { x: 5.5, y: 12, width: 3, height: 6 }], ['rect', { x: 10.5, y: 6, width: 3, height: 12 }], ['rect', { x: 15.5, y: 9, width: 3, height: 9 }]],
     externo: [p('M14 4h6v6M20 4l-9 9M18 14v6H4V6h6')],
     restaurar: [p('M4 12a8 8 0 1 0 2.4-5.7L4 8.5'), p('M4 4v4.5h4.5')],
     sair: [p('M10 4H4v16h6M15 8l4 4-4 4M19 12H9')],
@@ -97,6 +98,7 @@
   var PAGINAS = [
     { texto: 'Painel', href: 'index.html', icone: 'painel' },
     { texto: 'Agendamentos', href: 'agendamentos.html', icone: 'agenda', pendentes: true },
+    { texto: 'Relatórios', href: 'relatorios.html', icone: 'relatorios' },
     { texto: 'Horários', href: 'horarios.html', icone: 'horarios' },
     { texto: 'Serviços', href: 'servicos.html', icone: 'servicos' },
     { texto: 'Equipe', href: 'equipe.html', icone: 'equipe' },

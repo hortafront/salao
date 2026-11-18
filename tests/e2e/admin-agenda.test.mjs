@@ -248,3 +248,22 @@ test('tabelas da agenda: estilos no admin.css, ações visíveis sem rolar a tab
     assert.deepEqual(s.erros, []);
   } finally { await s.fechar(); }
 });
+
+test('Todos: próximos primeiro, depois o histórico do mais recente ao mais antigo', async () => {
+  const s = await entrar('admin/agendamentos.html');
+  try {
+    await s.page.locator('[data-periodo="todos"]').click();
+    const ids = await s.page.locator('#ag-lista tbody tr[data-id]').evaluateAll((trs) => trs.map((t) => t.dataset.id));
+    const ags = Object.fromEntries((await lerStore(s.page, 'agendamentos')).map((a) => [a.id, a]));
+    const chave = (id) => ags[id].data + ' ' + ags[id].hora;
+    assert.equal(ids[0], 'ag-seed1');
+    const primeiroPassado = ids.findIndex((id) => ags[id].data < '2026-11-17');
+    assert.ok(primeiroPassado > 0);
+    assert.ok(ids.slice(0, primeiroPassado).every((id) => ags[id].data >= '2026-11-17'));
+    const futuros = ids.slice(0, primeiroPassado), passados = ids.slice(primeiroPassado);
+    for (let i = 1; i < futuros.length; i++) assert.ok(chave(futuros[i - 1]) <= chave(futuros[i]));
+    assert.ok(passados.every((id) => ags[id].data < '2026-11-17'));
+    for (let i = 1; i < passados.length; i++) assert.ok(chave(passados[i - 1]) >= chave(passados[i]), passados[i]);
+    assert.deepEqual(s.erros, []);
+  } finally { await s.fechar(); }
+});

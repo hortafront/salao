@@ -5,6 +5,8 @@ import { abrir, semRolagemHorizontal, lerStore, gravarStore } from './helpers.mj
 
 const QUARTA = '2026-11-18';
 const DOMINGO = '2026-11-22';
+// O seed traz ~12 meses de histórico (ag-hist-*); as contagens olham só os agendamentos atuais.
+const atuais = (ags) => ags.filter((a) => !a.id.startsWith('ag-hist-'));
 
 const continuar = (page) => page.getByRole('button', { name: 'Continuar', exact: true }).click();
 const passoAtual = (page) => page.locator('.ag-passo-mobile .rotulo').textContent();
@@ -82,7 +84,7 @@ test('fluxo completo', async () => {
   assert.match(await page.locator('h1').innerText(), /Até amanhã, Mariana\./);
 
   const ags = await lerStore(page, 'agendamentos');
-  assert.equal(ags.length, 11);
+  assert.equal(atuais(ags).length, 11);
   const ultimo = ags[ags.length - 1];
   assert.equal(ultimo.status, 'pendente');
   assert.ok(ultimo.profissionalId, 'profissionalId preenchido');
@@ -109,7 +111,7 @@ test('duplo clique cria um só', async () => {
   await irAte(page, 6);
   await page.getByRole('button', { name: 'Confirmar agendamento' }).dblclick();
   await page.getByText('Agendamento recebido').waitFor();
-  assert.equal((await lerStore(page, 'agendamentos')).length, 11);
+  assert.equal(atuais(await lerStore(page, 'agendamentos')).length, 11);
   await fechar();
 });
 
@@ -194,7 +196,7 @@ test('horário reservado por outra pessoa volta ao passo 4 com aviso', async () 
   await page.getByRole('button', { name: 'Confirmar agendamento' }).click();
   assert.equal(await passoAtual(page), 'Passo 4 de 6');
   assert.match(await page.locator('.ag-principal').innerText(), /Esse horário acabou de ser reservado/);
-  assert.equal((await lerStore(page, 'agendamentos')).length, 12);
+  assert.equal(atuais(await lerStore(page, 'agendamentos')).length, 12);
   await fechar();
 });
 

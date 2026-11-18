@@ -16,6 +16,71 @@
     carla: '1519699047748-de8e457a634e', daniela: '1580489944761-15a19d654956'
   };
 
+  // ---------- histórico de exemplo (alimenta os relatórios) ----------
+  // Aleatório determinístico: mesmo dia → mesmos dados (mulberry32 com semente na data).
+  function aleatorio(texto) {
+    var h = 2166136261;
+    for (var i = 0; i < texto.length; i++) { h ^= texto.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var a = h >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var PESO_MES = [0.8, 0.85, 0.95, 0.9, 1.0, 0.95, 1.0, 0.85, 0.9, 1.0, 1.1, 1.35];
+  var PESO_SERVICO = { corte: 5, escova: 4, manicure: 4, sobrancelha: 4, hidratacao: 3, raiz: 2, pedicure: 2, limpeza: 2, gel: 2,
+    cpr: 1, maquiagem: 1, 'spa-capilar': 1, massagem: 1, mechas: 1 };
+  var CLIENTES = ['Ana Clara Moura', 'Beatriz Lopes', 'Carolina Pires', 'Daniela Freire', 'Eduarda Sales', 'Flávia Andrade',
+    'Gabriela Cunha', 'Helena Vieira', 'Isadora Melo', 'Joana Bezerra', 'Karina Holanda', 'Letícia Brito', 'Mariana Castro',
+    'Natália Rego', 'Olívia Farias', 'Paula Siqueira', 'Raquel Tavares', 'Sofia Maia', 'Tainá Correia', 'Vanessa Arruda'];
+
+  function historico(hoje, servicos, equipe, horarios) {
+    var rand = aleatorio(ymd(hoje));
+    var porId = {};
+    servicos.forEach(function (s) { porId[s.id] = s; });
+    var sacola = [];
+    Object.keys(PESO_SERVICO).forEach(function (id) { for (var i = 0; i < PESO_SERVICO[id]; i++) sacola.push(id); });
+    function m(hhmm) { var p = hhmm.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+    function hm(x) { return dois(Math.floor(x / 60)) + ':' + dois(x % 60); }
+    var abre = m(horarios.abre), fecha = m(horarios.fecha);
+    var lista = [], n = 0;
+    var d = new Date(hoje.getFullYear(), hoje.getMonth() - 11, 1);
+    var fim = ymd(hoje);
+    for (; ymd(d) < fim; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+      if (horarios.diasSemana.indexOf(d.getDay()) === -1) continue;
+      var data = ymd(d);
+      var cursor = {};
+      equipe.forEach(function (p) { cursor[p.id] = abre + Math.floor(rand() * 3) * 30; });
+      var qtd = Math.round((4 + rand() * 3) * PESO_MES[d.getMonth()] * (d.getDay() === 6 ? 1.3 : 1));
+      for (var k = 0; k < qtd; k++) {
+        var ids = [sacola[Math.floor(rand() * sacola.length)]];
+        if (ids[0] === 'manicure' && rand() < 0.4) ids.push('pedicure');
+        var servs = ids.map(function (id) { return porId[id]; });
+        if (servs.some(function (s) { return !s; })) continue;
+        var aptos = equipe.filter(function (p) {
+          return servs.every(function (s) { return p.categorias.indexOf(s.categoria) !== -1; });
+        });
+        if (!aptos.length) continue;
+        var prof = aptos[Math.floor(rand() * aptos.length)];
+        var dur = servs.reduce(function (t, s) { return t + s.duracaoMin; }, 0);
+        var ini = cursor[prof.id];
+        cursor[prof.id] = ini + Math.ceil(dur / 30) * 30 + Math.floor(rand() * 2) * 30;
+        if (ini + dur > fecha) continue;
+        n++;
+        lista.push({
+          id: 'ag-hist-' + n, servicoIds: ids, profissionalId: prof.id, data: data, hora: hm(ini), duracaoMin: dur,
+          valor: servs.reduce(function (t, s) { return t + (s.preco === null ? 0 : s.preco); }, 0),
+          status: rand() < 0.07 ? 'cancelado' : 'concluido',
+          cliente: { nome: CLIENTES[Math.floor(rand() * CLIENTES.length)], whatsapp: '859' + (10000000 + Math.floor(rand() * 89999999)) },
+          criadoEm: new Date(d.getFullYear(), d.getMonth(), d.getDate() - 3).getTime()
+        });
+      }
+    }
+    return lista;
+  }
+
   function seed() {
     var categorias = [
       { id: 'cabelo', nome: 'Cabelo & Coloração', descricao: 'Cortes, mechas e colorações com acabamento de salão.', imagem: img(IMG.cabelo3, 900) },
@@ -86,7 +151,7 @@
         duracaoMin: dur, valor: valor, status: a[4],
         cliente: { nome: a[5], whatsapp: '859' + (80000000 + n * 1111111) }, criadoEm: hoje.getTime()
       };
-    });
+    }).concat(historico(hoje, S, equipe, horarios));
 
     var conteudo = {
       hero: {
