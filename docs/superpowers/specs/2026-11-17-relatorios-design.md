@@ -44,4 +44,4 @@ Página "Relatórios" na área do salão, no estilo do dashboard comercial que o
 
 ## Deixado para quem construir
 
-Layout exato dos cartões, rótulos dos eixos, comportamento responsivo (gráficos empilham no celular), volume exato do histórico (~60–90 atendimentos/mês).
+Layout exato dos cartões, rótulos dos eixos, comportamento responsivo (gráficos empilham no celular), volume exato do histórico (o plano fixou ~110–200 atendimentos/mês, com dezembro mais cheio).
