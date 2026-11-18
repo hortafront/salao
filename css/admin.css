@@ -245,3 +245,64 @@ body.admin { line-height: 1.45; }
   .login__lado { padding: 64px; }
   .login__caixa { max-width: 380px; }
 }
+
+/* ---------- números em cartões (painel e relatórios) ---------- */
+.nums{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border:1px solid var(--areia);background:rgba(255,255,255,.4)}
+.num{padding:18px 18px 20px;border-right:1px solid var(--areia);border-bottom:1px solid var(--areia)}
+.num:nth-child(2n){border-right:0}
+.num:nth-child(n+3){border-bottom:0}
+.num p{font-size:13px;color:var(--cinza)}
+.num strong{display:block;font-family:var(--fonte-titulo);font-weight:300;font-size:48px;line-height:1;margin-top:10px}
+.num span{display:block;font-size:12.5px;color:var(--cinza);margin-top:8px}
+.num.alerta strong{color:var(--caramelo)}
+@media (min-width:900px){
+  .nums{grid-template-columns:repeat(4,1fr)}
+  .num{border-bottom:0;border-right:1px solid var(--areia);padding:22px 26px 24px}
+  .num:nth-child(2n){border-right:1px solid var(--areia)}
+  .num:last-child{border-right:0}
+  .num strong{font-size:56px}
+}
+
+/* ---------- relatórios ---------- */
+.rel-filtros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;margin:24px 0 0}
+.rel-filtros input,.rel-filtros select{min-width:0}
+.rel-filtros__prof{grid-column:1/-1}
+@media (min-width:768px){.rel-filtros{grid-template-columns:180px 180px minmax(200px,260px)}.rel-filtros__prof{grid-column:auto}}
+.rel-erro{margin-top:12px}
+.rel-nota{margin-top:10px;font-size:13px;color:var(--cinza)}
+.rel-graficos{display:grid;gap:20px;margin-top:28px}
+.rel-graficos>*{min-width:0}
+@media (min-width:1024px){.rel-graficos{grid-template-columns:1fr 1fr}.rel-bloco--largo{grid-column:1/-1}}
+.rel-bloco{border:1px solid var(--areia);background:rgba(255,255,255,.45);padding:20px 22px 22px}
+.rel-bloco h2{font:400 24px/1.15 var(--fonte-titulo)}
+.rel-bloco .nota{font-size:13px;color:var(--cinza);margin-top:4px}
+.g-corpo{margin-top:18px;min-width:0}
+.grafico{display:block;max-width:100%;height:auto;overflow:visible}
+.grafico text{font:400 11.5px var(--fonte-texto);fill:var(--cinza)}
+.grafico .g-valor{fill:var(--preto);font-variant-numeric:tabular-nums}
+.g-base{stroke:var(--areia)}
+.g-coluna{fill:var(--caramelo)}
+.g-coluna:hover{fill:var(--caramelo-texto)}
+.g-area{fill:var(--areia);opacity:.55}
+.g-linha{fill:none;stroke:var(--caramelo-texto);stroke-width:1.5;stroke-linejoin:round}
+.g-ponto{fill:var(--offwhite);stroke:var(--caramelo-texto);stroke-width:1.5}
+.g-barras{list-style:none;padding:0;display:grid;gap:14px}
+.g-barras li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}
+.g-barras .g-nome{font-size:14px;overflow-wrap:anywhere}
+.g-barras .valor{font-size:13px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.g-barras .barra{grid-column:1/-1;height:6px;background:color-mix(in srgb,var(--areia) 55%,transparent);position:relative;overflow:hidden}
+.g-barras .barra i{position:absolute;inset:0 auto 0 0;background:var(--caramelo)}
+.vazio-grafico{font:italic 400 20px/1.3 var(--fonte-titulo);color:var(--cinza);padding:28px 0}
+/* números dos relatórios: o faturamento ganha mais largura e nenhum valor quebra linha */
+#rel-nums .num{min-width:0;border-right:1px solid var(--areia);border-bottom:1px solid var(--areia)}
+#rel-nums [data-card="faturamento"],#rel-nums [data-card="cancelamentos"]{grid-column:1/-1;border-right:0}
+#rel-nums [data-card="ticket"]{border-right:0}
+#rel-nums [data-card="cancelamentos"]{border-bottom:0}
+#rel-nums .num strong{white-space:nowrap;font-size:clamp(30px,11vw,44px)}
+@media (min-width:900px){
+  #rel-nums{grid-template-columns:1.6fr 1fr 1fr 1fr}
+  #rel-nums .num{border-bottom:0;border-right:1px solid var(--areia)}
+  #rel-nums [data-card]{grid-column:auto}
+  #rel-nums [data-card="cancelamentos"]{border-right:0}
+  #rel-nums .num strong{font-size:clamp(34px,3.2vw,52px)}
+}

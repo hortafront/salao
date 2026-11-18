@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatórios · Área do salão · TWO Hair Design</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="admin-layout">
+  <aside data-admin-sidebar></aside>
+  <main class="admin-main" id="conteudo">
+    <header class="admin-topo">
+      <div>
+        <h1>Relatórios</h1>
+        <p class="admin-topo__sub">Faturamento e movimento do salão no período.</p>
+      </div>
+    </header>
+
+    <div class="rel-filtros">
+      <div class="campo"><label for="rel-de">De</label><input type="date" id="rel-de"></div>
+      <div class="campo"><label for="rel-ate">Até</label><input type="date" id="rel-ate"></div>
+      <div class="campo rel-filtros__prof">
+        <label for="rel-prof">Profissional</label>
+        <select id="rel-prof"><option value="">Todas as profissionais</option></select>
+      </div>
+    </div>
+    <p class="campo__erro rel-erro" data-erro role="alert" hidden></p>
+
+    <section class="nums" id="rel-nums" aria-label="Resumo do período"></section>
+    <p class="rel-nota" id="rel-nota" hidden></p>
+
+    <div class="rel-graficos" id="rel-graficos">
+      <section class="rel-bloco rel-bloco--largo" data-grafico="faturamento-mes" aria-labelledby="g1-t">
+        <h2 id="g1-t">Faturamento por mês</h2>
+        <p class="nota">Soma dos atendimentos concluídos.</p>
+        <div class="g-corpo"></div>
+      </section>
+      <section class="rel-bloco" data-grafico="servicos" aria-labelledby="g3-t">
+        <h2 id="g3-t">Serviços mais feitos</h2>
+        <p class="nota">Quantidade de vezes em atendimentos concluídos.</p>
+        <div class="g-corpo"></div>
+      </section>
+      <section class="rel-bloco" data-grafico="dias" aria-labelledby="g4-t">
+        <h2 id="g4-t">Movimento por dia da semana</h2>
+        <p class="nota">Atendimentos concluídos em cada dia.</p>
+        <div class="g-corpo"></div>
+      </section>
+      <section class="rel-bloco rel-bloco--largo" data-grafico="atendimentos-mes" aria-labelledby="g2-t">
+        <h2 id="g2-t">Atendimentos por mês</h2>
+        <p class="nota">Quantos atendimentos foram concluídos.</p>
+        <div class="g-corpo"></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="../js/format.js"></script>
+<script src="../js/seed.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/admin-common.js"></script>
+<script src="../js/relatorios.js"></script>
+<script src="../js/admin-graficos.js"></script>
+<script src="../js/admin-relatorios.js"></script>
+</body>
+</html>

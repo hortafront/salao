@@ -34,8 +34,9 @@ Cerca de 10 minutos, no Chrome do notebook, com internet. Deixe duas abas pronta
 1. **Home.** Role devagar: hero ("Conheça a experiência TWO."), faixa Hair | Color | Design, a experiência e os números, os serviços por categoria, a equipe nos arcos, a galeria (o trilho anda com a rolagem), depoimentos, dicas e o contato com mapa. Mostre o botão de WhatsApp: a mensagem já sai pronta com "Olá! Vim pelo site e quero agendar".
 2. **Agendar como cliente.** Clique em **"Agende seu momento"**: Corte feminino → Ana → um dia da semana → um horário → nome e WhatsApp → **Confirmar agendamento**. Destaque que o horário escolhido fica ocupado para a próxima cliente e que domingos e dias bloqueados ficam indisponíveis no calendário.
 3. **Área do salão: confirmar.** Vá para a aba do admin e atualize. O painel mostra o pedido novo em **Pendentes** e no topo de "Próximos atendimentos" (pendentes vêm primeiro, em qualquer dia da semana). Clique em **Ver pendentes** (ou abra **Agendamentos**, que mostra hoje e os 6 dias seguintes; pedidos mais distantes aparecem em "Todos") e em **Confirmar**: aparece o link **Avisar pelo WhatsApp** com a mensagem pronta para a cliente. Dá para Remarcar ou Cancelar ali mesmo (cancelar devolve o horário para o site). **Concluir** só aparece para atendimentos de hoje ou de dias passados.
-4. **Área do salão: editar a home.** Em **Conteúdo → Hero**, troque o título (a prévia muda enquanto digita; `*palavra*` fica em itálico caramelo) e clique em **Salvar hero**.
-5. **Home atualizada.** Volte à aba do site e atualize: o título novo já está lá. Se quiser, mostre também um preço alterado em **Serviços** aparecendo em `servicos.html`.
+4. **Área do salão: relatórios.** Abra **Relatórios**: faturamento, atendimentos, ticket médio e cancelamentos dos últimos 12 meses, com gráficos de faturamento e atendimentos por mês, serviços mais feitos e movimento por dia da semana. Troque a **Profissional** (ex.: Carla) para ver os números só dela. Destaque que o atendimento concluído no passo anterior já entrou no faturamento. O histórico é de exemplo e também é gerado a partir da data de hoje.
+5. **Área do salão: editar a home.** Em **Conteúdo → Hero**, troque o título (a prévia muda enquanto digita; `*palavra*` fica em itálico caramelo) e clique em **Salvar hero**.
+6. **Home atualizada.** Volte à aba do site e atualize: o título novo já está lá. Se quiser, mostre também um preço alterado em **Serviços** aparecendo em `servicos.html`.
 
 Dicas: o site e o admin precisam estar no **mesmo navegador** (os dados ficam nele). A sessão do admin vale por aba; uma aba nova pede login de novo. Para voltar ao estado inicial depois, use "Restaurar dados de exemplo".
 
@@ -55,7 +56,7 @@ Este modelo guarda tudo no navegador. Para virar o site de verdade:
 index.html            home
 servicos.html         serviços e preços
 agendar.html          agendamento passo a passo
-admin/                área do salão (login, painel, agendamentos, horários, serviços, equipe, conteúdo)
+admin/                área do salão (login, painel, agendamentos, relatórios, horários, serviços, equipe, conteúdo)
 css/tokens.css        cores, fontes e espaçamentos (a paleta da marca)
 css/base.css          tipografia, botões, campos, chips, estados vazios
 css/site.css          header, menu mobile, rodapé e botão de WhatsApp do site
@@ -66,6 +67,8 @@ js/store.js           camada de dados sobre o localStorage (pronta para virar AP
 js/animations.js      GSAP + ScrollTrigger + Lenis (desliga sozinho sem CDN ou com movimento reduzido)
 js/site-common.js     partes comuns do site
 js/admin-common.js    partes comuns do admin (sessão, barra lateral, avisos, confirmação)
+js/relatorios.js      cálculo dos relatórios (faturamento, séries por mês, serviços, dias da semana)
+js/admin-graficos.js  gráficos do admin desenhados à mão (SVG e barras em HTML, sem biblioteca)
 docs/maquetes/        maquetes visuais aprovadas
 tests/                testes unitários (dados) e E2E (navegador)
 ```

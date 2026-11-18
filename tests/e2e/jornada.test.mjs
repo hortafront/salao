@@ -120,11 +120,11 @@ test('admin edita, cliente vê', async () => {
 });
 
 const SITE = ['index.html', 'servicos.html', 'agendar.html'];
-const ADMIN = ['admin/login.html', 'admin/index.html', 'admin/agendamentos.html', 'admin/horarios.html',
+const ADMIN = ['admin/login.html', 'admin/index.html', 'admin/agendamentos.html', 'admin/relatorios.html', 'admin/horarios.html',
   'admin/servicos.html', 'admin/equipe.html', 'admin/conteudo.html'];
 
 test('varredura de layout', async () => {
-  assert.equal(SITE.length + ADMIN.length, 10);
+  assert.equal(SITE.length + ADMIN.length, 11);
   for (const largura of [360, 768, 1366]) {
     // uma aba só: a sessão do admin vive no sessionStorage da aba
     const { page, erros, fechar } = await abrir('index.html', { largura });
